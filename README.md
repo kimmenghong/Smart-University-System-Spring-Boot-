@@ -1,4 +1,4 @@
-SUMS – Smart University Management System
+#SUMS – Smart University Management System
 
 Overview
 
