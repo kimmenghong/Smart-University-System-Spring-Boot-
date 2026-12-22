@@ -1,0 +1,67 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Private runtime files and database backups
+/uploads/
+/backups/
+*.sql.gz
+.DS_Store
+
+# Local environment files and deployment secrets
+.env
+.env.*
+!.env.example
+/secrets/
+*.pem
+*.key
+*.p12
+*.jks
+*.log
+__pycache__/
+
+# Private notes for isolated presentation fixtures
+.presentation-demo-*.txt
+
+# Release exports, scratch files, and private local config
+/submission/AGU_SUMS_Final_Submission/
+/submission/AGU_SUMS_Final_Submission*.zip
+/releases/
+*.bak
+*.dump
+*.tmp
+*.swp
+/.agu-local/
+
+/submission/AGU_SUMS_Final_Source_Code/
+/submission/AGU_SUMS_Final_Source_Code*.zip

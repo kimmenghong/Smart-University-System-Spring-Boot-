@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">Assigned Class Academic Analytics · AGU</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-reports.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/faculty-workspace.css}">
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('academic-reports')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Faculty Member', 'Class Academic Analytics')}"></div>
+
+        <main class="sums-content-body agu-ops agu-faculty agu-faculty--academic">
+            <!-- Header -->
+            <div class="academic-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <div class="agu-ops-kicker">Academic reporting</div>
+                    <h1 class="academic-title">
+                        <i class="bi bi-bar-chart-line text-primary me-2"></i>Assigned Class Academic Analytics
+                    </h1>
+                    <div class="academic-subtitle text-muted">
+                        Performance analytics, class score distributions, pass rates, and publication audit tracking.
+                    </div>
+                </div>
+                <div>
+                    <a th:href="@{/lecturer/grades}" class="btn btn-outline-primary">
+                        <i class="bi bi-award me-1"></i>Gradebook Overview
+                    </a>
+                </div>
+            </div>
+
+            <!-- Assigned Classes Overview -->
+            <div th:if="${sectionStats.isEmpty()}" class="card border-0 shadow-sm p-5 text-center text-muted">
+                <i class="bi bi-folder-x display-4 text-secondary mb-3"></i>
+                <h5 class="fw-bold">No Teaching Sections Assigned</h5>
+                <p class="mb-0">There are currently no active teaching sections associated with your faculty profile.</p>
+            </div>
+
+            <div class="row g-4 mb-4" th:if="${!sectionStats.isEmpty()}">
+                <div th:each="stat : ${sectionStats}" class="col-lg-6">
+                    <div class="card border-0 shadow-sm rounded-3 h-100">
+                        <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-bold text-primary fs-5" th:text="${stat.courseCode}">CS304</span>
+                                <span class="badge bg-light text-dark border ms-2" th:text="${stat.sectionCode}">SEC-01</span>
+                            </div>
+                            <div>
+                                <span th:if="${stat.published}" class="badge bg-success-subtle text-success border border-success">
+                                    <i class="bi bi-check-circle-fill me-1"></i>Published Official
+                                </span>
+                                <span th:if="${!stat.published}" class="badge bg-warning-subtle text-warning border border-warning">
+                                    <i class="bi bi-clock-history me-1"></i>Pending Review
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold text-dark mb-1" th:text="${stat.courseTitle}">Java Web Development</h5>
+                            <p class="text-muted small mb-3">
+                                <i class="bi bi-calendar-event me-1"></i><span th:text="${stat.semester}">Semester 1, 2026-2027</span>
+                            </p>
+
+                            <!-- Key Metrics Row -->
+                            <div class="row agu-report-metrics text-center g-2 mb-3">
+                                <div class="col-6 col-xl-3">
+                                    <div class="p-2 rounded bg-light border">
+                                        <div class="text-muted small">Results</div>
+                                        <div class="fs-5 fw-bold text-dark" th:text="${stat.totalStudents}">25</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-xl-3">
+                                    <div class="p-2 rounded bg-light border">
+                                        <div class="text-muted small">Class Avg</div>
+                                        <div class="fs-5 fw-bold text-primary" th:text="${stat.gradedStudents > 0 ? stat.averageScore + '%' : 'Not available'}">82.4%</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-xl-3">
+                                    <div class="p-2 rounded bg-light border">
+                                        <div class="text-muted small">Pass Rate</div>
+                                        <div class="fs-5 fw-bold text-success" th:text="${stat.gradedStudents > 0 ? stat.passRate + '%' : 'Not available'}">92.0%</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-xl-3">
+                                    <div class="p-2 rounded bg-light border">
+                                        <div class="text-muted small">High / Low</div>
+                                        <div class="fs-6 fw-bold text-secondary" style="margin-top: 3px;"
+                                             th:text="${stat.gradedStudents > 0 ? stat.highestScore + ' / ' + stat.lowestScore : 'Not available'}">96 / 48</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Grade Distribution Grid -->
+                            <div class="p-3 rounded-3 bg-light border mb-3" th:if="${stat.gradedStudents > 0}">
+                                <div class="text-muted small text-uppercase fw-bold mb-2">Grade Distribution Breakdown:</div>
+                                <div class="d-flex flex-wrap gap-2 text-center">
+                                    <div class="flex-fill bg-white p-2 rounded border">
+                                        <div class="fw-bold text-primary">A</div>
+                                        <div class="text-dark small" th:text="${stat.gradeCounts.get('A') != null ? stat.gradeCounts.get('A') : 0}">0</div>
+                                    </div>
+                                    <div class="flex-fill bg-white p-2 rounded border">
+                                        <div class="fw-bold text-primary">B+</div>
+                                        <div class="text-dark small" th:text="${stat.gradeCounts.get('B+') != null ? stat.gradeCounts.get('B+') : 0}">0</div>
+                                    </div>
+                                    <div class="flex-fill bg-white p-2 rounded border">
+                                        <div class="fw-bold text-primary">B</div>
+                                        <div class="text-dark small" th:text="${stat.gradeCounts.get('B') != null ? stat.gradeCounts.get('B') : 0}">0</div>
+                                    </div>
+                                    <div class="flex-fill bg-white p-2 rounded border">
+                                        <div class="fw-bold text-primary">C+</div>
+                                        <div class="text-dark small" th:text="${stat.gradeCounts.get('C+') != null ? stat.gradeCounts.get('C+') : 0}">0</div>
+                                    </div>
+                                    <div class="flex-fill bg-white p-2 rounded border">
+                                        <div class="fw-bold text-primary">C</div>
+                                        <div class="text-dark small" th:text="${stat.gradeCounts.get('C') != null ? stat.gradeCounts.get('C') : 0}">0</div>
+                                    </div>
+                                    <div class="flex-fill bg-white p-2 rounded border">
+                                        <div class="fw-bold text-warning">D</div>
+                                        <div class="text-dark small" th:text="${stat.gradeCounts.get('D') != null ? stat.gradeCounts.get('D') : 0}">0</div>
+                                    </div>
+                                    <div class="flex-fill bg-white p-2 rounded border">
+                                        <div class="fw-bold text-danger">F</div>
+                                        <div class="text-dark small" th:text="${stat.gradeCounts.get('F') != null ? stat.gradeCounts.get('F') : 0}">0</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a th:href="@{/lecturer/grades/sections/{id}(id=${stat.sectionId})}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-pencil-square me-1"></i>Manage Class Gradebook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>
+

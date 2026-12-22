@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' · AGU SUMS'">Create Assignment · AGU SUMS</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/assignments.css}">
+    <link rel="stylesheet" th:href="@{/css/assignments-responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/faculty-workspace.css}">
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('assignments')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Faculty Member', 'Assignments')}"></div>
+
+        <main class="sums-content-body agu-ops agu-faculty agu-faculty--assignments">
+            <!-- Header Breadcrumb -->
+            <div class="academic-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-1">
+                            <li class="breadcrumb-item"><a th:href="@{/lecturer/assignments}" class="text-decoration-none">Assignments</a></li>
+                            <li class="breadcrumb-item active" aria-current="page" th:text="${isNew ? 'New Assignment' : 'Edit Assignment'}">Create</li>
+                        </ol>
+                    </nav>
+                    <div class="agu-ops-kicker">Coursework</div>
+                    <h1 class="academic-title mb-0" th:text="${isNew ? 'Create New Coursework / Assignment' : 'Edit Assignment Details'}">Assignment Form</h1>
+                </div>
+                <div>
+                    <a th:href="@{/lecturer/assignments}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Back to List
+                    </a>
+                </div>
+            </div>
+
+            <!-- Error Banner -->
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span th:text="${errorMessage}">Validation failure.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form th:action="@{/lecturer/assignments}" th:object="${form}" method="post" enctype="multipart/form-data">
+                        <input type="hidden" th:field="*{id}" />
+
+                        <div class="row g-3">
+                            <!-- Class Section -->
+                            <div class="col-md-6">
+                                <label for="classSectionId" class="form-label fw-semibold">Class Section <span class="text-danger">*</span></label>
+                                <select id="classSectionId" th:field="*{classSectionId}" class="form-select"
+                                        th:classappend="${#fields.hasErrors('classSectionId')} ? 'is-invalid' : ''" required>
+                                    <option value="">-- Select Class Section --</option>
+                                    <option th:each="sec : ${sections}"
+                                            th:value="${sec.id}"
+                                            th:text="${sec.displayName}"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{classSectionId}">Class section is required.</div>
+                            </div>
+
+                            <!-- Assignment Type -->
+                            <div class="col-md-3">
+                                <label for="assignmentType" class="form-label fw-semibold">Assignment Type <span class="text-danger">*</span></label>
+                                <select id="assignmentType" th:field="*{assignmentType}" class="form-select" required>
+                                    <option th:each="type : ${assignmentTypes}"
+                                            th:value="${type}"
+                                            th:text="${type.displayName}"></option>
+                                </select>
+                            </div>
+
+                            <!-- Submission Type -->
+                            <div class="col-md-3">
+                                <label for="submissionType" class="form-label fw-semibold">Submission Mode <span class="text-danger">*</span></label>
+                                <select id="submissionType" th:field="*{submissionType}" class="form-select" required>
+                                    <option th:each="st : ${submissionTypes}"
+                                            th:value="${st}"
+                                            th:text="${st.displayName}"></option>
+                                </select>
+                            </div>
+
+                            <!-- Title -->
+                            <div class="col-12">
+                                <label for="title" class="form-label fw-semibold">Assignment Title <span class="text-danger">*</span></label>
+                                <input type="text" id="title" th:field="*{title}" class="form-control"
+                                       placeholder="e.g., Week 4: Relational Algebra & SQL Normalization Lab"
+                                       th:classappend="${#fields.hasErrors('title')} ? 'is-invalid' : ''" required maxlength="200" />
+                                <div class="invalid-feedback" th:errors="*{title}">Title is required.</div>
+                            </div>
+
+                            <!-- Overview Description -->
+                            <div class="col-12">
+                                <label for="description" class="form-label fw-semibold">Short Summary / Description</label>
+                                <textarea id="description" th:field="*{description}" class="form-control" rows="2"
+                                          placeholder="Brief synopsis of what this coursework entails..."></textarea>
+                            </div>
+
+                            <!-- Rich Instructions -->
+                            <div class="col-12">
+                                <label for="instructions" class="form-label fw-semibold">Detailed Instructions & Criteria</label>
+                                <textarea id="instructions" th:field="*{instructions}" class="form-control" rows="6"
+                                          placeholder="Provide complete step-by-step instructions, submission specifications, evaluation rubric, and required tools..."></textarea>
+                                <div class="form-text text-muted">Include grading rubric, deliverables, and format expectations.</div>
+                            </div>
+
+                            <!-- Dates Row -->
+                            <div class="col-md-4">
+                                <label for="openingAt" class="form-label fw-semibold">Opening Time (Optional)</label>
+                                <input type="datetime-local" id="openingAt" th:field="*{openingAt}" class="form-control" />
+                                <div class="form-text text-muted">When students may start submitting.</div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="dueAt" class="form-label fw-semibold">Submission Deadline <span class="text-danger">*</span></label>
+                                <input type="datetime-local" id="dueAt" th:field="*{dueAt}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('dueAt')} ? 'is-invalid' : ''" required />
+                                <div class="invalid-feedback" th:errors="*{dueAt}">Due date is required.</div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="closingAt" class="form-label fw-semibold">Hard Closing Cutoff (Optional)</label>
+                                <input type="datetime-local" id="closingAt" th:field="*{closingAt}" class="form-control" />
+                                <div class="form-text text-muted">Absolute final cutoff for late submissions.</div>
+                            </div>
+
+                            <!-- Score and Late Policy -->
+                            <div class="col-md-4">
+                                <label for="maxScore" class="form-label fw-semibold">Maximum Points / Score <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="1" id="maxScore" th:field="*{maxScore}" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="latePolicyCode" class="form-label fw-semibold">Late Policy</label>
+                                <select id="latePolicyCode" th:field="*{latePolicyCode}" class="form-select">
+                                    <option value="">No Late Penalty Specified</option>
+                                    <option value="PENALTY_10_PERCENT_PER_DAY">10% Deduction per Day Late</option>
+                                    <option value="PENALTY_20_PERCENT_PER_DAY">20% Deduction per Day Late</option>
+                                    <option value="NO_LATE_SUBMISSIONS">Strictly No Late Submissions</option>
+                                    <option value="INSTRUCTOR_DISCRETION">Instructor Discretion</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 d-flex align-items-center">
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input" type="checkbox" id="allowLateSubmission" th:field="*{allowLateSubmission}">
+                                    <label class="form-check-label fw-semibold" for="allowLateSubmission">
+                                        Allow Late Submissions
+                                    </label>
+                                    <div class="form-text text-muted">Accept submissions after the due date up to the closing cutoff.</div>
+                                </div>
+                            </div>
+
+                            <!-- Optional Assessment Link -->
+                            <div class="col-md-6" th:if="${not #lists.isEmpty(assessments)}">
+                                <label for="assessmentId" class="form-label fw-semibold">Link to Official Coursework Assessment</label>
+                                <select id="assessmentId" th:field="*{assessmentId}" class="form-select">
+                                    <option value="">-- Standalone Homework (No Gradebook Link) --</option>
+                                    <option th:each="asm : ${assessments}"
+                                            th:value="${asm.id}"
+                                            th:text="${asm.title + ' (Weight: ' + asm.weightPercentage + '%)'}"></option>
+                                </select>
+                                <div class="form-text text-muted">Contributes directly to official course grade calculation.</div>
+                            </div>
+
+                            <!-- Resource File Uploads -->
+                            <div class="col-md-6">
+                                <label for="resourceFiles" class="form-label fw-semibold">Coursework Resources / Attachments</label>
+                                <input type="file" id="resourceFiles" name="resourceFiles" class="form-control" multiple
+                                       data-max-size="15728640" accept=".pdf,.docx,.pptx,.xlsx,.png,.jpg,.jpeg,.txt" />
+                                <div class="form-text text-muted">Allowed: PDF, DOCX, PPTX, XLSX, PNG, JPG, TXT (Max 15MB each).</div>
+                            </div>
+
+                            <!-- Initial Status -->
+                            <div class="col-md-6">
+                                <label for="status" class="form-label fw-semibold">Workflow Status <span class="text-danger">*</span></label>
+                                <select id="status" th:field="*{status}" class="form-select" required>
+                                    <option value="DRAFT">Save as Draft (Hidden from students)</option>
+                                    <option value="PUBLISHED">Publish Immediately (Visible to enrolled students)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a th:href="@{/lecturer/assignments}" class="btn btn-outline-secondary">Cancel</a>
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                                    <i class="bi bi-save me-1"></i>Save Assignment
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+<script th:src="@{/js/assignments.js}"></script>
+</body>
+</html>
+

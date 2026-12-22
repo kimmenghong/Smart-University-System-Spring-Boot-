@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Portal · Aurelia Global University (AGU)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Core & Components CSS -->
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/role-dashboards.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/lecturer-core.css}">
+</head>
+<body class="sums-body">
+
+<div class="sums-layout">
+    <!-- Shared Sidebar -->
+    <th:block th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></th:block>
+
+    <!-- Main Content Area -->
+    <div class="sums-main-wrapper">
+        <!-- Topbar -->
+        <th:block th:replace="~{fragments/topbar :: topbar(${lecturerName}, 'ROLE_LECTURER')}"></th:block>
+
+        <main class="sums-main-content sums-content-body agu-lecturer-core">
+            <!-- STEP 5.A: Welcome Banner -->
+            <div class="welcome-banner agu-lecturer-banner">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <span class="badge bg-white text-primary fw-bold px-3 py-1 rounded-pill mb-2">Faculty Portal</span>
+                        <h1 class="h3 fw-bold mb-1" th:text="${dashboard != null ? dashboard.greeting + ', ' + dashboard.lecturerName + '!' : 'Welcome back, ' + lecturerName + '!'}">Welcome back, Faculty Lecturer!</h1>
+                        <p class="mb-0 text-white-50">
+                            <span th:text="${dashboard != null ? dashboard.department : 'Faculty portal'}">Faculty portal</span> •
+                            <span th:text="${dashboard != null ? dashboard.currentSemester : 'Teaching periods unavailable'}">Teaching periods unavailable</span>
+                        </p>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a th:href="@{/attendance}" class="btn btn-light fw-semibold text-primary px-3 shadow-sm">
+                            <i class="bi bi-calendar-check-fill me-1"></i> Attendance
+                        </a>
+                        <a th:href="@{/lecturer/grades}" class="btn btn-outline-light fw-semibold px-3">
+                            <i class="bi bi-award-fill me-1"></i> Gradebook
+                        </a>
+                        <a th:href="@{/lecturer/assignments}" class="btn btn-outline-light fw-semibold px-3">
+                            <i class="bi bi-clipboard-check me-1"></i> Coursework
+                        </a>
+                        <a th:href="@{/lecturer/examinations}" class="btn btn-outline-light fw-semibold px-3">
+                            <i class="bi bi-pencil-square me-1"></i> Exams & Assessments
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5.B: Teaching Statistics -->
+            <div class="row g-3 mb-4">
+                <!-- Total Assigned Classes -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/lecturer/classes}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon blue"><i class="bi bi-journal-bookmark-fill"></i></div>
+                                <div class="stat-card-title">Assigned Classes</div>
+                                <div class="stat-card-value" th:text="${dashboard != null ? dashboard.totalAssignedClasses : 2}">2</div>
+                            </div>
+                            <div class="stat-card-subtitle text-primary">Class Sections</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Total Courses Taught -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/courses}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon navy"><i class="bi bi-collection-fill"></i></div>
+                                <div class="stat-card-title">Courses Taught</div>
+                                <div class="stat-card-value" th:text="${dashboard != null ? dashboard.totalCoursesTaught : 2}">2</div>
+                            </div>
+                            <div class="stat-card-subtitle text-muted">Active Curriculum</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Total Enrolled Students (Distinct vs Total Seats) -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/lecturer/classes}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon green"><i class="bi bi-people-fill"></i></div>
+                                <div class="stat-card-title">Unique Students Taught</div>
+                                <div class="stat-card-value" th:text="${dashboard != null ? dashboard.uniqueStudentsCount : 0}">0</div>
+                            </div>
+                            <div class="stat-card-subtitle text-success">
+                                <i class="bi bi-journal-check me-1"></i><span th:text="${dashboard != null ? dashboard.totalEnrolledStudents : 0}">0</span> Total Course Enrollments
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Today's Scheduled Classes -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/timetable}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon amber"><i class="bi bi-calendar3-event-fill"></i></div>
+                                <div class="stat-card-title">Today's Schedule</div>
+                                <div class="fs-4 fw-bold text-navy" th:text="${dashboard != null ? dashboard.todaysScheduledClassesDisplay : '1 Scheduled Class'}">1 Scheduled Class</div>
+                            </div>
+                            <div class="stat-card-subtitle text-warning" th:text="${dashboard != null ? dashboard.pendingGradingDisplay : 'Awaiting review'}">Awaiting review</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 5.C: My Assigned Classes Cards -->
+            <div class="dashboard-panel mb-4">
+                <div class="panel-header">
+                    <h5 class="panel-title"><i class="bi bi-grid-3x3-gap-fill text-primary"></i> My Assigned Classes</h5>
+                    <a th:href="@{/lecturer/classes}" class="btn btn-sm btn-outline-primary">View Full Details &rarr;</a>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6" th:each="cls : ${assignedClasses}">
+                        <div class="class-section-card">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="course-badge" th:text="${cls.courseCode} + ' • ' + ${cls.sectionCode}">CS304 • SEC-01</span>
+                                <span class="badge bg-light text-muted border small" th:text="${cls.semester}">Semester II</span>
+                            </div>
+                            <h5 class="fw-bold text-navy mb-1" th:text="${cls.courseName}">Java Web Development</h5>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-geo-alt me-1"></i> <span th:text="${cls.classroom}">Lab 205 (ICT Center)</span> •
+                                <i class="bi bi-clock me-1"></i> <span th:text="${cls.scheduleTime}">10:30 AM - 12:00 PM</span>
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top flex-wrap gap-2">
+                                <span class="small fw-semibold text-primary">
+                                    <i class="bi bi-people me-1"></i> <span th:text="${cls.enrolledCount}">0</span> / <span th:text="${cls.capacity}">30</span> Enrolled
+                                    <span th:if="${cls.enrolledCount == 0}" class="badge bg-secondary-subtle text-secondary ms-1">Roster Empty</span>
+                                </span>
+                                <div class="d-flex gap-1 flex-wrap">
+                                    <a th:href="@{'/attendance'}" class="btn btn-sm btn-outline-success py-1 px-2" title="Mark Session Attendance">
+                                        <i class="bi bi-check2-circle"></i> Att
+                                    </a>
+                                    <a th:href="@{'/lecturer/grades'}" class="btn btn-sm btn-outline-warning py-1 px-2" title="Course Gradebook">
+                                        <i class="bi bi-award"></i> Grades
+                                    </a>
+                                    <a th:href="@{'/lecturer/classes/' + ${cls.id}}" class="btn btn-sm btn-outline-primary py-1 px-2">
+                                        Roster &rarr;
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Columns: Teaching Timetable & Faculty Announcements -->
+            <div class="row g-4 mb-4">
+                <!-- STEP 5.E: Teaching Timetable -->
+                <div class="col-lg-7">
+                    <div class="dashboard-panel h-100">
+                        <div class="panel-header d-flex justify-content-between align-items-center">
+                            <h5 class="panel-title mb-0"><i class="bi bi-calendar3 text-primary"></i> Teaching Timetable</h5>
+                            <a th:href="@{/timetable}" class="btn btn-sm btn-outline-primary py-0 px-2 small">
+                                <i class="bi bi-calendar-week me-1"></i> Full Timetable &rarr;
+                            </a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Course</th>
+                                    <th>Time</th>
+                                    <th>Room</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="slot : ${timetable}">
+                                    <td class="fw-bold text-navy small" th:text="${slot.dayOfWeek}">Monday</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark small" th:text="${slot.subjectName}">Database Systems II</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;" th:text="${slot.subjectCode}">CS301</div>
+                                    </td>
+                                    <td class="small text-muted" th:text="${slot.startTime + ' - ' + slot.endTime}">08:30 AM - 10:00 AM</td>
+                                    <td><span class="badge bg-light text-dark border small" th:text="${slot.room}">Room 402</span></td>
+                                </tr>
+                                <tr th:if="${timetable == null or #lists.isEmpty(timetable)}">
+                                    <td colspan="4" class="text-center text-muted py-3">Timetable unavailable.</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5.G: Faculty Announcements -->
+                <div class="col-lg-5">
+                    <div class="dashboard-panel h-100">
+                        <div class="panel-header">
+                            <h5 class="panel-title"><i class="bi bi-megaphone text-primary"></i> Announcements</h5>
+                            <a th:href="@{/announcements}" class="btn btn-sm btn-link text-decoration-none">All</a>
+                        </div>
+                        <div class="d-flex flex-column gap-3" th:if="${dashboard != null}">
+                            <div class="p-3 bg-light rounded-3" th:each="ann : ${dashboard.announcements}">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge bg-primary-subtle text-primary small" th:text="${ann.category}">Academic</span>
+                                    <span class="text-muted" style="font-size: 0.75rem;" th:text="${ann.date}">Oct 25, 2026</span>
+                                </div>
+                                <h6 class="fw-bold text-navy mb-1" th:text="${ann.title}">Midterm Submission Notice</h6>
+                                <p class="small text-muted mb-0" th:text="${ann.description}">Content text</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5.F: Upcoming Course Examinations -->
+            <div class="dashboard-panel mb-4" th:if="${dashboard != null && dashboard.upcomingExams != null && !dashboard.upcomingExams.isEmpty()}">
+                <div class="panel-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="panel-title mb-0"><i class="bi bi-calendar-event text-primary"></i> Upcoming Course Examinations</h5>
+                        <p class="text-muted small mb-0">Scheduled examination halls and dates for your assigned classes</p>
+                    </div>
+                    <a th:href="@{/lecturer/examinations}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil-square me-1"></i> Manage Assessments &rarr;
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject & Section</th>
+                            <th>Type</th>
+                            <th>Time</th>
+                            <th>Hall / Room</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="exam : ${dashboard.upcomingExams}">
+                            <td class="fw-bold text-primary" th:text="${#temporals.format(exam.examDate, 'EEE, MMM dd, yyyy')}">Date</td>
+                            <td>
+                                <strong th:text="${exam.courseCode}">CS304</strong>
+                                <span class="text-muted small" th:text="'(' + ${exam.sectionCode} + ')'">(SEC-01)</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle small" th:text="${exam.type}">MIDTERM</span>
+                            </td>
+                            <td class="small" th:text="${exam.timeRangeString}">09:00 AM - 11:30 AM</td>
+                            <td>
+                                <span class="badge bg-light text-dark border small" th:text="${exam.classroom}">Hall 4B</span>
+                            </td>
+                            <td class="text-end">
+                                <a th:href="@{/lecturer/examinations/{id}(id=${exam.id})}" class="btn btn-sm btn-outline-secondary py-0 px-2 small">Details</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- STEP 5.D: Student Rosters Table (Live from MySQL) -->
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <h5 class="panel-title"><i class="bi bi-people text-primary"></i> Enrolled Student Roster</h5>
+                        <p class="text-muted small mb-0">Students actively enrolled in your assigned classes.</p>
+                    </div>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+                        <i class="bi bi-people me-1"></i> Assigned classes
+                    </span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="student : ${students}">
+                            <td class="fw-bold text-primary" th:text="${student.studentCode}">SUMS001</td>
+                            <td>
+                                <div class="fw-bold text-dark" th:text="${student.fullName}">Meng Hong</div>
+                            </td>
+                            <td th:text="${student.email}">menghong@example.com</td>
+                            <td class="text-muted" th:text="${student.phone != null ? student.phone : '—'}">012345678</td>
+                            <td class="text-end">
+                                <a th:href="@{'/students/' + ${student.id}}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-person me-1"></i> View Profile
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${students == null or #lists.isEmpty(students)}">
+                            <td colspan="5" class="text-center text-muted py-4">No students are enrolled in your assigned classes yet.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+<script th:src="@{/js/notifications.js}"></script>
+</body>
+</html>

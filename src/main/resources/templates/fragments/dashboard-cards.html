@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Reusable 5 Statistic Cards Fragment with Consistent Icon Containers, Semantic Colors & Honest State Labels -->
+<div th:fragment="cards(dashboard)" class="stat-cards-grid" role="region" aria-label="Key Academic Statistics">
+    <!-- Card 1: Today's Classes -->
+    <a href="#timetable-widget" class="sums-stat-card stat-card-link text-decoration-none">
+        <div class="stat-card-header">
+            <div class="stat-icon-wrapper stat-icon-blue">
+                <i class="bi bi-calendar-event"></i>
+            </div>
+            <span class="stat-pill" th:classappend="${dashboard.todaysClassesDisplay != 'Not available'} ? 'pill-live' : 'pill-demo'"
+                  th:text="${dashboard.todaysClassesDisplay != 'Not available'} ? 'Live' : 'Phase 6'">Live</span>
+        </div>
+        <div class="stat-card-label">Today's Classes</div>
+        <div class="stat-card-value text-secondary" style="font-size: 20px;" th:text="${dashboard.todaysClassesDisplay}">Not available</div>
+        <div class="stat-card-subtext">
+            <i class="bi bi-clock-history"></i>
+            <span th:text="${dashboard.todaysClassesDisplay != 'Not available'} ? 'Enrolled Timetable' : 'Schedule module pending'">Schedule module pending</span>
+        </div>
+    </a>
+
+    <!-- Card 2: Attendance Percentage -->
+    <a th:href="@{/attendance}" class="sums-stat-card stat-card-link text-decoration-none">
+        <div class="stat-card-header">
+            <div class="stat-icon-wrapper stat-icon-green">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+            <span class="stat-pill" th:classappend="${dashboard.attendancePercentageDisplay != 'Not available'} ? 'pill-live' : 'pill-demo'"
+                  th:text="${dashboard.attendancePercentageDisplay != 'Not available'} ? 'Live' : 'Phase 6'">Live</span>
+        </div>
+        <div class="stat-card-label">Attendance Rate</div>
+        <div class="stat-card-value text-secondary" style="font-size: 20px;" th:text="${dashboard.attendancePercentageDisplay}">Not available</div>
+        <div class="stat-card-subtext">
+            <i class="bi bi-person-check"></i>
+            <span th:text="${dashboard.attendancePercentageDisplay != 'Not available'} ? 'Calculated from sessions' : 'Attendance records pending'">Attendance records pending</span>
+        </div>
+    </a>
+
+    <!-- Card 3: Overall Grade -->
+    <a th:href="@{/student/grades}" class="sums-stat-card stat-card-link text-decoration-none">
+        <div class="stat-card-header">
+            <div class="stat-icon-wrapper stat-icon-purple">
+                <i class="bi bi-award"></i>
+            </div>
+            <span class="stat-pill" th:classappend="${dashboard.overallGradeDisplay != 'Not available'} ? 'pill-live' : 'pill-demo'"
+                  th:text="${dashboard.overallGradeDisplay != 'Not available'} ? 'Live' : 'Official'">Live</span>
+        </div>
+        <div class="stat-card-label">Overall Standing</div>
+        <div class="stat-card-value text-secondary" style="font-size: 20px;" th:text="${dashboard.overallGradeDisplay}">Not available</div>
+        <div class="stat-card-subtext">
+            <i class="bi bi-journal-check"></i>
+            <span th:text="${dashboard.overallGradeDisplay != 'Not available'} ? 'Published academic marks' : 'Awaiting published grades'">Awaiting published grades</span>
+        </div>
+    </a>
+
+    <!-- Card 4: Semester GPA -->
+    <a th:href="@{/student/grades}" class="sums-stat-card stat-card-link text-decoration-none">
+        <div class="stat-card-header">
+            <div class="stat-icon-wrapper stat-icon-amber">
+                <i class="bi bi-trophy"></i>
+            </div>
+            <span class="stat-pill" th:classappend="${dashboard.gpaDisplay != 'Not available'} ? 'pill-live' : 'pill-demo'"
+                  th:text="${dashboard.gpaDisplay != 'Not available'} ? 'Live GPA' : 'Official'">Live GPA</span>
+        </div>
+        <div class="stat-card-label">Semester GPA</div>
+        <div class="stat-card-value text-secondary" style="font-size: 20px;" th:text="${dashboard.gpaDisplay}">Not available</div>
+        <div class="stat-card-subtext">
+            <i class="bi bi-bar-chart"></i>
+            <span th:text="${dashboard.gpaDisplay != 'Not available'} ? 'Credit-weighted GPA' : 'Grading scale active'">Grading scale active</span>
+        </div>
+    </a>
+
+    <!-- Card 5: Registered Students (Live MySQL) -->
+    <a th:href="@{/students}" class="sums-stat-card stat-card-link text-decoration-none border-primary-subtle">
+        <div class="stat-card-header">
+            <div class="stat-icon-wrapper stat-icon-cyan">
+                <i class="bi bi-database-check"></i>
+            </div>
+            <span class="stat-pill pill-live">Live MySQL</span>
+        </div>
+        <div class="stat-card-label">Registered Students</div>
+        <div class="stat-card-value text-primary" th:text="${dashboard.totalRegisteredStudents}">1</div>
+        <div class="stat-card-subtext highlight text-success">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Verified in smart_university_db</span>
+        </div>
+    </a>
+</div>
+
+</body>
+</html>

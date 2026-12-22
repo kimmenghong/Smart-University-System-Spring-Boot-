@@ -1,0 +1,40 @@
+/* Study notes: responsive, read-only academic resources */
+.study-workspace .study-notes-toolbar { color: var(--ops-ink); }
+.study-workspace .study-count {
+    border: 1px solid #dce5f2;
+    border-radius: 999px;
+    padding: .25rem .7rem;
+    color: #334d75;
+    background: #edf3fb;
+    font-size: .78rem;
+    font-weight: 650;
+}
+.study-workspace .study-list { display: grid; gap: .85rem; }
+.study-workspace :is(.study-note, .study-empty) {
+    padding: clamp(1rem, 2vw, 1.45rem);
+    border: 1px solid var(--ops-line);
+    border-radius: var(--ops-radius);
+    background-color: #fff;
+    box-shadow: var(--ops-shadow);
+}
+.study-workspace .study-note { display: flex; align-items: flex-start; gap: .9rem; }
+.study-workspace .study-note-symbol {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: .8rem;
+    background: #edf3fc;
+    color: #28578e;
+    font-size: 1.15rem;
+}
+.study-workspace .study-note-body { min-width: 0; }
+.study-workspace .study-note time { color: #506987; font-size: .76rem; }
+.study-workspace .study-note h3 { margin: .25rem 0 .45rem; color: var(--ops-ink); font-size: 1.06rem; overflow-wrap: anywhere; }
+.study-workspace .study-note p { margin: 0; color: #344c68; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.study-workspace .study-empty { text-align: center; color: var(--ops-ink); }
+@media (max-width: 420px) {
+    .study-workspace .study-note { gap: .65rem; }
+    .study-workspace .study-note-symbol { width: 2.1rem; height: 2.1rem; }
+}

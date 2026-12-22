@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Audit Trail — SUMS Admin</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Core & Components CSS -->
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/account-workspace.css}">
+</head>
+<body class="sums-body">
+
+<div class="sums-layout">
+    <th:block th:replace="~{fragments/sidebar :: sidebar('audit')}"></th:block>
+
+    <div class="sums-main-wrapper">
+        <th:block th:replace="~{fragments/topbar :: topbar('Administrator', 'ROLE_ADMIN')}"></th:block>
+
+        <main class="sums-content-body account-workspace">
+            <header class="account-workspace-hero">
+                <div><p class="account-workspace-kicker"><i class="bi bi-journal-text" aria-hidden="true"></i> Security activity</p>
+                    <h1>System Security Audit Logs</h1>
+                    <p class="text-muted mb-0">Review recorded sign-ins, security events, and administrative changes.</p>
+                </div>
+                <a th:href="@{/admin/dashboard}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                </a>
+            </header>
+
+            <div class="card border-0 shadow-sm rounded-3" data-account-events>
+                <div class="account-workspace-summary mb-0 border-0 rounded-0">
+                    <div><strong data-account-count th:text="${#lists.size(logs)}">0</strong> recent events</div>
+                    <label><span class="visually-hidden">Filter audit events</span><input type="search" class="form-control form-control-sm" data-account-filter placeholder="Filter events or accounts"></label>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Timestamp</th>
+                                <th>Action</th>
+                                <th>Username</th>
+                                <th>Client IP</th>
+                                <th>Event Details</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:if="${#lists.isEmpty(logs)}"><td colspan="6" class="py-4 text-center text-muted">No security events have been recorded yet.</td></tr>
+                            <tr th:each="log : ${logs}" data-account-event>
+                                <td class="fw-bold text-muted" th:text="${log.id}">1</td>
+                                <td class="small text-muted font-monospace" th:text="${#temporals.format(log.createdAt, 'yyyy-MM-dd HH:mm:ss')}">
+                                    2026-10-20 18:00:00
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${#strings.contains(log.action, 'DENIED')} ? 'bg-danger' : (${#strings.contains(log.action, 'CREATED')} ? 'bg-success' : 'bg-primary')"
+                                          th:text="${log.action}">USER_LOGIN</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border" th:text="${log.username != null ? log.username : 'SYSTEM'}">admin</span>
+                                </td>
+                                <td class="small font-monospace text-muted" th:text="${log.ipAddress}">127.0.0.1</td>
+                                <td class="small text-dark" th:text="${log.details}">Event details</td>
+                            </tr>
+                            <tr hidden data-account-no-results><td colspan="6" class="py-4 text-center text-muted">No audit events match your filter.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+<script th:src="@{/js/account-events.js}"></script>
+</body>
+</html>

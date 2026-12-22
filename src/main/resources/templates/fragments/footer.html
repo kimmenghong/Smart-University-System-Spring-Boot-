@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!-- Reusable Footer Fragment -->
+<footer th:fragment="footer" class="sums-footer" role="contentinfo">
+    <div class="footer-left">
+        <strong>Aurelia Global University (AGU)</strong> &bull; Powered by SUMS &copy; 2026.
+        <span class="d-block"><span th:replace="~{fragments/developer-credit :: credit}"></span></span>
+    </div>
+    <div class="footer-links">
+        <th:block sec:authorize="hasAnyRole('ADMIN','LECTURER')">
+            <a th:href="@{/students}">Student Directory</a>
+            <span aria-hidden="true">&bull;</span>
+        </th:block>
+        <th:block sec:authorize="hasAnyRole('LECTURER','STUDENT')">
+            <a th:href="@{/announcements}">Campus Announcements</a>
+            <span aria-hidden="true">&bull;</span>
+        </th:block>
+        <a th:href="@{/settings}">Account Settings</a>
+    </div>
+</footer>
+
+</body>
+</html>

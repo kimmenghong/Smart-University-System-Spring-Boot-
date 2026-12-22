@@ -1,0 +1,212 @@
+/* AGU SUMS - Phase 6 Step 5: Academic Gradebook & Grading System */
+
+:root {
+    --agu-navy: #0A2540;
+    --agu-dark-blue: #0b1a30;
+    --agu-blue: #0066CC;
+    --agu-gold: #c5a059;
+    --agu-gold-light: #fef9ee;
+    --agu-card-border: #e2e8f0;
+    --agu-text-muted: #64748b;
+    --agu-surface: #ffffff;
+    --agu-light-bg: #f8fafc;
+}
+
+/* Metric / Stat Cards */
+.grade-stat-card {
+    background: #ffffff;
+    border: 1px solid var(--agu-card-border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grade-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(10, 37, 64, 0.08);
+}
+
+.grade-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+/* Gradebook Matrix Table */
+.gradebook-table-container {
+    overflow-x: auto;
+    position: relative;
+    border: 1px solid var(--agu-card-border);
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.gradebook-table {
+    margin-bottom: 0;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.gradebook-table thead th {
+    background-color: #0A2540;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    border: 1px solid #16365c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.gradebook-table thead th.student-col {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    z-index: 20;
+    background-color: #081d33;
+}
+
+.gradebook-table tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    text-align: center;
+    border: 1px solid #edf2f7;
+    font-size: 0.9rem;
+}
+
+.gradebook-table tbody td.student-col {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    background-color: #ffffff;
+    z-index: 5;
+    font-weight: 600;
+    border-right: 2px solid #cbd5e1;
+}
+
+.gradebook-table tbody tr:hover td {
+    background-color: #f1f5f9;
+}
+
+.gradebook-table tbody tr:hover td.student-col {
+    background-color: #e2e8f0;
+}
+
+/* Grade Badges */
+.badge-grade-a {
+    background-color: #10b981;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+}
+
+.badge-grade-b {
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+}
+
+.badge-grade-c {
+    background-color: #f59e0b;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+}
+
+.badge-grade-d {
+    background-color: #ec4899;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+}
+
+.badge-grade-f {
+    background-color: #ef4444;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+}
+
+/* Publication Status Badges */
+.status-badge-draft {
+    background-color: #64748b;
+    color: #ffffff;
+}
+
+.status-badge-submitted {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.status-badge-under-review {
+    background-color: #8b5cf6;
+    color: #ffffff;
+}
+
+.status-badge-approved {
+    background-color: #059669;
+    color: #ffffff;
+}
+
+.status-badge-rejected {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.status-badge-published {
+    background-color: #047857;
+    color: #ffffff;
+    border: 1px solid #065f46;
+}
+
+/* Policy Verification Checklist */
+.policy-card {
+    border-left: 4px solid var(--agu-blue);
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.policy-card.compliant {
+    border-left-color: #10b981;
+}
+
+.policy-card.violation {
+    border-left-color: #ef4444;
+}
+
+/* Distribution Bar */
+.dist-bar-container {
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex;
+}
+
+.dist-bar-segment {
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+/* Score Input in Entry Sheet */
+.score-input-cell {
+    width: 110px;
+    text-align: right;
+    font-weight: 600;
+}
+

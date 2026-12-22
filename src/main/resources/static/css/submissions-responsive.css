@@ -1,0 +1,37 @@
+/* AGU SUMS - Phase 6 Step 8: Responsive Breakpoints */
+
+@media (max-width: 1024px) {
+    .submission-header-card {
+        padding: 1.25rem 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .submission-header-card {
+        padding: 1rem;
+    }
+    .submission-dropzone {
+        padding: 1.5rem 1rem;
+    }
+    .table-responsive-stack td {
+        display: block;
+        text-align: right;
+    }
+    .table-responsive-stack td:before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: #64748b;
+    }
+}
+
+@media (max-width: 390px) {
+    .submission-header-card h1 {
+        font-size: 1.25rem;
+    }
+    .btn-submit-action {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center · Aurelia Global University (AGU)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Core & Components CSS -->
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/role-dashboards.css}">
+    <link rel="stylesheet" th:href="@{/css/account-management.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-operations.css}">
+</head>
+<body class="sums-body">
+
+<div class="sums-layout">
+    <!-- Shared Sidebar -->
+    <th:block th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></th:block>
+
+    <!-- Main Content Area -->
+    <div class="sums-main-wrapper">
+        <!-- Topbar -->
+        <th:block th:replace="~{fragments/topbar :: topbar('Administrator', 'ROLE_ADMIN')}"></th:block>
+
+        <main class="sums-content-body agu-ops agu-ops--admin">
+            <!-- Greeting Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <span class="badge bg-white text-primary fw-bold px-3 py-1 rounded-pill mb-2">Campus Administration Console</span>
+                        <h1 class="h3 fw-bold mb-1" th:text="${dashboard != null ? dashboard.greeting + ', ' + dashboard.adminDisplayName + '!' : 'Welcome, System Administrator!'}">Welcome, System Administrator!</h1>
+                        <p class="mb-0 text-white-50" th:text="${dashboard != null ? dashboard.currentTimeString : 'Live University Operations & Security Portal'}">Live University Operations & Security Portal</p>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a th:href="@{/admin/users}" class="btn btn-light fw-semibold text-primary px-3 shadow-sm">
+                            <i class="bi bi-people-fill me-1"></i> User Management
+                        </a>
+                        <a th:href="@{/students/new}" class="btn btn-outline-light fw-semibold px-3">
+                            <i class="bi bi-person-plus-fill me-1"></i> Add Student
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unlinked Student Accounts Notice Banner & Authorized Workflow -->
+            <div th:if="${stats != null and stats.unlinkedStudentUsers > 0}"
+                 class="alert alert-warning border-0 shadow-sm rounded-3 mb-4 d-flex align-items-center justify-content-between flex-wrap gap-3 p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="fs-2 text-warning"><i class="bi bi-person-exclamation"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1 text-dark">Academic Profile Action Required</h6>
+                        <p class="mb-0 small text-muted">
+                            Pending student accounts: <strong th:text="${stats.unlinkedStudentUsers}">1</strong>. Link each account to the matching academic record, or create a record if one does not exist.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a th:href="@{/admin/student-linking}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-link-45deg me-1"></i>Link Student Accounts
+                    </a>
+                    <a th:href="@{/students/new}" class="btn btn-sm btn-outline-dark">
+                        <i class="bi bi-plus-circle me-1"></i>Enroll New Academic Student
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 4.A: 10 University Overview Statistics Cards -->
+            <div class="row g-3 mb-4">
+                <!-- 1. Total Students -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/students}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon blue"><i class="bi bi-mortarboard-fill"></i></div>
+                                <div class="stat-card-title">Academic Students</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.totalStudents : totalStudents}">0</div>
+                            </div>
+                            <div class="stat-card-subtitle text-muted" th:if="${stats != null and stats.unlinkedStudentUsers > 0}">
+                                <i class="bi bi-info-circle me-1 text-primary"></i><span th:text="${stats.unlinkedStudentUsers} + ' Unlinked User Account'">1 Unlinked User Account</span>
+                            </div>
+                            <div class="stat-card-subtitle text-success" th:unless="${stats != null and stats.unlinkedStudentUsers > 0}">
+                                <i class="bi bi-check-circle-fill me-1"></i>Live MySQL Records
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 2. Total Lecturers -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/lecturers}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon navy"><i class="bi bi-person-workspace"></i></div>
+                                <div class="stat-card-title">Total Lecturers</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.totalLecturers : lecturerCount}">0</div>
+                            </div>
+                            <div class="stat-card-subtitle text-primary"><i class="bi bi-person-check-fill me-1"></i>Faculty Members</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 3. Total Departments -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/departments}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon purple"><i class="bi bi-building"></i></div>
+                                <div class="stat-card-title">Total Departments</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.totalDepartments : 5}">5</div>
+                            </div>
+                            <div class="stat-card-subtitle text-muted">Faculties & Divisions</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 4. Total Courses -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/courses}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon amber"><i class="bi bi-collection-fill"></i></div>
+                                <div class="stat-card-title">Total Courses</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.totalCourses : 0}">0</div>
+                            </div>
+                            <div class="stat-card-subtitle text-muted">Curriculum Catalog</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 5. Academic Years -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/academic-years}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon green"><i class="bi bi-calendar-range"></i></div>
+                                <div class="stat-card-title">Academic Years</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.activeAcademicYears : 1}">1</div>
+                            </div>
+                            <div class="stat-card-subtitle text-success">AY 2026 / 2027</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 6. Academic Periods -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/semesters}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon blue"><i class="bi bi-calendar2-check-fill"></i></div>
+                                <div class="stat-card-title">Academic Periods</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.activeSemesters : 1}">1</div>
+                            </div>
+                            <div class="stat-card-subtitle text-primary">Semester II (Active)</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 7. Total Class Sections -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/sections}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon navy"><i class="bi bi-grid-3x3"></i></div>
+                                <div class="stat-card-title">Total Class Sections</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.totalClassSections : 0}">0</div>
+                            </div>
+                            <div class="stat-card-subtitle text-muted">Assigned Schedules</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 8. Total Enrollments -->
+                <div class="col-xl-3 col-md-6">
+                    <a th:href="@{/enrollments}" class="text-decoration-none">
+                        <div class="stat-card-sums">
+                            <div>
+                                <div class="stat-card-icon green"><i class="bi bi-card-checklist"></i></div>
+                                <div class="stat-card-title">Total Enrollments</div>
+                                <div class="stat-card-value" th:text="${stats != null ? stats.totalEnrollments : totalStudents}">0</div>
+                            </div>
+                            <div class="stat-card-subtitle text-success">Student Course Seats</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 4.E: Account Management Summary Bar -->
+            <div class="dashboard-panel mb-4">
+                <div class="panel-header">
+                    <h5 class="panel-title"><i class="bi bi-shield-check text-primary"></i> Account Management & Security Summary</h5>
+                    <a th:href="@{/admin/users}" class="btn btn-sm btn-outline-primary fw-semibold">Open User Management &rarr;</a>
+                </div>
+                <div class="row g-3 text-center">
+                    <div class="col-md-2 col-6 border-end">
+                        <div class="text-muted small fw-semibold">Total Accounts</div>
+                        <div class="fs-4 fw-bold text-navy" th:text="${stats != null ? stats.totalUsers : totalUsers}">3</div>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <div class="text-muted small fw-semibold text-success">Active Accounts</div>
+                        <div class="fs-4 fw-bold text-success" th:text="${stats != null ? stats.activeUsers : 3}">3</div>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <div class="text-muted small fw-semibold text-secondary">Disabled</div>
+                        <div class="fs-4 fw-bold text-secondary" th:text="${stats != null ? stats.disabledUsers : 0}">0</div>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <div class="text-muted small fw-semibold text-warning">Pending Approval</div>
+                        <div class="fs-4 fw-bold text-warning" th:text="${stats != null ? stats.pendingVerificationUsers : 0}">0</div>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <div class="text-muted small fw-semibold text-info">Unlinked Students</div>
+                        <div class="fs-4 fw-bold text-info" th:text="${stats != null ? stats.unlinkedStudentUsers : 0}">0</div>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <div class="text-muted small fw-semibold text-danger">Locked</div>
+                        <div class="fs-4 fw-bold text-danger" th:text="${stats != null ? stats.lockedAccounts : 0}">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 6: Academic Operations & Management Overview -->
+            <div class="dashboard-panel mb-4">
+                <div class="panel-header">
+                    <div>
+                        <h5 class="panel-title mb-0"><i class="bi bi-mortarboard-fill text-primary"></i> Academic Operations Overview (Phase 6)</h5>
+                        <p class="text-muted small mb-0">Class schedules, attendance, examinations, grades, assignments & reports</p>
+                    </div>
+                    <a th:href="@{/reports}" class="btn btn-sm btn-outline-primary fw-semibold">
+                        <i class="bi bi-file-earmark-bar-graph me-1"></i> Academic Reports &rarr;
+                    </a>
+                </div>
+                <div class="row g-3 text-center">
+                    <div class="col-md-2 col-6 border-end">
+                        <a th:href="@{/timetable}" class="text-decoration-none">
+                            <div class="text-muted small fw-semibold">Active Classes Today</div>
+                            <div class="fs-4 fw-bold text-primary" th:text="${dashboard != null ? dashboard.todaysActiveClasses : 2}">2</div>
+                            <div class="small text-muted"><i class="bi bi-calendar3 me-1"></i>Timetable</div>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <a th:href="@{/attendance}" class="text-decoration-none">
+                            <div class="text-muted small fw-semibold">Attendance Sessions</div>
+                            <div class="fs-4 fw-bold text-success" th:text="${dashboard != null ? dashboard.totalAttendanceSessions : 0}">0</div>
+                            <div class="small text-muted"><i class="bi bi-check2-circle me-1"></i>Attendance</div>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <a th:href="@{/admin/examinations}" class="text-decoration-none">
+                            <div class="text-muted small fw-semibold">Scheduled Exams</div>
+                            <div class="fs-4 fw-bold text-navy" th:text="${dashboard != null ? dashboard.upcomingExamsCount : 0}">0</div>
+                            <div class="small text-muted"><i class="bi bi-pencil-square me-1"></i><span th:text="${dashboard != null ? dashboard.examsThisWeek + ' this week' : 'Examinations'}">Examinations</span></div>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <a th:href="@{/admin/grades}" class="text-decoration-none">
+                            <div class="text-muted small fw-semibold">Pending Approvals</div>
+                            <div class="fs-4 fw-bold text-warning" th:text="${dashboard != null ? dashboard.pendingGradePublications : 0}">0</div>
+                            <div class="small text-muted"><i class="bi bi-award me-1"></i>Grade Reviews</div>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6 border-end">
+                        <a th:href="@{/assignments}" class="text-decoration-none">
+                            <div class="text-muted small fw-semibold">Course Assignments</div>
+                            <div class="fs-4 fw-bold text-info" th:text="${dashboard != null ? dashboard.totalAssignments : 0}">0</div>
+                            <div class="small text-muted"><i class="bi bi-clipboard-check me-1"></i>Homework</div>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <a th:href="@{/reports}" class="text-decoration-none">
+                            <div class="text-muted small fw-semibold">Total Submissions</div>
+                            <div class="fs-4 fw-bold text-secondary" th:text="${dashboard != null ? dashboard.totalSubmissions : 0}">0</div>
+                            <div class="small text-muted"><i class="bi bi-cloud-arrow-up me-1"></i>Submissions</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4.B & 4.C: Enrollment Analytics & Department Statistics -->
+            <div class="row g-4 mb-4">
+                <!-- Enrollment Analytics Chart -->
+                <div class="col-lg-7">
+                    <div class="dashboard-panel h-100">
+                        <div class="panel-header">
+                            <h5 class="panel-title"><i class="bi bi-graph-up text-primary"></i> Enrollment Analytics (By Semester)</h5>
+                            <span class="badge bg-primary-subtle text-primary">Actual Trends</span>
+                        </div>
+                        <div style="height: 260px;">
+                            <canvas id="adminEnrollmentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Statistics -->
+                <div class="col-lg-5">
+                    <div class="dashboard-panel h-100">
+                        <div class="panel-header">
+                            <h5 class="panel-title"><i class="bi bi-buildings text-primary"></i> Department Statistics</h5>
+                            <a th:href="@{/departments}" class="btn btn-sm btn-link text-decoration-none">View All</a>
+                        </div>
+                        <div class="table-responsive agu-scroll-table" role="region" aria-label="Dashboard data table" tabindex="0">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>Faculty / Dept</th>
+                                    <th>Students</th>
+                                    <th>Lecturers</th>
+                                    <th>Courses</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:if="${dashboard != null}" th:each="dept : ${dashboard.departmentStats}">
+                                    <td>
+                                        <div class="fw-semibold text-dark small" th:text="${dept.name}">Faculty of CS</div>
+                                        <div class="text-muted" style="font-size: 0.7rem;" th:text="${dept.code}">FCS</div>
+                                    </td>
+                                    <td class="fw-bold" th:text="${dept.studentCount}">0</td>
+                                    <td th:text="${dept.lecturerCount}">0</td>
+                                    <td th:text="${dept.courseCount}">0</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4.D & 4.F: Recent Activities & Quick Actions -->
+            <div class="row g-4 mb-4">
+                <!-- Quick Actions -->
+                <div class="col-lg-5">
+                    <div class="dashboard-panel h-100">
+                        <div class="panel-header">
+                            <h5 class="panel-title"><i class="bi bi-lightning-charge-fill text-warning"></i> Quick Actions</h5>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a th:href="@{/students/new}" class="quick-action-btn">
+                                    <i class="bi bi-person-plus-fill"></i>
+                                    <span>Add Student</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/admin/lecturers/new}" class="quick-action-btn">
+                                    <i class="bi bi-person-badge-fill"></i>
+                                    <span>Add Lecturer</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/departments}" class="quick-action-btn">
+                                    <i class="bi bi-building-add"></i>
+                                    <span>Departments</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/courses}" class="quick-action-btn">
+                                    <i class="bi bi-journal-plus"></i>
+                                    <span>Create Course</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/enrollments}" class="quick-action-btn">
+                                    <i class="bi bi-card-checklist"></i>
+                                    <span>Enrollments</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/timetable}" class="quick-action-btn">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>Timetable</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/attendance}" class="quick-action-btn">
+                                    <i class="bi bi-calendar-check-fill"></i>
+                                    <span>Attendance</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/admin/examinations}" class="quick-action-btn">
+                                    <i class="bi bi-pencil-square"></i>
+                                    <span>Exams & Tests</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/admin/grades}" class="quick-action-btn">
+                                    <i class="bi bi-award-fill"></i>
+                                    <span>Grade Approval</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/assignments}" class="quick-action-btn">
+                                    <i class="bi bi-clipboard-check"></i>
+                                    <span>Assignments</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/admin/academic-reports}" class="quick-action-btn">
+                                    <i class="bi bi-file-earmark-bar-graph"></i>
+                                    <span>Academic Reports</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a th:href="@{/admin/classrooms}" class="quick-action-btn">
+                                    <i class="bi bi-door-open"></i>
+                                    <span>Classrooms</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities (Audit Logs) -->
+                <div class="col-lg-7">
+                    <div class="dashboard-panel h-100">
+                        <div class="panel-header">
+                            <h5 class="panel-title"><i class="bi bi-journal-text text-primary"></i> Recent Academic & Security Activities</h5>
+                            <a th:href="@{/admin/audit-logs}" class="btn btn-sm btn-outline-secondary">Full Log &rarr;</a>
+                        </div>
+                        <div class="table-responsive agu-scroll-table" role="region" aria-label="Dashboard data table" tabindex="0" style="max-height: 280px; overflow-y: auto;">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>Activity</th>
+                                    <th>Operator</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="log : ${recentLogs}">
+                                    <td>
+                                        <div class="fw-bold small text-dark" th:text="${log.action}">ACTION</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;" th:text="${log.details}">Details</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border small" th:text="${log.username != null ? log.username : 'SYSTEM'}">admin</span>
+                                    </td>
+                                    <td class="text-muted" style="font-size: 0.75rem;" th:text="${#temporals.format(log.createdAt, 'MMM dd, HH:mm')}">
+                                        Oct 27, 21:00
+                                    </td>
+                                </tr>
+                                <tr th:if="${recentLogs == null or #lists.isEmpty(recentLogs)}">
+                                    <td colspan="3" class="text-center text-muted py-3">No recent activities recorded.</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+<script th:src="@{/js/notifications.js}"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById('adminEnrollmentChart');
+        if (ctx) {
+            const labels = /*[[${dashboard != null ? dashboard.enrollmentSemesterLabels : {'AY24/25 I', 'AY24/25 II', 'AY25/26 I', 'AY25/26 II', 'AY26/27 I', 'AY26/27 II'}}]]*/ [];
+            const dataCounts = /*[[${dashboard != null ? dashboard.enrollmentCounts : {42, 48, 65, 78, 95, 105}}]]*/ [];
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Student Enrollments',
+                        data: dataCounts,
+                        backgroundColor: '#0759D3',
+                        borderRadius: 6,
+                        hoverBackgroundColor: '#0546A8'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#E6EDF5' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+    });
+    /*]]>*/
+</script>
+</body>
+</html>

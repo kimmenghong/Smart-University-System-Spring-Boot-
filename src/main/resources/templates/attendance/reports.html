@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance Analytics & Reports · AGU SUMS</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-operations.css}">
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('attendance')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Administrator', 'Attendance Analytics')}"></div>
+
+        <main class="sums-content-body agu-ops agu-ops--attendance">
+            <!-- Header -->
+            <div class="academic-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <div class="agu-ops-kicker">Attendance</div>
+                    <h1 class="academic-title">
+                        <i class="bi bi-bar-chart-line-fill text-primary me-2"></i>Attendance Reports & Analytics
+                    </h1>
+                    <div class="academic-subtitle">
+                        Comprehensive institutional attendance analysis, session completion audits, and official regulatory reporting.
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a th:href="@{/admin/attendance}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Attendance Ops
+                    </a>
+                    <a th:href="@{/admin/attendance/reports/export-csv(semester=${param.semester},department=${param.department},courseId=${param.courseId},lecturerId=${param.lecturerId},sectionId=${param.sectionId},status=${param.status},startDate=${param.startDate},endDate=${param.endDate})}"
+                       class="btn btn-success">
+                        <i class="bi bi-file-earmark-spreadsheet me-1"></i>Download CSV Report
+                    </a>
+                </div>
+            </div>
+
+            <!-- Policy Alert -->
+            <div class="card border-0 shadow-sm rounded-3 mb-4 p-3 bg-light border-start border-4 border-primary">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div>
+                        <strong class="text-primary"><i class="bi bi-info-circle-fill me-1"></i>Official AGU Policy:</strong>
+                        Weighted Attendance Rate = <code>(Present + Late) / (Present + Late + Absent) × 100%</code>.
+                        Excused absences and cancelled sessions are excluded from the denominator.
+                    </div>
+                    <div>
+                        <span class="badge bg-primary px-3 py-2 fs-6" th:text="'Campus Rate: ' + ${summary.percentageDisplay}">Campus Rate: 95.0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breakdown Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 text-center">
+                        <div class="text-muted small">Total Recorded Present</div>
+                        <div class="h3 fw-bold text-success mb-0" th:text="${summary.presentCount}">0</div>
+                        <div class="text-muted small mt-1">Full sessions attended</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 text-center">
+                        <div class="text-muted small">Total Recorded Late</div>
+                        <div class="h3 fw-bold text-warning mb-0" th:text="${summary.lateCount}">0</div>
+                        <div class="text-muted small mt-1">Attended with delay</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 text-center">
+                        <div class="text-muted small">Total Recorded Absent</div>
+                        <div class="h3 fw-bold text-danger mb-0" th:text="${summary.absentCount}">0</div>
+                        <div class="text-muted small mt-1">Unexcused missed sessions</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 text-center">
+                        <div class="text-muted small">Total Recorded Excused</div>
+                        <div class="h3 fw-bold text-secondary mb-0" th:text="${summary.excusedCount}">0</div>
+                        <div class="text-muted small mt-1">Valid medical / dean excuses</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Card -->
+            <div class="card border-0 shadow-sm rounded-3 mb-4 p-3 bg-white">
+                <form th:action="@{/admin/attendance/reports}" method="get" class="row g-2 align-items-end">
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Semester</label>
+                        <select name="semester" class="form-select form-select-sm">
+                            <option value="">All Semesters</option>
+                            <option value="Semester I" th:selected="${param.semester == 'Semester I'}">Semester I</option>
+                            <option value="Semester II" th:selected="${param.semester == 'Semester II'}">Semester II</option>
+                            <option value="Summer" th:selected="${param.semester == 'Summer'}">Summer</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Department</label>
+                        <select name="department" class="form-select form-select-sm">
+                            <option value="">All Departments</option>
+                            <option th:each="dept : ${departments}" th:value="${dept}" th:text="${dept}"
+                                    th:selected="${param.department != null and param.department[0] == dept}">CS</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Course</label>
+                        <select name="courseId" class="form-select form-select-sm">
+                            <option value="">All Courses</option>
+                            <option th:each="c : ${courses}" th:value="${c.id}" th:text="${c.code + ' - ' + c.title}"
+                                    th:selected="${param.courseId != null and param.courseId[0] == c.id.toString()}">Course</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Lecturer</label>
+                        <select name="lecturerId" class="form-select form-select-sm">
+                            <option value="">All Lecturers</option>
+                            <option th:each="l : ${lecturers}" th:value="${l.id}" th:text="${l.displayName}"
+                                    th:selected="${param.lecturerId != null and param.lecturerId[0] == l.id.toString()}">Lecturer</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-sm btn-primary w-100">
+                            <i class="bi bi-funnel me-1"></i>Apply Filter
+                        </button>
+                        <a th:href="@{/admin/attendance/reports}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Report Table -->
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-table text-primary me-2"></i>Attendance Sessions Data Table
+                    </h5>
+                    <span class="text-muted small" th:text="${sessions.size()} + ' records evaluated'">0 records evaluated</span>
+                </div>
+                <div class="table-responsive agu-scroll-table" role="region" aria-label="Attendance data table" tabindex="0">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">ID</th>
+                                <th>Date</th>
+                                <th>Course</th>
+                                <th>Section</th>
+                                <th>Lecturer</th>
+                                <th>Topic</th>
+                                <th>Status</th>
+                                <th class="pe-4 text-end">Finalized By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="s : ${sessions}">
+                                <td class="ps-4 font-monospace text-muted" th:text="'#' + ${s.id}">#1</td>
+                                <td class="fw-bold" th:text="${#temporals.format(s.sessionDate, 'MMM dd, yyyy')}">Oct 26, 2026</td>
+                                <td>
+                                    <strong class="text-primary" th:text="${s.classSection.course.code}">CS304</strong>
+                                    <div class="text-muted small" th:text="${s.classSection.course.title}">Course</div>
+                                </td>
+                                <td th:text="${s.classSection.sectionCode}">SEC-01</td>
+                                <td th:text="${s.classSection.lecturer != null ? s.classSection.lecturer.displayName : 'Unassigned'}">Lecturer</td>
+                                <td th:text="${s.topic != null and !s.topic.isBlank() ? s.topic : 'Regular Lecture'}">Topic</td>
+                                <td>
+                                    <span th:if="${s.status.name() == 'FINALIZED' or s.status.name() == 'COMPLETED'}" class="badge bg-success-subtle text-success border border-success">
+                                        Finalized
+                                    </span>
+                                    <span th:if="${s.status.name() == 'DRAFT' or s.status.name() == 'SCHEDULED'}" class="badge bg-secondary-subtle text-secondary border">
+                                        Draft
+                                    </span>
+                                    <span th:if="${s.status.name() == 'OPEN'}" class="badge bg-warning-subtle text-warning-emphasis border border-warning">
+                                        Open
+                                    </span>
+                                    <span th:if="${s.status.name() == 'CANCELLED'}" class="badge bg-danger-subtle text-danger border border-danger">
+                                        Cancelled
+                                    </span>
+                                </td>
+                                <td class="pe-4 text-end text-muted small" th:text="${s.finalizedBy != null ? s.finalizedBy : '—'}">—</td>
+                            </tr>
+                            <tr th:if="${sessions.empty}">
+                                <td colspan="8" class="text-center py-5 text-muted">
+                                    <i class="bi bi-clipboard-x fs-2 d-block mb-2 opacity-50"></i>
+                                    No sessions found for the specified reporting criteria.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

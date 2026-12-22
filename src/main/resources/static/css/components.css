@@ -1,0 +1,711 @@
+/* ==========================================================================
+   SUMS Dashboard UI Components Stylesheet
+   Widgets, Stat Cards, Greeting Banner, Timetable, Tasks & Analytics
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Greeting Banner
+   ========================================================================== */
+.greeting-banner {
+    background: linear-gradient(135deg, #0759D3 0%, #1e40af 100%);
+    border-radius: var(--radius-lg);
+    padding: 32px 36px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(7, 89, 211, 0.22);
+}
+
+.greeting-banner::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: 120px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+.greeting-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -20px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.25) 0%, rgba(96, 165, 250, 0) 70%);
+    pointer-events: none;
+}
+
+.greeting-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.greeting-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(4px);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.greeting-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+}
+
+.greeting-subtitle {
+    font-size: 14.5px;
+    color: #dbeafe;
+    margin: 0 0 22px;
+    line-height: 1.6;
+}
+
+.greeting-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-banner-primary {
+    background-color: #ffffff;
+    color: var(--primary-blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.btn-banner-primary:hover {
+    background-color: #eff6ff;
+    color: var(--deep-navy);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.btn-banner-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-banner-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.greeting-illustration {
+    position: absolute;
+    right: 36px;
+    bottom: 12px;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.greeting-illustration svg {
+    max-width: 220px;
+    height: auto;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.15));
+}
+
+@media (max-width: 900px) {
+    .greeting-illustration {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   2. Statistic Cards (5 Cards)
+   ========================================================================== */
+.stat-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.sums-stat-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.sums-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: #cbd5e1;
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.stat-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.stat-icon-blue { background: #eff6ff; color: #2563eb; }
+.stat-icon-green { background: #f0fdf4; color: #16a34a; }
+.stat-icon-purple { background: #faf5ff; color: #9333ea; }
+.stat-icon-amber { background: #fffbeb; color: #d97706; }
+.stat-icon-cyan { background: #ecfeff; color: #0891b2; }
+
+.stat-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.3px;
+}
+
+.pill-live { background: #dbeafe; color: #1e40af; }
+.pill-demo { background: #f1f5f9; color: #64748b; }
+.pill-success { background: #dcfce7; color: #166534; }
+
+.stat-card-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+}
+
+.stat-card-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.stat-card-subtext {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-card-subtext.highlight {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+@media (max-width: 1400px) {
+    .stat-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .stat-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .stat-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   3. Content Cards & Layout Grids
+   ========================================================================== */
+.dashboard-grid-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.content-widget {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 24px;
+}
+
+.widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.widget-title {
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--deep-navy);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.widget-title i {
+    color: var(--primary-blue);
+    font-size: 18px;
+}
+
+.widget-action-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+}
+
+.widget-action-link:hover {
+    color: var(--primary-blue-hover);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   4. Subjects Overview Widget
+   ========================================================================== */
+.subject-item-card {
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+    background: #ffffff;
+    transition: all 0.2s;
+}
+
+.subject-item-card:hover {
+    border-color: #cbd5e1;
+    background-color: #fafbfd;
+}
+
+.subject-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.subject-code-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    background: var(--primary-blue-subtle);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 8px;
+}
+
+.subject-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.subject-lecturer {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.subject-progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-sums {
+    flex: 1;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.progress-bar-sums {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--primary-blue), #3b82f6);
+    transition: width 0.4s ease;
+}
+
+.progress-value-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    min-width: 35px;
+    text-align: right;
+}
+
+/* ==========================================================================
+   5. Today's Timetable Widget
+   ========================================================================== */
+.timetable-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.timetable-slot {
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.timetable-slot.ongoing {
+    border-left: 4px solid var(--primary-blue);
+    background-color: #f8faff;
+}
+
+.timetable-slot.completed {
+    opacity: 0.7;
+    background-color: #f8fafc;
+}
+
+.timetable-slot.upcoming {
+    border-left: 4px solid var(--color-info);
+}
+
+.timetable-time {
+    min-width: 80px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--deep-navy);
+}
+
+.timetable-details {
+    flex: 1;
+    padding: 0 14px;
+}
+
+.timetable-subject {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.timetable-meta {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timetable-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+}
+
+.badge-ongoing { background: #dbeafe; color: #1e40af; }
+.badge-completed { background: #e2e8f0; color: #475569; }
+.badge-upcoming { background: #e0f2fe; color: #0369a1; }
+
+/* ==========================================================================
+   6. Homework & Tasks Widgets
+   ========================================================================== */
+.homework-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.homework-table th {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-secondary);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #f8fafc;
+}
+
+.homework-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.homework-table tr:last-child td {
+    border-bottom: none;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+
+.task-item:hover {
+    background-color: #f8fafc;
+}
+
+.task-item.completed span.task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.task-text {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.task-priority-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.priority-high { background: #fee2e2; color: #b91c1c; }
+.priority-medium { background: #fef3c7; color: #b45309; }
+.priority-normal { background: #e2e8f0; color: #475569; }
+
+/* ==========================================================================
+   7. Fee Reminder Widget
+   ========================================================================== */
+.fee-card {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.fee-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.fee-title {
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fee-badge {
+    background: #166534;
+    color: #86efac;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+}
+
+.fee-amount {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.fee-sub {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+}
+
+.fee-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-fee-history {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-fee-history:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   8. Study Materials & Announcements
+   ========================================================================== */
+.material-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+    background: #ffffff;
+}
+
+.material-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-type-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.file-pdf { background: #fee2e2; color: #dc2626; }
+.file-pptx { background: #ffedd5; color: #ea580c; }
+.file-docx { background: #dbeafe; color: #2563eb; }
+
+.announcement-item {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: 12px;
+    background: #ffffff;
+}
+
+.announcement-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.announcement-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.announcement-author {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   9. Analytics & Charts
+   ========================================================================== */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 992px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}

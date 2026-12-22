@@ -1,0 +1,559 @@
+/* ==========================================================================
+   AURELIA GLOBAL UNIVERSITY (AGU) — OFFICIAL AUTHENTICATION SYSTEM
+   Brand Palette: Deep Navy (#081F33), Warm Gold (#D8AF61), Soft Off-White (#F8F7F4)
+   Typography: 'Playfair Display' (Serif Headings), 'Inter' (Interface & Body)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* AGU Brand Palette */
+  --agu-navy: #081F33;
+  --agu-navy-dark: #051422;
+  --agu-navy-secondary: #142D55;
+  --agu-navy-light: #1D3A63;
+  --agu-gold: #D8AF61;
+  --agu-gold-dark: #B88C3D;
+  --agu-gold-light: #F4E7CE;
+  --agu-gold-soft: #FFF9EE;
+  --agu-white: #FFFFFF;
+  --agu-bg: #F8F7F4;
+  --agu-bg-alt: #F1EFEA;
+  
+  /* Text & Border Colors */
+  --auth-text-main: #0F172A;
+  --auth-text-muted: #64748B;
+  --auth-text-light: #94A3B8;
+  --auth-border: #E2E8F0;
+  --auth-border-focus: #D8AF61;
+  
+  /* Status Colors */
+  --auth-success: #10B981;
+  --auth-warning: #F59E0B;
+  --auth-danger: #EF4444;
+  
+  /* Elevation & Shape */
+  --auth-shadow: 0 24px 60px -12px rgba(5, 20, 34, 0.45), 0 0 1px 1px rgba(216, 175, 97, 0.15);
+  --auth-radius: 1.25rem;
+  
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   Page Background & Viewport Layout
+   ========================================================================== */
+body.auth-page {
+  font-family: var(--font-sans);
+  background-color: var(--agu-navy-dark);
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(216, 175, 97, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(20, 45, 85, 0.8) 0%, transparent 50%),
+    linear-gradient(135deg, #051422 0%, #081F33 60%, #0B253D 100%);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: var(--auth-text-main);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle background architectural pattern */
+body.auth-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(216, 175, 97, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Floating Gold Atmospheric Glow */
+body.auth-page::after {
+  content: '';
+  position: absolute;
+  width: min(500px, 100%);
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216, 175, 97, 0.1) 0%, transparent 70%);
+  top: -120px;
+  right: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Container Cards
+   ========================================================================== */
+.auth-container {
+  width: 100%;
+  max-width: 1040px;
+  background: var(--agu-white);
+  border-radius: var(--auth-radius);
+  box-shadow: var(--auth-shadow);
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+  border: 1px solid rgba(216, 175, 97, 0.25);
+  backdrop-filter: blur(16px);
+}
+
+.auth-single-card {
+  width: 100%;
+  max-width: 540px;
+  background: var(--agu-white);
+  border-radius: var(--auth-radius);
+  box-shadow: var(--auth-shadow);
+  padding: 2.75rem 2.5rem;
+  position: relative;
+  z-index: 10;
+  border: 1px solid rgba(216, 175, 97, 0.25);
+}
+
+/* ==========================================================================
+   Left Hero Panel (Desktop)
+   ========================================================================== */
+.auth-hero-pane {
+  background: linear-gradient(155deg, #051422 0%, #081F33 45%, #142D55 100%);
+  color: #ffffff;
+  padding: 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(216, 175, 97, 0.2);
+}
+
+.auth-hero-pane::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(216, 175, 97, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* University Brand Badge */
+.agu-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
+.agu-auth-crest-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: rgba(216, 175, 97, 0.12);
+  border: 1px solid rgba(216, 175, 97, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.agu-auth-crest-wrap:hover {
+  transform: scale(1.05);
+}
+
+.agu-auth-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.agu-auth-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.agu-brand-name-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--agu-gold);
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.agu-brand-name-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #D4D0C8;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+/* Hero Typography */
+.agu-hero-heading {
+  font-family: var(--font-serif);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-top: 1rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.gold-period {
+  color: var(--agu-gold);
+}
+
+.agu-hero-lead {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: #CBD5E1;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+/* Academic Features List */
+.agu-hero-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.agu-hero-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  color: #E2E8F0;
+}
+
+.agu-hero-features li i {
+  color: var(--agu-gold);
+  font-size: 1.15rem;
+  background: rgba(216, 175, 97, 0.12);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(216, 175, 97, 0.25);
+  flex-shrink: 0;
+}
+
+/* Left Panel Footer */
+.agu-hero-footer {
+  border-top: 1px solid rgba(216, 175, 97, 0.2);
+  padding-top: 1.25rem;
+  font-size: 0.78rem;
+  color: #94A3B8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.agu-hero-motto {
+  color: var(--agu-gold);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Right Form Panel
+   ========================================================================== */
+.auth-form-pane {
+  padding: 3.5rem 3.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--agu-white);
+}
+
+/* Top Back to Home Link */
+.agu-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--agu-navy);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background-color: var(--agu-bg);
+  border: 1px solid var(--auth-border);
+}
+
+.agu-back-link:hover {
+  color: var(--agu-gold-dark);
+  border-color: var(--agu-gold);
+  background-color: var(--agu-gold-soft);
+  transform: translateX(-3px);
+}
+
+/* Form Headings */
+.auth-title {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.01em;
+}
+
+.auth-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--auth-text-muted);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+/* Labels & Form Controls */
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--agu-navy);
+  margin-bottom: 0.4rem;
+}
+
+.input-group {
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.input-group-text {
+  background-color: #F8FAFC;
+  border: 1.5px solid var(--auth-border);
+  border-right: none;
+  color: var(--auth-text-muted);
+  padding-left: 1rem;
+  padding-right: 0.75rem;
+  border-top-left-radius: 0.75rem !important;
+  border-bottom-left-radius: 0.75rem !important;
+  font-size: 1.1rem;
+}
+
+.form-control {
+  border: 1.5px solid var(--auth-border);
+  border-radius: 0.75rem;
+  padding: 0.78rem 1rem;
+  font-size: 0.95rem;
+  color: var(--auth-text-main);
+  transition: all 0.2s ease;
+  background-color: #F8FAFC;
+}
+
+.input-group .form-control {
+  border-left: none;
+  border-top-right-radius: 0.75rem !important;
+  border-bottom-right-radius: 0.75rem !important;
+}
+
+.input-group:focus-within .input-group-text,
+.input-group:focus-within .form-control {
+  border-color: var(--agu-gold);
+  background-color: #FFFFFF;
+}
+
+.input-group:focus-within {
+  box-shadow: 0 0 0 4px rgba(216, 175, 97, 0.16);
+  border-radius: 0.75rem;
+}
+
+/* Password Visibility Toggle */
+.input-group-password {
+  position: relative;
+}
+
+.btn-toggle-password {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+  z-index: 5;
+  transition: color 0.15s ease;
+  font-size: 1.05rem;
+}
+
+.btn-toggle-password:hover {
+  color: var(--agu-navy);
+}
+
+/* Links */
+.agu-gold-link {
+  color: var(--agu-navy);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.agu-gold-link:hover {
+  color: var(--agu-gold-dark);
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.btn-auth-primary {
+  background: linear-gradient(135deg, var(--agu-navy) 0%, #142D55 100%);
+  color: var(--agu-white);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.92rem 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(216, 175, 97, 0.35);
+  width: 100%;
+  box-shadow: 0 10px 20px -4px rgba(8, 31, 51, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-auth-primary:hover {
+  background: linear-gradient(135deg, #051422 0%, var(--agu-navy) 100%);
+  border-color: var(--agu-gold);
+  color: var(--agu-gold-light);
+  box-shadow: 0 14px 28px -4px rgba(216, 175, 97, 0.3);
+  transform: translateY(-1.5px);
+}
+
+.btn-auth-primary:active {
+  transform: translateY(0);
+}
+
+/* Alert Boxes */
+.auth-alert {
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.15rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.885rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  line-height: 1.5;
+}
+
+.auth-alert-danger {
+  background-color: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.auth-alert-warning {
+  background-color: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.auth-alert-success {
+  background-color: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+/* Footer Links */
+.auth-footer-links {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--auth-text-muted);
+}
+
+.auth-footer-links a {
+  color: var(--agu-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-footer-links a:hover {
+  color: var(--agu-gold-dark);
+  text-decoration: underline;
+}
+
+/* Demo Evaluation Box (Protected - Only under 'demo' profile) */
+.demo-credentials-box {
+  background: var(--agu-gold-soft);
+  border: 1px dashed var(--agu-gold);
+  border-radius: 0.875rem;
+  padding: 1rem 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #FFFFFF;
+  border: 1px solid var(--agu-gold-light);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--agu-navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin: 0.25rem;
+}
+
+.demo-pill:hover {
+  background: var(--agu-gold-soft);
+  border-color: var(--agu-gold);
+  color: var(--agu-gold-dark);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 991px) {
+  .auth-hero-pane {
+    display: none;
+  }
+  
+  .auth-form-pane {
+    padding: 2.75rem 2rem;
+  }
+  
+  .auth-title {
+    font-size: 1.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  body.auth-page {
+    padding: 1rem 0.75rem;
+  }
+  
+  .auth-form-pane {
+    padding: 2.25rem 1.25rem;
+  }
+  
+  .auth-title {
+    font-size: 1.65rem;
+  }
+}

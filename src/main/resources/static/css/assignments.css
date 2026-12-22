@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Aurelia Global University (AGU) — Smart University Management System (SUMS)
+   Phase 6 Step 7: Assignment & Homework Management Styling
+   ========================================================================== */
+
+:root {
+    --agu-navy: #002147;
+    --agu-navy-dark: #00152e;
+    --agu-blue: #0d6efd;
+    --agu-blue-light: #e8f0fe;
+    --agu-gold: #c5a059;
+    --agu-gold-light: #fef9e7;
+    --agu-slate-bg: #f8fafc;
+    --agu-border-color: #e2e8f0;
+    --agu-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --agu-card-hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+}
+
+.assignment-header-card {
+    background: linear-gradient(135deg, var(--agu-navy) 0%, #1a365d 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 8px 20px rgba(0, 33, 71, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.assignment-header-card::after {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(197, 160, 89, 0.15);
+    pointer-events: none;
+}
+
+.assignment-stat-card {
+    background: #ffffff;
+    border: 1px solid var(--agu-border-color);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--agu-card-shadow);
+}
+
+.assignment-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--agu-card-hover-shadow);
+}
+
+.stat-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.bg-primary-soft { background-color: #e0edff; color: #0d6efd; }
+.bg-success-soft { background-color: #d1e7dd; color: #0f5132; }
+.bg-warning-soft { background-color: #fff3cd; color: #664d03; }
+.bg-danger-soft  { background-color: #f8d7da; color: #842029; }
+.bg-purple-soft  { background-color: #ede7f6; color: #512da8; }
+.bg-info-soft    { background-color: #cff4fc; color: #055160; }
+
+.homework-card {
+    background: #ffffff;
+    border: 1px solid var(--agu-border-color);
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+    box-shadow: var(--agu-card-shadow);
+    margin-bottom: 1.25rem;
+}
+
+.homework-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: var(--agu-card-hover-shadow);
+}
+
+.homework-card-header {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.homework-card-body {
+    padding: 1.25rem;
+}
+
+.homework-card-footer {
+    border-top: 1px solid #f1f5f9;
+    padding: 0.85rem 1.25rem;
+    background-color: #fcfdfe;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Custom Deadline Indicators */
+.deadline-badge {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.deadline-due-soon {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    animation: pulse-due-soon 2s infinite;
+}
+
+@keyframes pulse-due-soon {
+    0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(255, 193, 7, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+}
+
+.deadline-overdue {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Attachment Pill */
+.attachment-pill {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    color: #334155;
+    font-size: 0.88rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.attachment-pill:hover {
+    background: #e2e8f0;
+    color: var(--agu-navy);
+}
+
+/* Homework Filter Nav */
+.homework-nav-pills .nav-link {
+    color: #475569;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.homework-nav-pills .nav-link.active {
+    background-color: var(--agu-navy);
+    color: #ffffff;
+}
+
+.homework-nav-pills .nav-link:hover:not(.active) {
+    background-color: #f1f5f9;
+    color: var(--agu-navy);
+}
+
+/* Calendar styling */
+.calendar-container {
+    background: #ffffff;
+    border: 1px solid var(--agu-border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--agu-card-shadow);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background-color: #e2e8f0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.calendar-day-header {
+    background-color: #f8fafc;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.calendar-day-cell {
+    background-color: #ffffff;
+    min-height: 110px;
+    padding: 0.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-day-cell.other-month {
+    background-color: #fcfdfe;
+    color: #94a3b8;
+}
+
+.calendar-day-cell.today {
+    background-color: #f0f7ff;
+    box-shadow: inset 0 0 0 1.5px var(--agu-blue);
+}
+
+.calendar-day-number {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.calendar-event-chip {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    text-decoration: none;
+    color: #ffffff;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.calendar-event-chip:hover {
+    opacity: 0.9;
+    color: #ffffff;
+}
+

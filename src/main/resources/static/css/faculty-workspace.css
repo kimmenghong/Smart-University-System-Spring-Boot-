@@ -1,0 +1,44 @@
+/* Faculty workflows: scoped presentation for academic operations. */
+.agu-faculty .assignment-header-card,
+.agu-faculty .submission-header-card {
+    border: 1px solid #2c4e78;
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 100% 0%, #365779, transparent 52%),
+        linear-gradient(125deg, #0f284c, #1c426f);
+    box-shadow: 0 10px 28px rgba(20, 45, 85, .14);
+    padding: clamp(1.1rem, 2.5vw, 2rem);
+    color: #fff;
+}
+.agu-faculty :is(.assignment-header-card, .submission-header-card) :is(.text-white-50, .agu-ops-kicker) {
+    color: #e0eafb !important;
+}
+.agu-faculty :is(.assignment-header-card, .submission-header-card) .agu-ops-kicker { color: #f4dba5 !important; }
+.agu-faculty h1 {
+    overflow-wrap: anywhere;
+    letter-spacing: -.026em;
+    line-height: 1.24;
+}
+.agu-faculty .agu-exam-summary {
+    background: linear-gradient(116deg, #fff, #f1f6ff);
+    border-inline-start: 4px solid #bb9151 !important;
+}
+.agu-faculty .gradebook-table-container { max-width: 100%; }
+.agu-faculty .gradebook-table-container .sticky-col { outline-offset: -2px; }
+.agu-faculty .card-header.d-flex { flex-wrap: wrap; gap: .55rem; }
+.agu-faculty .form-control:not([type="color"]), .agu-faculty .form-select { max-width: 100%; }
+.agu-faculty .dropdown-menu { max-width: calc(100vw - 2rem); }
+.agu-faculty .dropdown-menu .dropdown-item { gap: .45rem; white-space: normal; }
+.agu-faculty .dropdown-menu .dropdown-item > span:first-child { overflow-wrap: anywhere; }
+.agu-faculty .agu-report-metrics > div > div {
+    height: 100%;
+    background: #f4f8ff !important;
+    border-color: #dce5f2 !important;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767.98px) {
+    .agu-faculty :is(.assignment-header-card, .submission-header-card, .academic-header) > * { min-width: 0; }
+    .agu-faculty .card-body.p-4 { padding: 1rem !important; }
+    .agu-faculty .academic-header .btn, .agu-faculty .card-header .btn { white-space: normal; }
+    .agu-faculty .form-control, .agu-faculty .form-select { font-size: 1rem; }
+}

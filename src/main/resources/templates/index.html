@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=/dashboard">
+    <title>Redirecting to Dashboard | SUMS</title>
+</head>
+<body>
+    <p>Redirecting to <a th:href="@{/dashboard}">SUMS Dashboard</a>...</p>
+
+            <div class="text-center text-muted small py-3" role="contentinfo">
+                <span th:replace="~{fragments/developer-credit :: credit}"></span>
+            </div>
+</body>
+</html>

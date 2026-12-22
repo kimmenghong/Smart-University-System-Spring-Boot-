@@ -1,0 +1,1065 @@
+/* ==========================================================================
+   AURELIA GLOBAL UNIVERSITY (AGU) — OFFICIAL PUBLIC DESIGN SYSTEM
+   Brand Palette: Deep Navy (#081F33), Warm Gold (#D8AF61), Soft Off-White (#F8F7F4)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+  /* AGU Brand Colors */
+  --agu-navy: #081F33;
+  --agu-navy-dark: #051422;
+  --agu-navy-secondary: #142D55;
+  --agu-navy-light: #1D3A63;
+  --agu-gold: #D8AF61;
+  --agu-gold-dark: #B88C3D;
+  --agu-gold-light: #F4E7CE;
+  --agu-gold-soft: #FFF9EE;
+  --agu-white: #FFFFFF;
+  --agu-bg: #F8F7F4;
+  --agu-bg-alt: #F1EFEA;
+  --agu-text: #172B4D;
+  --agu-text-muted: #64748B;
+  --agu-text-light: #94A3B8;
+  --agu-border: #E8E5DF;
+  --agu-border-dark: #D4D0C8;
+  
+  /* Typography */
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Shadows & Radius */
+  --shadow-sm: 0 1px 3px rgba(8, 31, 51, 0.06);
+  --shadow-md: 0 4px 16px rgba(8, 31, 51, 0.08);
+  --shadow-lg: 0 12px 32px rgba(8, 31, 51, 0.12);
+  --shadow-hero: 0 20px 40px rgba(0, 0, 0, 0.25);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  
+  /* Layout */
+  --container-max: 1240px;
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body.agu-page {
+  font-family: var(--font-sans);
+  background-color: var(--agu-bg);
+  color: var(--agu-text);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Helpers */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-gold {
+  color: var(--agu-gold) !important;
+}
+
+.text-navy {
+  color: var(--agu-navy) !important;
+}
+
+.gold-period {
+  color: var(--agu-gold);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   1. TOP INFORMATION BAR
+   ========================================================================== */
+.agu-top-bar {
+  background-color: #051422;
+  color: #C3D0DE;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(216, 175, 97, 0.22);
+}
+
+.agu-top-bar .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-bar-motto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  color: #F1F5F9;
+  letter-spacing: 0.14em;
+}
+
+.motto-diamond {
+  color: var(--agu-gold);
+  font-size: 0.65rem;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #94A3B8;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   2. MAIN NAVIGATION HEADER
+   ========================================================================== */
+.agu-header {
+  background-color: var(--agu-white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 16px rgba(8, 31, 51, 0.06);
+  border-bottom: 1px solid var(--agu-border);
+  transition: box-shadow var(--transition-fast);
+}
+
+.agu-header.scrolled {
+  box-shadow: 0 4px 24px rgba(8, 31, 51, 0.12);
+}
+
+.agu-navbar {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Brand Logo & Wordmark (Left) */
+.agu-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 15px;
+}
+
+.agu-crest-img {
+  width: 46px;
+  height: 50px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+  filter: drop-shadow(0 2px 4px rgba(8, 31, 51, 0.1));
+}
+
+.agu-brand:hover .agu-crest-img {
+  transform: scale(1.05);
+}
+
+.agu-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.agu-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--agu-navy);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.agu-brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--agu-gold-dark);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Center Navigation Links */
+.agu-nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 36px;
+}
+
+.agu-nav-item {
+  position: relative;
+}
+
+.agu-nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--agu-navy);
+  text-decoration: none;
+  padding: 8px 0;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.agu-nav-link:hover,
+.agu-nav-link.active {
+  color: var(--agu-gold-dark);
+}
+
+.agu-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background-color: var(--agu-gold);
+  border-radius: 2px;
+  transition: width var(--transition-fast);
+}
+
+.agu-nav-link:hover::after,
+.agu-nav-link.active::after {
+  width: 100%;
+}
+
+/* Strictly Hide Mobile Drawer Elements on Desktop */
+.agu-mobile-drawer-header,
+.agu-mobile-drawer-cta,
+.agu-menu-close,
+.agu-menu-backdrop {
+  display: none !important;
+}
+
+/* Desktop Single Action Button (Right) */
+.agu-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.btn-agu-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--agu-navy);
+  color: var(--agu-white);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid var(--agu-navy);
+  box-shadow: 0 2px 8px rgba(8, 31, 51, 0.12);
+  transition: all var(--transition-fast);
+}
+
+.btn-agu-login:hover {
+  background-color: var(--agu-navy-secondary);
+  border-color: var(--agu-gold);
+  color: var(--agu-gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(8, 31, 51, 0.22);
+}
+
+.btn-agu-outline-sm {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--agu-navy);
+  padding: 8px 16px;
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-agu-outline-sm:hover {
+  border-color: var(--agu-gold);
+  color: var(--agu-gold-dark);
+  background-color: var(--agu-gold-soft);
+}
+
+/* Mobile Menu Toggle Button */
+.agu-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--agu-navy);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.agu-hero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--agu-navy-dark);
+  background-image: 
+    linear-gradient(90deg, 
+      rgba(8, 31, 51, 0.97) 0%, 
+      rgba(8, 31, 51, 0.90) 38%, 
+      rgba(8, 31, 51, 0.55) 68%, 
+      rgba(8, 31, 51, 0.15) 100%),
+    url('../images/agu/campus-hero.webp');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  color: var(--agu-white);
+  padding: 70px 0 90px;
+  overflow: hidden;
+}
+
+.agu-hero .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+/* Kicker Tag */
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--agu-gold);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero-kicker-bar {
+  width: 28px;
+  height: 2px;
+  background-color: var(--agu-gold);
+  display: inline-block;
+}
+
+/* Headlines */
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 4.4rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--agu-white);
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #F1F5F9;
+  margin: 0 0 22px;
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #CBD5E1;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+/* Hero Action Buttons */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-agu-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--agu-gold);
+  color: var(--agu-navy-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid var(--agu-gold);
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(216, 175, 97, 0.35);
+}
+
+.btn-agu-gold:hover {
+  background-color: var(--agu-gold-dark);
+  border-color: var(--agu-gold-dark);
+  color: var(--agu-white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(216, 175, 97, 0.45);
+}
+
+.btn-agu-hero-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: rgba(8, 31, 51, 0.45);
+  backdrop-filter: blur(8px);
+  color: var(--agu-white);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all var(--transition-fast);
+}
+
+.btn-agu-hero-outline:hover {
+  background-color: rgba(8, 31, 51, 0.75);
+  border-color: var(--agu-gold);
+  color: var(--agu-gold-light);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. QUICK ACCESS SECTION
+   ========================================================================== */
+.agu-quick-access {
+  background-color: var(--agu-white);
+  padding: 48px 0;
+  border-bottom: 1px solid var(--agu-border);
+}
+
+.agu-quick-access .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.qa-header {
+  margin-bottom: 32px;
+}
+
+.qa-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--agu-gold-dark);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.qa-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  margin: 0;
+}
+
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.qa-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--agu-bg);
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.qa-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--agu-gold);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.qa-card:hover {
+  background-color: var(--agu-white);
+  border-color: var(--agu-gold);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.qa-card:hover::before {
+  opacity: 1;
+}
+
+.qa-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.qa-number {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--agu-gold-dark);
+  margin-bottom: 4px;
+}
+
+.qa-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  margin: 0 0 4px;
+}
+
+.qa-card-desc {
+  font-size: 0.85rem;
+  color: var(--agu-text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.qa-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--agu-white);
+  border: 1px solid var(--agu-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--agu-navy);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-left: 16px;
+  transition: all var(--transition-fast);
+}
+
+.qa-card:hover .qa-icon-circle {
+  background-color: var(--agu-gold);
+  border-color: var(--agu-gold);
+  color: var(--agu-navy-dark);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   5. PUBLIC CONTENT SECTIONS (ABOUT, PROGRAMS, SERVICES, ADMISSIONS, CONTACT)
+   ========================================================================== */
+.agu-section {
+  padding: 85px 0;
+}
+
+.agu-section.bg-alt {
+  background-color: var(--agu-bg-alt);
+}
+
+.agu-section .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--agu-gold-dark);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--agu-text-muted);
+  max-width: 680px;
+  margin: 0 0 48px;
+  line-height: 1.7;
+}
+
+/* About Section Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 1rem;
+  color: var(--agu-text);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.stat-box {
+  background-color: var(--agu-white);
+  padding: 28px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--agu-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--agu-gold);
+}
+
+.stat-val {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-val span {
+  color: var(--agu-gold);
+}
+
+.stat-lbl {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--agu-text-muted);
+}
+
+/* Academic Programs Grid */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.program-card {
+  background-color: var(--agu-white);
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-smooth);
+}
+
+.program-card:hover {
+  border-color: var(--agu-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.program-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  background-color: var(--agu-gold-soft);
+  color: var(--agu-gold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+.program-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.program-desc {
+  font-size: 0.88rem;
+  color: var(--agu-text-muted);
+  line-height: 1.6;
+  margin: 0 0 20px;
+  flex-grow: 1;
+}
+
+.program-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--agu-navy);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition-fast);
+}
+
+.program-link:hover {
+  color: var(--agu-gold-dark);
+}
+
+/* Student Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background-color: var(--agu-white);
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover {
+  border-color: var(--agu-gold);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.service-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.service-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--agu-navy);
+  color: var(--agu-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.service-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  margin: 0;
+}
+
+.service-desc {
+  font-size: 0.88rem;
+  color: var(--agu-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Admissions Steps */
+.admissions-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.step-card {
+  background-color: var(--agu-white);
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.step-card:hover {
+  border-color: var(--agu-gold);
+  transform: translateY(-2px);
+}
+
+.step-number {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--agu-gold);
+  color: var(--agu-navy-dark);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--agu-navy);
+  margin: 0 0 10px;
+}
+
+.step-desc {
+  font-size: 0.88rem;
+  color: var(--agu-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Contact Grid & Form */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.contact-info-card {
+  background-color: var(--agu-white);
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-md);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--agu-gold-soft);
+  color: var(--agu-gold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--agu-gold-dark);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  color: var(--agu-text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.contact-form-card {
+  background-color: var(--agu-white);
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-md);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.agu-form-group {
+  margin-bottom: 20px;
+}
+
+.agu-form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--agu-navy);
+  margin-bottom: 6px;
+}
+
+.agu-form-control {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  border: 1px solid var(--agu-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--agu-bg);
+  transition: all var(--transition-fast);
+  color: var(--agu-text);
+}
+
+.agu-form-control:focus {
+  outline: none;
+  border-color: var(--agu-gold);
+  background-color: var(--agu-white);
+  box-shadow: 0 0 0 3px rgba(216, 175, 97, 0.2);
+}
+
+textarea.agu-form-control {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* ==========================================================================
+   6. FOOTER
+   ========================================================================== */
+.agu-footer {
+  background-color: var(--agu-navy-dark);
+  color: #94A3B8;
+  padding: 64px 0 28px;
+  border-top: 1px solid rgba(216, 175, 97, 0.2);
+}
+
+.agu-footer .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand {
+  max-width: 320px;
+}
+
+.footer-brand .agu-brand-name {
+  color: var(--agu-white);
+}
+
+.footer-motto {
+  font-size: 0.88rem;
+  color: #CBD5E1;
+  margin: 14px 0 18px;
+  line-height: 1.6;
+}
+
+.footer-badge {
+  display: inline-block;
+  background-color: rgba(216, 175, 97, 0.15);
+  color: var(--agu-gold);
+  border: 1px solid rgba(216, 175, 97, 0.3);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-heading {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--agu-white);
+  margin: 0 0 18px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #94A3B8;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--agu-gold);
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #64748B;
+}
+
+.footer-bottom a {
+  color: #94A3B8;
+  text-decoration: none;
+  margin-left: 16px;
+  transition: color var(--transition-fast);
+}
+
+.footer-bottom a:hover {
+  color: var(--agu-gold);
+}

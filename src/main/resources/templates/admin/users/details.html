@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Details — SUMS Administrator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Core & Components CSS -->
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/role-dashboards.css}">
+    <link rel="stylesheet" th:href="@{/css/account-management.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/account-workspace.css}">
+</head>
+<body class="sums-body">
+
+<div class="sums-layout">
+    <!-- Shared Sidebar -->
+    <th:block th:replace="~{fragments/sidebar :: sidebar('users')}"></th:block>
+
+    <!-- Main Content Area -->
+    <div class="sums-main-wrapper">
+        <!-- Topbar -->
+        <th:block th:replace="~{fragments/topbar :: topbar('Administrator', 'ROLE_ADMIN')}"></th:block>
+
+        <main class="sums-content-body account-workspace">
+            <!-- Breadcrumbs -->
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a th:href="@{/admin/dashboard}" class="text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/admin/users}" class="text-decoration-none">User Management</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" th:text="${user.username}">user_account</li>
+                </ol>
+            </nav>
+
+            <header class="account-workspace-hero">
+                <div><p class="account-workspace-kicker"><i class="bi bi-person-vcard" aria-hidden="true"></i> Access management</p>
+                    <h1 class="mb-1" th:text="${user.displayName}">Account Profile</h1>
+                    <p class="text-muted small mb-0">System Account ID: <span class="fw-bold" th:text="'#' + ${user.id}">#1</span></p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/admin/users}" class="btn btn-outline-secondary fw-semibold">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Accounts
+                    </a>
+                    <a th:href="@{'/admin/users/' + ${user.id} + '/edit'}" class="btn btn-primary fw-semibold shadow-sm">
+                        <i class="bi bi-pencil-square me-1"></i> Edit Account
+                    </a>
+                </div>
+            </header>
+
+            <!-- Flash Notifications -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span th:text="${successMessage}">Operation successful!</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="row g-4">
+                <!-- User Profile Card -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100">
+                        <div class="user-avatar-badge mx-auto mb-3" style="width: 72px; height: 72px; font-size: 2rem;" th:with="portrait=${user.linkedStudentId != null ? @portalPortraits.student(user.linkedStudentId,user.linkedStudentCode) : @portalPortraits.account(user.username)}"><img th:if="${portrait != null}" th:src="@{${portrait}}" class="agu-portrait agu-portrait-feature" alt="" decoding="async"><span th:if="${portrait == null}" th:text="${#strings.substring(user.displayName != null and !user.displayName.isEmpty() ? user.displayName : user.username, 0, 1)}">U</span></div>
+                        <h4 class="fw-bold text-navy mb-1" th:text="${user.displayName}">Display Name</h4>
+                        <p class="text-muted small mb-3" th:text="'@' + ${user.username}">@username</p>
+
+                        <div class="mb-3">
+                            <span class="role-pill"
+                                  th:classappend="${user.roleName == 'ROLE_ADMIN'} ? 'admin' : (${user.roleName == 'ROLE_LECTURER'} ? 'lecturer' : 'student')">
+                                <i class="bi" th:classappend="${user.roleName == 'ROLE_ADMIN'} ? 'bi-shield-lock-fill' : (${user.roleName == 'ROLE_LECTURER'} ? 'bi-person-workspace' : 'bi-mortarboard-fill')"></i>
+                                <span th:text="${user.roleName}">ROLE_ADMIN</span>
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-2 mb-4">
+                            <span th:if="${user.enabled and !user.accountLocked}" class="status-badge active"><i class="bi bi-check-circle-fill"></i> Active</span>
+                            <span th:if="${!user.enabled}" class="status-badge disabled"><i class="bi bi-slash-circle-fill"></i> Disabled</span>
+                            <span th:if="${user.accountLocked}" class="status-badge locked"><i class="bi bi-lock-fill"></i> Locked</span>
+                            <span th:if="${user.emailVerified}" class="status-badge verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <!-- Quick Action Toggles -->
+                        <div class="d-grid gap-2">
+                            <form th:if="${user.enabled}" th:action="@{'/admin/users/' + ${user.id} + '/disable'}" method="post">
+                                <button type="submit" class="btn btn-outline-warning w-100 btn-sm" onclick="return confirm('Disable this user account?')">
+                                    <i class="bi bi-slash-circle me-1"></i> Disable Account
+                                </button>
+                            </form>
+                            <form th:if="${!user.enabled}" th:action="@{'/admin/users/' + ${user.id} + '/enable'}" method="post">
+                                <button type="submit" class="btn btn-outline-success w-100 btn-sm">
+                                    <i class="bi bi-check-circle me-1"></i> Enable Account
+                                </button>
+                            </form>
+                            <form th:if="${!user.accountLocked}" th:action="@{'/admin/users/' + ${user.id} + '/lock'}" method="post">
+                                <button type="submit" class="btn btn-outline-danger w-100 btn-sm" onclick="return confirm('Lock this user account?')">
+                                    <i class="bi bi-lock me-1"></i> Lock Account
+                                </button>
+                            </form>
+                            <form th:if="${user.accountLocked}" th:action="@{'/admin/users/' + ${user.id} + '/unlock'}" method="post">
+                                <button type="submit" class="btn btn-outline-info w-100 btn-sm">
+                                    <i class="bi bi-unlock me-1"></i> Unlock Account
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Attributes & Academic Profile -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                        <h5 class="fw-bold text-navy border-bottom pb-2 mb-3">Account Details & Identity</h5>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="text-muted small fw-semibold">Email Address</div>
+                                <div class="fw-bold text-dark" th:text="${user.email}">user@sums.edu.kh</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-muted small fw-semibold">Role Authority</div>
+                                <div class="fw-bold text-dark" th:text="${user.roleName} + ' — ' + ${user.roleDescription}">ROLE_STUDENT</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-muted small fw-semibold">Account Established</div>
+                                <div class="fw-bold text-dark" th:text="${user.formattedCreatedAt}">Oct 27, 2026</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-muted small fw-semibold">Credential Storage</div>
+                                <div class="badge bg-light text-muted border">BCrypt Secured (Hidden)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academic Profile Link Details -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center border-bottom pb-2 mb-3">
+                            <h5 class="fw-bold text-navy mb-0">Linked Academic Profile</h5>
+                            <a th:if="${user.linkedStudentId != null}" th:href="@{/students/{id}(id=${user.linkedStudentId})}" class="btn btn-sm btn-outline-primary">View Student Record</a>
+                            <a th:if="${user.linkedProfileType == 'LECTURER'}" th:href="@{/lecturers}" class="btn btn-sm btn-outline-primary">Lecturer Directory</a>
+                            <a th:if="${user.linkedProfileType == 'NONE' and user.roleName == 'ROLE_STUDENT'}" th:href="@{/admin/student-linking}" class="btn btn-sm btn-outline-primary">Link Student Record</a>
+                        </div>
+
+                        <div th:if="${user.linkedProfileType == 'STUDENT'}">
+                            <div class="p-3 bg-light rounded-3 d-flex align-items-center gap-3">
+                                <div class="rounded-circle bg-success-subtle p-3 text-success fs-4">
+                                    <i class="bi bi-mortarboard-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-navy fs-5" th:text="${user.linkedStudentName}">Student Full Name</div>
+                                    <div class="text-muted small">
+                                        Student Code: <span class="badge bg-dark" th:text="${user.linkedStudentCode}">STU-001</span> •
+                                        View the student record for contact and enrollment details.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div th:if="${user.linkedProfileType == 'LECTURER'}">
+                            <div class="p-3 bg-light rounded-3 d-flex align-items-center gap-3">
+                                <div class="rounded-circle bg-info-subtle p-3 text-info fs-4">
+                                    <i class="bi bi-person-workspace"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-navy fs-5" th:text="${user.displayName}">Faculty Member</div>
+                                    <div class="text-muted small">Faculty account. See the lecturer directory for current teaching assignments.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div th:if="${user.linkedProfileType == 'ADMIN'}">
+                            <div class="p-3 bg-light rounded-3 d-flex align-items-center gap-3">
+                                <div class="rounded-circle bg-danger-subtle p-3 text-danger fs-4">
+                                    <i class="bi bi-shield-lock-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-navy fs-5">System Administrator</div>
+                                    <div class="text-muted small">Full administrative authority across all modules and audit trails.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div th:if="${user.linkedProfileType == 'NONE'}" class="text-center py-4 text-muted">
+                            <i class="bi bi-link-45deg fs-2 d-block mb-2"></i>
+                            This account is not currently linked to an academic student or faculty profile.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

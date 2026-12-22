@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications — Smart University Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Core & Components CSS -->
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/role-dashboards.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/account-workspace.css}">
+</head>
+<body class="sums-body">
+
+<div class="sums-layout">
+    <!-- Shared Sidebar -->
+    <th:block th:replace="~{fragments/sidebar :: sidebar('notifications')}"></th:block>
+
+    <!-- Main Content Area -->
+    <div class="sums-main-wrapper">
+        <!-- Topbar -->
+        <th:block th:replace="~{fragments/topbar :: topbar('University User', 'ROLE_STUDENT')}"></th:block>
+
+        <main class="sums-content-body account-workspace">
+            <!-- Breadcrumbs -->
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Notifications</li>
+                </ol>
+            </nav>
+
+            <header class="account-workspace-hero">
+                <div><p class="account-workspace-kicker"><i class="bi bi-bell" aria-hidden="true"></i> Campus inbox</p>
+                    <h1>Campus Notifications</h1>
+                    <p class="text-muted small mb-0">Review updates sent to your account. Unread items stay highlighted until you mark them as read.</p>
+                    <a th:href="@{/announcements}" class="btn btn-sm btn-outline-primary mt-2">Campus announcements</a>
+                </div>
+                <div class="d-flex gap-2" th:if="${unreadCount > 0}">
+                    <form th:action="@{/notifications/read-all}" method="post">
+                        <button type="submit" class="btn btn-outline-primary btn-sm fw-semibold">
+                            <i class="bi bi-check2-all me-1"></i> Mark All as Read
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <!-- Flash Alert -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span th:text="${successMessage}">Notification status updated.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span th:text="${errorMessage}">An error occurred.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Notifications List Panel -->
+            <div class="dashboard-panel p-0 overflow-hidden">
+                <div class="p-3 border-bottom bg-light d-flex justify-content-between align-items-center">
+                    <div class="fw-bold text-navy">
+                        <i class="bi bi-bell-fill text-primary me-2"></i> Your Notification Feed
+                    </div>
+                    <span class="badge bg-primary" th:text="${unreadCount} + ' Unread'">0 Unread</span>
+                </div>
+
+                <div class="list-group list-group-flush">
+                    <div th:each="n : ${notifications}"
+                         class="list-group-item p-3 d-flex align-items-start justify-content-between gap-3"
+                         th:classappend="${!n.isRead} ? 'bg-primary-subtle bg-opacity-10' : ''">
+
+                        <div class="d-flex gap-3 align-items-start">
+                            <div class="rounded-circle p-2 fs-4"
+                                 th:classappend="${n.category == 'ACCOUNT'} ? 'bg-info-subtle text-info' : (${n.category == 'ENROLLMENT'} ? 'bg-success-subtle text-success' : 'bg-primary-subtle text-primary')">
+                                <i class="bi" th:classappend="${n.category == 'ACCOUNT'} ? 'bi-shield-check' : (${n.category == 'ENROLLMENT'} ? 'bi-mortarboard' : 'bi-megaphone')"></i>
+                            </div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <h6 class="fw-bold text-navy mb-0" th:text="${n.title}">Notification Title</h6>
+                                    <span class="badge bg-light text-muted border small" th:text="${n.category}">SYSTEM</span>
+                                    <span th:if="${!n.isRead}" class="badge bg-primary small">New</span>
+                                </div>
+                                <p class="text-muted small mb-1" th:text="${n.message}">Notification detailed message content.</p>
+                                <div class="small text-muted" style="font-size: 0.75rem;">
+                                    <i class="bi bi-clock me-1"></i> <span th:text="${n.timeAgo}">2 hours ago</span> •
+                                    <span th:text="${n.formattedCreatedAt}">Oct 27, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <a th:if="${n.targetUrl != null and !n.targetUrl.isEmpty()}" th:href="${n.targetUrl}" class="btn btn-sm btn-outline-secondary">
+                                View <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <form th:if="${!n.isRead}" th:action="@{'/notifications/' + ${n.id} + '/read'}" method="post">
+                                <button type="submit" class="btn btn-sm btn-link text-primary text-decoration-none" title="Mark as read">
+                                    <i class="bi bi-check2"></i> Mark read
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div th:if="${notifications == null or #lists.isEmpty(notifications)}" class="text-center py-5">
+                        <i class="bi bi-bell-slash text-muted" style="font-size: 3rem;"></i>
+                        <h5 class="fw-bold text-navy mt-3 mb-1">You’re all caught up</h5>
+                        <p class="text-muted small mb-0">You're completely caught up on campus updates and alerts.</p>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div th:if="${notificationPage != null and notificationPage.totalPages > 1}" class="p-3 border-top d-flex justify-content-between align-items-center">
+                    <span class="text-muted small" th:text="'Page ' + (${notificationPage.number + 1}) + ' of ' + ${notificationPage.totalPages}">Page 1 of 1</span>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item" th:classappend="${notificationPage.first} ? 'disabled'">
+                            <a class="page-link" th:href="@{/notifications(page=${notificationPage.number - 1})}">&laquo;</a>
+                        </li>
+                        <li class="page-item" th:each="p : ${#numbers.sequence(0, notificationPage.totalPages - 1)}" th:classappend="${p == notificationPage.number} ? 'active'">
+                            <a class="page-link" th:href="@{/notifications(page=${p})}" th:text="${p + 1}">1</a>
+                        </li>
+                        <li class="page-item" th:classappend="${notificationPage.last} ? 'disabled'">
+                            <a class="page-link" th:href="@{/notifications(page=${notificationPage.number + 1})}">&raquo;</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+<script th:src="@{/js/notifications.js}"></script>
+</body>
+</html>

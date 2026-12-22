@@ -1,0 +1,310 @@
+/* ==========================================================================
+   AURELIA GLOBAL UNIVERSITY (AGU) — RESPONSIVE STYLESHEET
+   Breakpoints: 1440px, 1280px, 1024px, 768px, 480px, 390px, 375px
+   ========================================================================== */
+
+/* Laptop & Medium Desktop (1280px - 1025px) */
+@media (max-width: 1280px) {
+  .hero-title {
+    font-size: 3.8rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.55rem;
+  }
+  
+  .programs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .admissions-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet Landscape (1024px and below) */
+@media (max-width: 1024px) {
+  .agu-nav-links {
+    gap: 18px;
+  }
+  
+  .agu-nav-link {
+    font-size: 0.85rem;
+  }
+  
+  .agu-hero {
+    min-height: 75vh;
+    padding: 60px 0 80px;
+  }
+  
+  .hero-title {
+    font-size: 3.4rem;
+  }
+  
+  .qa-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+/* Tablet Portrait (768px and below) */
+@media (max-width: 768px) {
+  .agu-top-bar {
+    font-size: 0.7rem;
+    padding: 6px 0;
+  }
+  
+  .top-bar-right {
+    display: none;
+  }
+  
+  .top-bar-motto {
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .agu-menu-toggle {
+    display: block !important;
+  }
+  
+  .agu-nav-actions {
+    display: none !important;
+  }
+  
+  .agu-nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background-color: var(--agu-white);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 0 36px 0;
+    box-shadow: -4px 0 28px rgba(8, 31, 51, 0.2);
+    transition: right var(--transition-smooth);
+    z-index: 1050;
+    gap: 0;
+    overflow-y: auto;
+  }
+  
+  .agu-nav-links.show {
+    right: 0;
+  }
+
+  .agu-mobile-drawer-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px 24px;
+    background-color: var(--agu-navy);
+    color: var(--agu-white);
+    border-bottom: 1px solid rgba(216, 175, 97, 0.3);
+  }
+
+  .mobile-brand-title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--agu-gold-light);
+  }
+
+  .agu-menu-close {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--agu-white);
+    font-size: 1.6rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: color var(--transition-fast);
+  }
+
+  .agu-menu-close:hover {
+    color: var(--agu-gold);
+  }
+
+  .agu-nav-item {
+    width: 100%;
+    border-bottom: 1px solid var(--agu-border);
+  }
+
+  .agu-nav-link {
+    display: block;
+    padding: 16px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .agu-nav-link::after {
+    display: none;
+  }
+
+  .agu-mobile-drawer-cta {
+    display: block !important;
+    width: 100%;
+    padding: 24px;
+  }
+
+  .agu-menu-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(8, 31, 51, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 1040;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .agu-menu-backdrop.show {
+    display: block !important;
+    opacity: 1;
+  }
+  
+  /* Hero Mobile Styling */
+  .agu-hero {
+    min-height: 70vh;
+    padding: 50px 0 70px;
+    background-image: 
+      linear-gradient(180deg, 
+        rgba(8, 31, 51, 0.95) 0%, 
+        rgba(8, 31, 51, 0.88) 70%, 
+        rgba(8, 31, 51, 0.75) 100%),
+      url('../images/agu/campus-hero.webp');
+    background-position: center center;
+  }
+  
+  .hero-title {
+    font-size: 2.9rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.35rem;
+  }
+  
+  .hero-lead {
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .hero-actions .btn-agu-gold,
+  .hero-actions .btn-agu-hero-outline {
+    width: 100%;
+  }
+  
+  /* Content sections */
+  .agu-section {
+    padding: 60px 0;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .programs-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .admissions-steps {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .footer-bottom div:last-child {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+  }
+}
+
+/* Mobile Screen (390px & 375px) */
+@media (max-width: 480px) {
+  .agu-brand-name {
+    font-size: 1.15rem;
+  }
+  
+  .agu-brand-sub {
+    font-size: 0.55rem;
+  }
+  
+  .agu-crest-img {
+    width: 36px;
+    height: 40px;
+  }
+  
+  .hero-title {
+    font-size: 2.45rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .hero-lead {
+    font-size: 0.9rem;
+  }
+  
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .qa-card {
+    padding: 20px 18px;
+  }
+  
+  .qa-card-title {
+    font-size: 1.1rem;
+  }
+  
+  .qa-icon-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provision Faculty Account — Administrator Console</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Core & Components CSS -->
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+</head>
+<body class="sums-body">
+
+<div class="sums-layout">
+    <!-- Sidebar -->
+    <th:block th:replace="~{fragments/sidebar :: sidebar('accounts')}"></th:block>
+
+    <div class="sums-main-wrapper">
+        <!-- Topbar -->
+        <th:block th:replace="~{fragments/topbar :: topbar('Administrator', 'ROLE_ADMIN')}"></th:block>
+
+        <main class="sums-main-content">
+            <!-- Header Breadcrumb & Actions -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Provision Faculty / Lecturer Account</h2>
+                    <p class="text-muted small mb-0">Secure administrator-controlled onboarding with server-assigned <code>ROLE_LECTURER</code> authority.</p>
+                </div>
+                <div>
+                    <a th:href="@{/admin/accounts}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Accounts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Success Notification Card -->
+            <div th:if="${successMessage}" class="alert alert-success border-0 shadow-sm p-4 mb-4 rounded-3">
+                <div class="d-flex align-items-start gap-3">
+                    <i class="bi bi-check-circle-fill text-success fs-3"></i>
+                    <div class="flex-grow-1">
+                        <h5 class="fw-bold mb-1" th:text="${successMessage}">Faculty Account Provisioned!</h5>
+                        <p class="small text-muted mb-2">
+                            Account: <strong class="text-dark" th:text="${createdUsername}">username</strong> •
+                            Email: <strong class="text-dark" th:text="${createdEmail}">email</strong>
+                        </p>
+                        <div class="p-3 bg-light border rounded-3 mt-2">
+                            <span class="small fw-bold text-dark d-block mb-1">One-Time Faculty Onboarding Activation URL:</span>
+                            <code class="user-select-all text-primary small d-block mb-2" th:text="${activationUrl}">http://localhost:8080/activate?token=...</code>
+                            <span class="badge bg-primary" th:text="${emailDispatched ? 'Dispatched via SMTP' : 'Local Dev Mode Ready'}">Status</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Notification Alert -->
+            <div th:if="${errorMessage}" class="alert alert-danger border-0 shadow-sm p-3 mb-4 rounded-3 d-flex align-items-center gap-2">
+                <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                <span th:text="${errorMessage}">Error creating lecturer account.</span>
+            </div>
+
+            <!-- Provisioning Form Card -->
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-4">
+                    <form th:action="@{/admin/lecturers/new}" th:object="${lecturerAccountForm}" method="post" novalidate>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="displayName" class="form-label fw-semibold">Faculty Full Name & Title</label>
+                                <input type="text" id="displayName" th:field="*{displayName}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('displayName')} ? 'is-invalid' : ''"
+                                       placeholder="e.g. Dr. Sarah Jenkins" required autofocus>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="employeeId" class="form-label fw-semibold">Faculty / Employee ID</label>
+                                <input type="text" id="employeeId" th:field="*{employeeId}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('employeeId')} ? 'is-invalid' : ''"
+                                       placeholder="e.g. LEC-2026-042" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('employeeId')}" th:errors="*{employeeId}"></div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="department" class="form-label fw-semibold">Department / Faculty</label>
+                                <input type="text" id="department" th:field="*{department}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('department')} ? 'is-invalid' : ''"
+                                       placeholder="e.g. Computer Science & Engineering" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">Official University Faculty Email</label>
+                                <input type="email" id="email" th:field="*{email}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                       placeholder="sjenkins@sums.edu.kh" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="username" class="form-label fw-semibold">Account Username</label>
+                                <input type="text" id="username" th:field="*{username}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('username')} ? 'is-invalid' : ''"
+                                       placeholder="e.g. sjenkins" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Assigned Security Role</label>
+                                <input type="text" class="form-control bg-light" value="ROLE_LECTURER (Strictly Enforced Server-Side)" disabled>
+                                <div class="form-text small text-muted">Role permissions are locked by system security policy.</div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info border-0 bg-light p-3 rounded-3 small mb-4">
+                            <i class="bi bi-shield-lock-fill text-primary me-1"></i>
+                            <strong>Zero Plaintext Secret Policy:</strong>
+                            No default password is transmitted in plaintext. An invitation link with a cryptographically secure one-time token will be generated, allowing the instructor to establish their personal password.
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/admin/accounts}" class="btn btn-light px-4">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-4 fw-semibold shadow-sm">
+                                <i class="bi bi-person-plus-fill me-1"></i> Provision Faculty Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+            <div class="text-center text-muted small py-3" role="contentinfo">
+                <span th:replace="~{fragments/developer-credit :: credit}"></span>
+            </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

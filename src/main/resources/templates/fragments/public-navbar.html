@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+
+<!-- AGU PRESTIGIOUS PUBLIC NAVBAR -->
+<header th:fragment="publicNavbar" class="agu-header-wrapper">
+  <!-- Top Information Bar -->
+  <div class="agu-top-bar">
+    <div class="container">
+      <div class="top-bar-motto">
+        <span class="motto-diamond">&#9670;</span>
+        <span>A GLOBAL COMMUNITY. A BRIGHTER TOMORROW.</span>
+      </div>
+      <div class="top-bar-right">
+        <span>Aurelia Global University (AGU) / Student Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav class="agu-header" aria-label="Main University Navigation">
+    <div class="agu-navbar">
+      <!-- University Brand (Left) -->
+      <a th:href="@{/}" class="agu-brand">
+        <img th:src="@{/images/agu/agu-crest.svg}" alt="AGU Crest" class="agu-crest-img" />
+        <div class="agu-brand-text">
+          <span class="agu-brand-name">Aurelia</span>
+          <span class="agu-brand-sub">Global University &middot; AGU</span>
+        </div>
+      </a>
+
+      <!-- Center Desktop Navigation Links -->
+      <ul class="agu-nav-links" id="aguNavLinks">
+        <!-- Close button (strictly mobile drawer only, hidden on desktop via CSS) -->
+        <li class="agu-mobile-drawer-header">
+          <div class="mobile-brand-title">AGU Navigation</div>
+          <button type="button" class="agu-menu-close" id="aguMenuClose" aria-label="Close Navigation Menu">&times;</button>
+        </li>
+
+        <li class="agu-nav-item">
+          <a th:href="@{/}" class="agu-nav-link" th:classappend="${activePage == 'home'} ? 'active' : ''">Home</a>
+        </li>
+        <li class="agu-nav-item">
+          <a href="#about" class="agu-nav-link">About AGU</a>
+        </li>
+        <li class="agu-nav-item">
+          <a href="#programs" class="agu-nav-link">Programs</a>
+        </li>
+        <li class="agu-nav-item">
+          <a href="#admissions" class="agu-nav-link">Admissions</a>
+        </li>
+        <li class="agu-nav-item">
+          <a href="#student-services" class="agu-nav-link">Campus Life</a>
+        </li>
+        <li class="agu-nav-item">
+          <a href="#contact" class="agu-nav-link">Contact</a>
+        </li>
+
+        <!-- Mobile Drawer CTA (strictly mobile drawer only, hidden on desktop via CSS) -->
+        <li class="agu-mobile-drawer-cta">
+          <th:block th:if="${isAuthenticated}">
+            <a th:href="${dashboardUrl}" class="btn-agu-login w-100 justify-content-center">
+              <i class="bi bi-speedometer2 me-2"></i>
+              <span th:text="${dashboardLabel}">My Dashboard</span>
+            </a>
+          </th:block>
+          <th:block th:unless="${isAuthenticated}">
+            <a th:href="@{/login}" class="btn-agu-login w-100 justify-content-center">
+              <i class="bi bi-box-arrow-in-right me-2"></i>
+              <span>Login</span>
+            </a>
+          </th:block>
+        </li>
+      </ul>
+
+      <!-- Desktop Single CTA Button (Right) -->
+      <div class="agu-nav-actions">
+        <th:block th:if="${isAuthenticated}">
+          <a th:href="${dashboardUrl}" class="btn-agu-login" id="desktopDashboardBtn">
+            <i class="bi bi-speedometer2 me-2"></i>
+            <span th:text="${dashboardLabel}">My Dashboard</span>
+          </a>
+        </th:block>
+        <th:block th:unless="${isAuthenticated}">
+          <a th:href="@{/login}" class="btn-agu-login" id="desktopLoginBtn">
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            <span>Login</span>
+          </a>
+        </th:block>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" class="agu-menu-toggle" id="aguMenuToggle" aria-label="Open Navigation Menu">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Backdrop Overlay -->
+  <div class="agu-menu-backdrop" id="aguMenuBackdrop"></div>
+</header>
+
+</body>
+</html>

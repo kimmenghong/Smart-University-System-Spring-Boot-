@@ -1,0 +1,31 @@
+/* Account-scoped campus bulletin. No content is created by this stylesheet. */
+.campus-bulletin .campus-feed { display: grid; gap: 1rem; min-width: 0; }
+.campus-bulletin .campus-feed-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.campus-bulletin .campus-feed-header h2 { margin: 0 0 .2rem; font-size: 1.125rem; font-weight: 800; color: var(--text-primary, #172b4d); }
+.campus-bulletin :is(.campus-feed-header p,.campus-notice-meta time,.campus-empty p) { color: var(--text-secondary, #64748b); font-size: .85rem; }
+.campus-bulletin .campus-feed-count,.campus-bulletin .campus-notice-category,.campus-bulletin .campus-latest {
+    background: var(--primary-blue-light, #eff5ff); color: #154c9d;
+    border-radius: 2rem; padding: .24rem .64rem; font-weight: 700; font-size: .74rem; white-space: nowrap;
+}
+.campus-bulletin .campus-latest { color: #75531a; background: #fff3d8; }
+.campus-bulletin .campus-notice-list { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.campus-bulletin :is(.campus-notice,.campus-empty) {
+    background: var(--surface-card, #fff); border: 1px solid var(--border-color, #dbe5f0);
+    padding: clamp(.95rem,3vw,1.45rem); border-radius: 1rem; box-shadow: 0 6px 20px rgb(23 43 77 / 4%);
+}
+.campus-bulletin .campus-notice-list li:first-child .campus-notice { border-inline-start: 3px solid #d4ad63; }
+.campus-bulletin .campus-notice { display: flex; align-items: flex-start; gap: clamp(.65rem,2vw,1.1rem); }
+.campus-bulletin .campus-notice-body { min-width: 0; overflow-wrap: anywhere; }
+.campus-bulletin .campus-icon {
+    display: inline-grid; place-items: center; flex: 0 0 auto; inline-size: 2.4rem; block-size: 2.4rem;
+    border-radius: .7rem; color: #154c9d; background: var(--primary-blue-light, #eff5ff);
+}
+.campus-bulletin .campus-notice-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem .65rem; margin-bottom: .55rem; }
+.campus-bulletin :is(.campus-notice,.campus-empty) h3 { color: var(--text-primary,#172b4d); font-size: 1.06rem; font-weight: 800; margin: 0 0 .3rem; }
+.campus-bulletin .campus-notice p { color: var(--text-secondary,#64748b); white-space: pre-line; line-height: 1.6; margin: 0; max-width: 85ch; }
+.campus-bulletin .campus-empty { text-align: center; padding-block: clamp(1.7rem,6vw,3rem); }
+.campus-bulletin .campus-empty .campus-icon { margin-bottom: .7rem; }
+@media (max-width: 420px) {
+    .campus-bulletin .account-workspace-hero .btn { width: 100%; }
+    .campus-bulletin .campus-notice .campus-icon { inline-size: 1.65rem; block-size: 1.65rem; }
+}

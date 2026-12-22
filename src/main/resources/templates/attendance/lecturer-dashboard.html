@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faculty Attendance Dashboard · AGU SUMS</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/lecturer-core.css}">
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('attendance')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Faculty Member', 'Attendance Operations')}"></div>
+
+        <main class="sums-content-body agu-ops agu-ops--attendance agu-lecturer-core">
+            <!-- Header -->
+            <div class="academic-header agu-lecturer-heading d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <div class="agu-ops-kicker">Attendance</div>
+                    <h1 class="academic-title">
+                        <i class="bi bi-person-check-fill text-primary me-2"></i>Faculty Attendance Management
+                    </h1>
+                    <div class="academic-subtitle">
+                        Record daily student attendance, manage timetable sessions, and finalize class rosters.
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a th:href="@{/lecturer/attendance/sessions/new}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i>Schedule Session
+                    </a>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><span th:text="${successMessage}">Success</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${errorMessage}">Error</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Overview Metrics -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-3 p-3">
+                        <div class="text-muted small mb-1">Assigned Classes</div>
+                        <div class="h3 fw-bold text-primary mb-0" th:text="${sections.size()}">0</div>
+                        <div class="text-secondary small mt-1">Active sections this semester</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-3 p-3">
+                        <div class="text-muted small mb-1">Today's Class Sessions</div>
+                        <div class="h3 fw-bold text-success mb-0" th:text="${todaySessions.size()}">0</div>
+                        <div class="text-secondary small mt-1">Sessions scheduled today</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-3 p-3">
+                        <div class="text-muted small mb-1">Awaiting Finalization</div>
+                        <div class="h3 fw-bold text-warning mb-0" th:text="${draftCount}">0</div>
+                        <div class="text-secondary small mt-1">Draft or open sessions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Sessions Card (if any) -->
+            <div class="card border-0 shadow-sm rounded-3 mb-4" th:if="${!todaySessions.empty}">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-calendar2-day text-primary me-2"></i>Today's Attendance Sessions
+                    </h5>
+                </div>
+                <div class="table-responsive agu-scroll-table" role="region" aria-label="Attendance data table" tabindex="0">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Time</th>
+                                <th>Class Section</th>
+                                <th>Topic</th>
+                                <th>Status</th>
+                                <th class="pe-4 text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="s : ${todaySessions}">
+                                <td class="ps-4 fw-bold text-primary" th:text="${s.startTime != null ? s.startTime : 'TBA'}">09:00</td>
+                                <td>
+                                    <strong th:text="${s.classSection.course.code}">CS304</strong>
+                                    <span class="text-muted small" th:text="'(' + ${s.classSection.sectionCode} + ')'">(SEC-01)</span>
+                                    <div class="text-muted small" th:text="${s.classSection.course.title}">Java Web Development</div>
+                                </td>
+                                <td th:text="${s.topic != null and !s.topic.isBlank() ? s.topic : 'Regular Lecture'}">Lecture</td>
+                                <td>
+                                    <span th:if="${s.status.name() == 'FINALIZED' or s.status.name() == 'COMPLETED'}" class="badge bg-success-subtle text-success border border-success">
+                                        <i class="bi bi-lock-fill me-1"></i>Finalized
+                                    </span>
+                                    <span th:if="${s.status.name() == 'DRAFT' or s.status.name() == 'SCHEDULED'}" class="badge bg-secondary-subtle text-secondary border">
+                                        Draft
+                                    </span>
+                                    <span th:if="${s.status.name() == 'OPEN'}" class="badge bg-warning-subtle text-warning-emphasis border border-warning">
+                                        Open
+                                    </span>
+                                </td>
+                                <td class="pe-4 text-end">
+                                    <a th:href="@{'/lecturer/attendance/sessions/' + ${s.id} + '/mark'}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-ui-checks me-1"></i>Mark Attendance
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Assigned Classes -->
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-collection-play text-primary me-2"></i>My Assigned Class Sections
+                    </h5>
+                </div>
+                <div class="table-responsive agu-scroll-table" role="region" aria-label="Attendance data table" tabindex="0">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Course Code</th>
+                                <th>Course Title</th>
+                                <th>Section</th>
+                                <th>Semester</th>
+                                <th>Classroom</th>
+                                <th class="pe-4 text-end">Attendance Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="sec : ${sections}">
+                                <td class="ps-4 fw-bold font-monospace text-primary" th:text="${sec.course.code}">CS304</td>
+                                <td>
+                                    <strong class="text-dark" th:text="${sec.course.title}">Java Web Development</strong>
+                                    <div class="text-muted small" th:text="'Credits: ' + ${sec.course.credits}">Credits: 3</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border" th:text="${sec.sectionCode}">SEC-01</span>
+                                </td>
+                                <td th:text="${sec.semester}">Semester II</td>
+                                <td>
+                                    <span class="text-muted small" th:text="${sec.classroom != null ? sec.classroom : 'TBA'}">Lab 205</span>
+                                </td>
+                                <td class="pe-4 text-end">
+                                    <div class="btn-group btn-group-sm">
+                                        <a th:href="@{'/lecturer/attendance/classes/' + ${sec.id}}" class="btn btn-outline-primary">
+                                            <i class="bi bi-calendar3 me-1"></i>View Sessions
+                                        </a>
+                                        <a th:href="@{'/lecturer/attendance/sessions/new?sectionId=' + ${sec.id}}" class="btn btn-primary">
+                                            <i class="bi bi-plus me-1"></i>New Session
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${sections.empty}">
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <i class="bi bi-mortarboard fs-2 d-block mb-2 opacity-50"></i>
+                                    No assigned class sections were found for your faculty account.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

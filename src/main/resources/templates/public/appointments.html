@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments &middot; Aurelia Global University (AGU)</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/images/agu/agu-crest.svg}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" th:href="@{/css/agu-home.css}" />
+  <link rel="stylesheet" th:href="@{/css/agu-responsive.css}" />
+</head>
+<body class="agu-page">
+
+  <!-- Navbar Fragment -->
+  <div th:replace="~{fragments/public-navbar :: publicNavbar}"></div>
+
+  <!-- Appointments Coming Soon Banner -->
+  <section class="agu-section" style="min-height: 70vh; display: flex; align-items: center;">
+    <div class="container text-center" style="max-width: 740px;">
+      <div style="width: 76px; height: 76px; border-radius: 50%; background-color: var(--agu-gold-soft); color: var(--agu-gold-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 2.2rem; margin-bottom: 24px; border: 1px solid rgba(216, 175, 97, 0.4);">
+        <i class="bi bi-calendar-event"></i>
+      </div>
+
+      <span class="section-badge">Student Advising &amp; Support</span>
+      <h1 class="section-title" style="font-size: 2.8rem; margin-bottom: 16px;">
+        Appointment Scheduling
+      </h1>
+
+      <p class="section-desc" style="margin: 0 auto 36px; font-size: 1.1rem; line-height: 1.8;">
+        The integrated online appointment scheduling module for academic advising, career consultations, and faculty office hours is currently in development for the upcoming SUMS academic release.
+      </p>
+
+      <div style="background-color: var(--agu-white); border: 1px solid var(--agu-border); border-radius: var(--radius-md); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 36px; text-align: left;">
+        <h3 class="font-serif" style="color: var(--agu-navy); font-size: 1.25rem; margin-bottom: 14px;">
+          Available In-Person Advising Options:
+        </h3>
+        <ul style="list-style: none; padding-left: 0; margin-bottom: 0;">
+          <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--agu-text);">
+            <i class="bi bi-check2-circle text-gold" style="font-size: 1.2rem;"></i>
+            <span><strong>Academic Dean Office:</strong> Open daily 9:00 AM &ndash; 4:00 PM, Administrative Hall Room 204</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--agu-text);">
+            <i class="bi bi-check2-circle text-gold" style="font-size: 1.2rem;"></i>
+            <span><strong>Department Faculty Advisors:</strong> Office hours posted outside respective faculty suites</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 10px; color: var(--agu-text);">
+            <i class="bi bi-check2-circle text-gold" style="font-size: 1.2rem;"></i>
+            <span><strong>Email Inquiries:</strong> Direct appointment requests to <code>advising@agu.edu.kh</code></span>
+          </li>
+        </ul>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a th:href="@{/}" class="btn-agu-gold">
+          <i class="bi bi-arrow-left"></i>
+          <span>Return to Homepage</span>
+        </a>
+        <a th:href="@{/login}" class="btn-agu-login">
+          <i class="bi bi-lock-fill" style="color: var(--agu-gold);"></i>
+          <span>Sign In to Student Portal</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Fragment -->
+  <div th:replace="~{fragments/public-footer :: publicFooter}"></div>
+
+  <script th:src="@{/js/agu-home.js}"></script>
+</body>
+</html>

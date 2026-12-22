@@ -1,0 +1,107 @@
+/* ==========================================================================
+   SUMS User Management & Account Administration CSS
+   ========================================================================== */
+
+.account-table-container {
+  background: #FFFFFF;
+  border: 1px solid var(--sums-border, #E6EDF5);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(20, 45, 85, 0.05);
+}
+
+.account-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.account-table thead th {
+  background-color: #F8FAFC;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
+}
+
+.account-table tbody td {
+  padding: 1rem 1.25rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 0.9rem;
+}
+
+.account-table tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+/* User Identity Cell */
+.user-identity-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-avatar-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: #EFF6FF;
+  color: #0759D3;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+/* Role Pills */
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.role-pill.admin { background-color: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+.role-pill.lecturer { background-color: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+.role-pill.student { background-color: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge.active { background-color: #DCFCE7; color: #15803D; }
+.status-badge.disabled { background-color: #F1F5F9; color: #64748B; }
+.status-badge.locked { background-color: #FEE2E2; color: #B91C1C; }
+.status-badge.verified { background-color: #E0E7FF; color: #4338CA; }
+.status-badge.unverified { background-color: #FEF3C7; color: #B45309; }
+
+/* Filter Bar */
+.filter-bar {
+  background: #FFFFFF;
+  border: 1px solid var(--sums-border, #E6EDF5);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}

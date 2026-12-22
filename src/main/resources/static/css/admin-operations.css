@@ -1,0 +1,131 @@
+/* AGU: opt-in treatment for core academic operations. */
+.agu-ops {
+    --ops-ink: #142d55;
+    --ops-muted: #415775;
+    --ops-line: #dce5f2;
+    --ops-accent: #2b60ae;
+    --ops-radius: 1rem;
+    --ops-shadow: 0 10px 28px rgba(20, 45, 85, .07);
+    min-width: 0;
+}
+.agu-ops .academic-header {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1.1rem, 2.5vw, 2rem);
+    margin-bottom: 1.35rem;
+    border: 1px solid var(--ops-line);
+    border-radius: var(--ops-radius);
+    background: linear-gradient(115deg, #fff 25%, #f4f8ff 78%, #e7effc);
+    box-shadow: var(--ops-shadow);
+}
+.agu-ops .academic-header::before {
+    position: absolute;
+    inset: 12px auto 12px 0;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #bb9151;
+    content: "";
+    pointer-events: none;
+}
+.agu-ops .academic-header > * { min-width: 0; }
+.agu-ops .academic-title {
+    color: var(--ops-ink);
+    font-size: clamp(1.45rem, 2.25vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -.032em;
+    line-height: 1.23;
+    overflow-wrap: anywhere;
+}
+.agu-ops .academic-subtitle {
+    max-width: 68ch;
+    margin-top: .45rem;
+    color: var(--ops-muted);
+    font-size: .91rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.agu-ops .agu-ops-kicker {
+    color: #365d90;
+    font-size: .7rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .35rem;
+}
+.agu-ops .agu-ops-count {
+    display: inline-flex;
+    gap: .8rem;
+    align-items: center;
+    padding: .75rem 1rem;
+    border: 1px solid var(--ops-line);
+    border-radius: .8rem;
+    color: var(--ops-ink);
+    background: #fff;
+}
+.agu-ops .agu-ops-count i { color: var(--ops-accent); font-size: 1.35rem; }
+.agu-ops .agu-ops-count strong { display: block; font-size: 1.4rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.agu-ops .agu-ops-count small { display: block; color: var(--ops-muted); margin-top: .2rem; }
+.agu-ops .content-card,
+.agu-ops .card.shadow-sm,
+.agu-ops .timetable-grid-wrapper {
+    border-radius: var(--ops-radius) !important;
+    box-shadow: var(--ops-shadow) !important;
+}
+.agu-ops .card-header { padding-block: .9rem; }
+.agu-ops .table > thead > tr > th {
+    background-color: #edf3fc;
+    color: #294368;
+    border-bottom-color: #dce5f2;
+    text-wrap: balance;
+    font-size: .74rem;
+    line-height: 1.3;
+    letter-spacing: .033em;
+}
+.agu-ops .table > tbody > tr > td { border-bottom-color: #e5edf6; padding-block: .72rem; }
+.agu-ops .table > tbody > tr:focus-within > * { --bs-table-bg-state: #f1f6ff; }
+.agu-ops .agu-scroll-table { max-width: 100%; }
+.agu-ops .agu-scroll-table:focus-visible { outline: 2px solid #3668af; outline-offset: -2px; }
+.agu-ops .form-control, .agu-ops .form-select { min-width: 0; }
+.agu-ops .timetable-day-col { background: #f3f7fd; border-color: var(--ops-line); }
+.agu-ops .timetable-day-col.is-today { background: #e7effc; border-color: #4776bb; }
+.agu-ops .timetable-slot-card { border-radius: .65rem; }
+.agu-ops--admin .welcome-banner {
+    border: 1px solid #244771;
+    border-radius: 1.1rem;
+    padding: clamp(1.3rem, 3vw, 2.35rem);
+    overflow: hidden;
+    background: radial-gradient(ellipse at 92% 0, #3d6388 0, transparent 53%),
+        linear-gradient(125deg, #102644 10%, #1a406d 100%);
+    box-shadow: 0 14px 32px rgba(15, 35, 69, .18);
+    color: #fff;
+}
+.agu-ops--admin .welcome-banner .h3 { font-size: clamp(1.65rem, 3.1vw, 2.45rem); letter-spacing: -.035em; }
+.agu-ops--admin .welcome-banner .text-white-50 { color: #e4edf7 !important; }
+.agu-ops--admin .welcome-banner .badge { color: #185086 !important; }
+.agu-ops--admin .stat-card-sums {
+    border-radius: var(--ops-radius);
+    border: 1px solid var(--ops-line);
+    box-shadow: var(--ops-shadow);
+}
+@media (max-width: 767.98px) {
+    .agu-ops .academic-header > .d-flex,
+    .agu-ops .academic-header > .btn-group {
+        margin-inline-start: 0 !important;
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+    .agu-ops .academic-header .btn { white-space: normal; }
+    .agu-ops .academic-header .timetable-view-toggle { margin-left: 0 !important; }
+    .agu-ops .table > tbody > tr > td { padding-block: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .agu-ops .timetable-slot-card,
+    .agu-ops .stat-card-sums { transition: none; }
+}
+
+/* Student photo editor uses the same campus surface and navy hierarchy. */
+.agu-photo-editor { display:flex; flex-wrap:wrap; align-items:center; gap:1.1rem; padding:1.1rem; border:1px solid #dce5f2; background:#f4f8fd; border-radius:.85rem; }
+.agu-photo-preview { display:grid; place-items:center; width:86px; height:86px; flex:0 0 86px; overflow:hidden; border-radius:50%; color:#173b70; background:#dfeaf8; font-size:1.8rem; font-weight:750; }
+.agu-photo-preview img { width:100%; height:100%; object-fit:cover; }
+.agu-photo-preview [hidden] { display:none!important; }
+.agu-photo-editor .form-control { max-width:28rem; }

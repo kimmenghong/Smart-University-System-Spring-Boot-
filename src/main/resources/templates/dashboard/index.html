@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Portal · Aurelia Global University (AGU)</title>
+
+    <!-- Bootstrap 5 & Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- SUMS Custom Stylesheets -->
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+</head>
+<body>
+
+<!-- Accessible Skip-to-Content Link -->
+<a href="#mainDashboardContent" class="visually-hidden-focusable btn btn-primary position-absolute m-3 z-3">
+    Skip to main content
+</a>
+
+<div class="sums-layout">
+    <!-- 1. Left Sidebar Navigation Fragment (White Theme) -->
+    <div th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <!-- 2. Main Content Wrapper -->
+    <div class="sums-main-wrapper">
+        <!-- Top Navigation Bar Fragment -->
+        <div th:replace="~{fragments/topbar :: topbar(${currentUser != null and currentUser.displayName != null ? currentUser.displayName : (dashboard.currentStudent != null ? dashboard.currentStudent.fullName : 'Student Member')}, ${dashboard.currentStudent != null ? dashboard.currentStudent.department : 'Undergraduate Student'})}"></div>
+
+        <!-- Main Body -->
+        <main class="sums-content-body" id="mainDashboardContent">
+
+            <!-- Student Profile Switcher (Visible Only to Admins and Faculty) -->
+            <div sec:authorize="hasAnyRole('ADMIN', 'LECTURER')" class="p-3 bg-white border rounded-3 shadow-sm mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary text-white px-2 py-1">Faculty / Admin View</span>
+                    <span class="fw-bold text-navy small">Student Profile:</span>
+                    <span class="text-muted small d-none d-md-inline">Switch active student record from MySQL (`smart_university_db`)</span>
+                </div>
+
+                <form th:action="@{/dashboard}" method="get" class="d-flex align-items-center gap-2 m-0">
+                    <label for="studentSelector" class="visually-hidden">Select Student Profile</label>
+                    <select id="studentSelector" name="studentId" class="form-select form-select-sm" style="min-width: 250px;" onchange="this.form.submit()">
+                        <option th:each="st : ${dashboard.availableStudents}"
+                                th:value="${st.id}"
+                                th:text="${st.studentCode + ' — ' + st.fullName}"
+                                th:selected="${dashboard.currentStudent != null and dashboard.currentStudent.id == st.id}">
+                            SUMS001 — Meng Hong
+                        </option>
+                    </select>
+                    <noscript>
+                        <button type="submit" class="btn btn-sm btn-primary">Switch</button>
+                    </noscript>
+                </form>
+            </div>
+
+            <!-- University Time Indicator -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 px-1 gap-2">
+                <div class="small text-muted">
+                    <i class="bi bi-clock me-1 text-primary"></i>
+                    University Time (Asia/Phnom_Penh): <strong class="text-dark" th:text="${dashboard.currentTimeString}">Tuesday, Oct 20, 2026 • 01:40 PM ICT</strong>
+                </div>
+                <div class="small">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                        <i class="bi bi-database-check me-1"></i> MySQL Connected (`smart_university_db`)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Unlinked Academic Profile Alert Banner -->
+            <div th:if="${dashboard.currentStudent != null and !dashboard.currentStudent.liveRecord}"
+                 class="alert alert-info border-0 shadow-sm rounded-3 mb-4 d-flex align-items-center gap-3 p-3"
+                 role="alert"
+                 style="background: rgba(13, 110, 253, 0.08); border-left: 4px solid #0d6efd !important;">
+                <div class="fs-3 text-primary"><i class="bi bi-info-circle-fill"></i></div>
+                <div>
+                    <h6 class="fw-bold mb-1 text-navy">Academic Profile Pending University Linking</h6>
+                    <p class="mb-0 small text-muted">
+                        Your university account (<strong th:text="${currentUser != null ? currentUser.username : 'student'}">menghong</strong>) is active. Your official course enrollments, class timetable, and academic records will appear once linked by the University Registrar or Administrator.
+                    </p>
+                </div>
+            </div>
+
+            <!-- A. Greeting Welcome Banner -->
+            <section class="greeting-banner" aria-labelledby="greetingTitle">
+                <div class="greeting-content">
+                    <div class="greeting-badge">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <span>Semester II &bull; Academic Portal Active</span>
+                    </div>
+
+                    <h1 class="greeting-title" id="greetingTitle">
+                        <span th:text="${dashboard.greeting}">Good morning</span>,
+                        <span th:text="${currentUser != null and currentUser.displayName != null ? currentUser.displayName : (dashboard.currentStudent != null ? dashboard.currentStudent.fullName : 'Student')}">Meng Hong</span>! 👋
+                    </h1>
+
+                    <p class="greeting-subtitle" th:text="${dashboard.welcomeMessage}">
+                        Welcome back to your academic portal! Your student profile is loaded live from MySQL.
+                    </p>
+
+                    <div class="greeting-actions">
+                        <a th:href="@{/timetable}" class="btn-banner-primary">
+                            <i class="bi bi-calendar3"></i>
+                            Full Weekly Timetable
+                        </a>
+                        <a href="#timetable-widget" class="btn-banner-secondary">
+                            <i class="bi bi-clock-history"></i>
+                            Today's Schedule
+                        </a>
+                        <a th:href="@{/students}" class="btn-banner-secondary">
+                            <i class="bi bi-people-fill"></i>
+                            Student Directory (<span th:text="${dashboard.totalRegisteredStudents}">1</span> Records in DB)
+                        </a>
+                        <a th:if="${dashboard.currentStudent != null and dashboard.currentStudent.id != null}"
+                           th:href="@{/students/{id}(id=${dashboard.currentStudent.id})}"
+                           class="btn-banner-secondary">
+                            <i class="bi bi-person-badge"></i>
+                            View Active Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Decorative Academic SVG Illustration -->
+                <div class="greeting-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 200 200" width="180" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="90" fill="rgba(255,255,255,0.08)" />
+                        <path d="M100 35L35 70L100 105L165 70L100 35Z" fill="#FFFFFF" fill-opacity="0.95" />
+                        <path d="M55 85V130C55 130 75 150 100 150C125 150 145 130 145 130V85" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                        <path d="M165 70V125" stroke="#93C5FD" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="165" cy="130" r="5" fill="#93C5FD" />
+                        <rect x="70" y="120" width="60" height="20" rx="4" fill="rgba(255,255,255,0.2)" />
+                    </svg>
+                </div>
+            </section>
+
+            <!-- B. Five Statistic Cards Fragment -->
+            <div th:replace="~{fragments/dashboard-cards :: cards(${dashboard})}"></div>
+
+            <!-- C. Main Dashboard Content Grid (2 Columns: 2fr and 1fr) -->
+            <div class="dashboard-grid-layout">
+
+                <!-- Left Column (2fr): Academic Overview & Analytics -->
+                <div class="dashboard-col-main">
+
+                    <!-- Widget 1: Subjects Overview -->
+                    <section class="content-widget" aria-labelledby="subjectsHeading">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="subjectsHeading">
+                                    <i class="bi bi-book-half"></i>
+                                    Subjects Overview
+                                </h2>
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle small mt-1">Enrolled Courses</span>
+                            </div>
+                            <a th:href="@{/courses}" class="widget-action-link">
+                                View All Courses <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="subjects-list">
+                            <div th:each="subject : ${dashboard.subjects}" class="subject-item-card">
+                                <div class="subject-info-row">
+                                    <div>
+                                        <span class="subject-code-tag" th:text="${subject.code}">CS301</span>
+                                        <strong class="subject-name" th:text="${subject.name}">Database Systems II</strong>
+                                        <span class="badge bg-light text-secondary border ms-2" th:text="${subject.credits} + ' Credits'">3 Credits</span>
+                                    </div>
+                                    <span class="badge bg-primary-subtle text-primary fw-bold"
+                                          th:text="${subject.gradeStatus}">In Progress</span>
+                                </div>
+                                <div class="subject-lecturer">
+                                    <i class="bi bi-person me-1"></i>
+                                    Instructor: <span th:text="${subject.lecturer}">Dr. Robert Vance</span>
+                                    &bull; Semester: <span th:text="${subject.semester}">Semester II</span>
+                                </div>
+                                <div class="subject-progress-wrapper" th:if="${subject.progressDisplay != null and !subject.progressDisplay.isEmpty()}">
+                                    <div class="progress-sums" th:if="${subject.progressPercentage != null}">
+                                        <div class="progress-bar-sums"
+                                             role="progressbar"
+                                             th:style="'width: ' + ${subject.progressPercentage} + '%;'"
+                                             th:aria-valuenow="${subject.progressPercentage}"
+                                             aria-valuemin="0"
+                                             aria-valuemax="100"></div>
+                                    </div>
+                                    <span class="progress-value-text"
+                                          th:text="${subject.progressDisplay}">Active Enrollment</span>
+                                </div>
+                            </div>
+                            <div th:if="${dashboard.subjects == null or #lists.isEmpty(dashboard.subjects)}" class="text-center py-4 px-3 bg-light rounded-3">
+                                <i class="bi bi-journal-x text-muted fs-1 mb-2 d-block"></i>
+                                <h6 class="fw-semibold text-secondary mb-1">No Course Enrollments Recorded</h6>
+                                <p class="text-muted small mb-0">You are not currently enrolled in any academic courses for this semester.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Widget 2: Homework Overview -->
+                    <section class="content-widget" aria-labelledby="homeworkHeading">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="homeworkHeading">
+                                    <i class="bi bi-journal-text"></i>
+                                    Homework & Coursework
+                                </h2>
+                                <span class="badge bg-light text-muted border small mt-1">Deadlines & Submissions</span>
+                            </div>
+                            <a th:href="@{/student/assignments}" class="widget-action-link">
+                                View All Assignments <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="homework-table table-hover">
+                                <thead>
+                                <tr>
+                                    <th scope="col">Assignment</th>
+                                    <th scope="col">Course</th>
+                                    <th scope="col">Due Date</th>
+                                    <th scope="col">Score / Feedback</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="hw : ${dashboard.homework}">
+                                    <td>
+                                        <strong th:text="${hw.title}">Spring Data JPA Lab</strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border" th:text="${hw.subject}">CS304</span>
+                                    </td>
+                                    <td class="text-secondary" th:text="${hw.dueDate}">Tomorrow, 11:59 PM</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark" th:text="${hw.score}">95 / 100</div>
+                                        <div class="small text-muted" th:text="${hw.feedback}">Awaiting review</div>
+                                    </td>
+                                    <td>
+                                        <span th:class="'badge bg-' + ${hw.statusBadgeClass} + '-subtle text-' + ${hw.statusBadgeClass} + ' fw-semibold'"
+                                              th:text="${hw.status}">Pending</span>
+                                    </td>
+                                </tr>
+                                <tr th:if="${dashboard.homework == null or #lists.isEmpty(dashboard.homework)}">
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="bi bi-clipboard2-check text-muted fs-2 d-block mb-1"></i>
+                                        <span>No coursework or assignments pending submission.</span>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Widget 2.5: Official Published Academic Grades -->
+                    <section class="content-widget" aria-labelledby="gradesHeading"
+                             th:if="${dashboard.recentGrades != null and !dashboard.recentGrades.isEmpty()}">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="gradesHeading">
+                                    <i class="bi bi-award"></i>
+                                    Official Published Results
+                                </h2>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle small mt-1">Verified Grades</span>
+                            </div>
+                            <a th:href="@{/student/grades}" class="widget-action-link">
+                                Complete Gradebook <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Semester</th>
+                                    <th>Score</th>
+                                    <th>Letter Grade</th>
+                                    <th>Grade Points</th>
+                                    <th>Status</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="gr : ${dashboard.recentGrades}">
+                                    <td>
+                                        <strong class="text-navy" th:text="${gr.courseCode}">CS304</strong>
+                                        <div class="small text-muted" th:text="${gr.courseName}">Java Web Development</div>
+                                    </td>
+                                    <td class="small text-muted" th:text="${gr.semester}">Semester II</td>
+                                    <td>
+                                        <span class="fw-bold text-dark" th:text="${gr.totalScore != null ? gr.totalScore + ' / 100' : '—'}">88.5 / 100</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary text-white fw-bold px-2 py-1" th:text="${gr.gradeLetter}">A</span>
+                                    </td>
+                                    <td class="fw-semibold text-secondary" th:text="${gr.gradePoints != null ? gr.gradePoints : '—'}">4.00</td>
+                                    <td>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                            <i class="bi bi-check-circle-fill me-1"></i> Published
+                                        </span>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Widget 3: Examination Schedule -->
+                    <section class="content-widget" aria-labelledby="examsHeading">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="examsHeading">
+                                    <i class="bi bi-pencil-square"></i>
+                                    Upcoming Examination Schedule
+                                </h2>
+                                <span class="badge bg-light text-muted border small mt-1">Scheduled Examinations</span>
+                            </div>
+                            <a th:href="@{/student/examinations}" class="widget-action-link">
+                                All Exams <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="row g-3">
+                            <div th:each="exam : ${dashboard.exams}" class="col-md-4">
+                                <div class="p-3 border rounded-3 bg-light h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-primary text-white" th:text="${exam.examType}">Midterm</span>
+                                        <span class="small text-danger fw-bold"
+                                              th:text="'In ' + ${exam.daysRemaining} + ' days'">In 23 days</span>
+                                    </div>
+                                    <h3 class="h6 fw-bold mb-1" th:text="${exam.title}">Java Web Development</h3>
+                                    <div class="small text-muted mb-1">
+                                        <i class="bi bi-calendar3 me-1"></i><span th:text="${exam.date}">Nov 12, 2026</span>
+                                    </div>
+                                    <div class="small text-muted mb-1">
+                                        <i class="bi bi-clock me-1"></i><span th:text="${exam.time}">09:00 AM - 11:30 AM</span>
+                                    </div>
+                                    <div class="small fw-semibold text-primary">
+                                        <i class="bi bi-geo-alt me-1"></i><span th:text="${exam.room}">Lecture Hall 4B</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div th:if="${dashboard.exams == null or #lists.isEmpty(dashboard.exams)}" class="col-12">
+                                <div class="text-center py-4 px-3 bg-light rounded-3 text-muted">
+                                    <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>
+                                    <h6 class="fw-semibold text-secondary mb-1">No Examination Schedules Available</h6>
+                                    <p class="small mb-0">Official midterm and final examination schedules will be posted here by academic affairs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Widget 4: Performance Analytics (Chart.js Section) -->
+                    <section class="content-widget" aria-labelledby="analyticsHeading">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="analyticsHeading">
+                                    <i class="bi bi-graph-up"></i>
+                                    Academic Performance Analytics
+                                </h2>
+                                <span class="badge bg-light text-muted border small mt-1">Performance Overview</span>
+                            </div>
+                            <span class="badge bg-secondary-subtle text-secondary fw-semibold">Chart.js Engine</span>
+                        </div>
+
+                        <div class="p-2 mb-3 bg-light rounded text-muted small">
+                            <i class="bi bi-info-circle me-1 text-primary"></i>
+                            <span th:text="${dashboard.analytics.emptyStateMessage}">
+                                Real academic analytics calculated from official enrollments, attendance, and published grades.
+                            </span>
+                        </div>
+
+                        <div class="analytics-grid">
+                            <!-- Chart 1: Performance Doughnut -->
+                            <div class="chart-card">
+                                <h3 class="h6 fw-bold mb-3 text-secondary">Overall Academic Performance</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="performanceChart" aria-label="Overall Academic Performance Doughnut Chart" role="img"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Chart 2: Subject Performance Bar -->
+                            <div class="chart-card">
+                                <h3 class="h6 fw-bold mb-3 text-secondary">Subject Performance Scores</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="subjectChart" aria-label="Subject Performance Scores Horizontal Bar Chart" role="img"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Chart 3: Monthly Attendance Trend -->
+                            <div class="chart-card">
+                                <h3 class="h6 fw-bold mb-3 text-secondary">Monthly Attendance Rate (%)</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="attendanceChart" aria-label="Monthly Attendance Rate Line Chart" role="img"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Chart 4: Grade Distribution -->
+                            <div class="chart-card">
+                                <h3 class="h6 fw-bold mb-3 text-secondary">Credit Weightage Distribution</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="gradeDistChart" aria-label="Credit Weightage Distribution Doughnut Chart" role="img"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Right Column (1fr): Timetable, Fees, Tasks, Announcements -->
+                <div class="dashboard-col-side">
+
+                    <!-- Widget 5: Today's Timetable -->
+                    <section id="timetable-widget" class="content-widget" aria-labelledby="timetableHeading">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="timetableHeading">
+                                    <i class="bi bi-calendar3"></i>
+                                    Today's Timetable
+                                </h2>
+                                <span class="badge bg-light text-muted border small mt-1">Daily Schedule</span>
+                            </div>
+                            <a th:href="@{/timetable}" class="widget-action-link">Full Schedule</a>
+                        </div>
+
+                        <div class="timetable-list">
+                            <div th:each="slot : ${dashboard.timetable}"
+                                 th:class="'timetable-slot ' + ${slot.status.toLowerCase()}">
+                                <div class="timetable-time" th:text="${slot.startTime}">08:30 AM</div>
+                                <div class="timetable-details">
+                                    <div class="timetable-subject" th:text="${slot.subject}">Database Systems</div>
+                                    <div class="timetable-meta">
+                                        <span><i class="bi bi-geo-alt"></i> <span th:text="${slot.room}">Room 402</span></span>
+                                        <span>&bull;</span>
+                                        <span th:text="${slot.code}">CS301</span>
+                                    </div>
+                                </div>
+                                <span th:class="'timetable-badge badge-' + ${slot.status.toLowerCase()}"
+                                      th:text="${slot.status}">Ongoing</span>
+                            </div>
+                            <div th:if="${dashboard.timetable == null or #lists.isEmpty(dashboard.timetable)}" class="text-center py-4 px-3 bg-light rounded-3 text-muted">
+                                <i class="bi bi-calendar-event fs-1 d-block mb-2 text-secondary"></i>
+                                <h6 class="fw-semibold text-secondary mb-1">No Scheduled Classes Today</h6>
+                                <p class="small mb-0">No active lectures or laboratory sessions are scheduled for your timetable today.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Widget 6: Tuition Fee Status Card -->
+                    <section class="content-widget fee-card" aria-labelledby="feeStatusHeading">
+                        <div class="fee-header">
+                            <h2 class="fee-title h6 mb-0" id="feeStatusHeading">Tuition & Fee Status</h2>
+                            <span class="fee-badge" th:text="${dashboard.feeStatus}">Paid in Full</span>
+                        </div>
+                        <div class="fee-amount" th:text="${dashboard.feeAmountDue}">$0.00 (Settled)</div>
+                        <div class="fee-sub">
+                            <i class="bi bi-calendar-check me-1"></i>
+                            <span th:text="${dashboard.feeSemester}">Year 2026/2027 &bull; Sem I</span>
+                        </div>
+                        <div class="fee-actions">
+                            <a th:href="@{/fees}" class="btn-fee-history">
+                                <i class="bi bi-receipt me-1"></i> Payment Statement
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Widget 7: Upcoming Tasks Checklist -->
+                    <section class="content-widget" aria-labelledby="tasksHeading">
+                        <div class="widget-header">
+                            <h2 class="widget-title" id="tasksHeading">
+                                <i class="bi bi-check2-square"></i>
+                                Upcoming Tasks
+                            </h2>
+                            <span class="badge bg-primary text-white"
+                                  th:text="${#lists.size(dashboard.tasks)} + ' Tasks'">4 Tasks</span>
+                        </div>
+
+                        <div class="task-list">
+                            <div th:each="task : ${dashboard.tasks}"
+                                 th:class="'task-item ' + (${task.completed} ? 'completed' : '')">
+                                <input type="checkbox"
+                                       class="form-check-input task-checkbox mt-0"
+                                       th:id="${task.id}"
+                                       th:checked="${task.completed}"
+                                       th:aria-label="${task.title}">
+                                <label th:for="${task.id}" class="task-text mb-0" th:text="${task.title}">
+                                    Task title
+                                </label>
+                                <span th:class="'task-priority-badge priority-' + ${task.priority.toLowerCase()}"
+                                      th:text="${task.priority}">High</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Widget 8: Study Materials -->
+                    <section class="content-widget" aria-labelledby="materialsHeading">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="materialsHeading">
+                                    <i class="bi bi-folder-check"></i>
+                                    Recent Study Materials
+                                </h2>
+                                <span class="badge bg-light text-muted border small mt-1">Course Library</span>
+                            </div>
+                            <a th:href="@{/study-materials}" class="widget-action-link">Library</a>
+                        </div>
+
+                        <div class="materials-list">
+                            <div th:each="note : ${recentStudyNotes}" class="material-item">
+                                <div class="material-left">
+                                    <span class="file-type-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+                                    <div>
+                                        <a th:href="@{/study-materials}" class="fw-bold text-dark text-decoration-none" th:text="${note.title}">Study guide</a>
+                                        <div class="small text-muted">Reading note</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div th:if="${recentStudyNotes == null or #lists.isEmpty(recentStudyNotes)}" class="text-center py-4 px-3 bg-light rounded-3 text-muted">
+                                <i class="bi bi-folder-x fs-1 d-block mb-2 text-secondary" aria-hidden="true"></i>
+                                <h6 class="fw-semibold text-secondary mb-1">No Study Materials Available</h6>
+                                <p class="small mb-0">Course notes sent to your account will appear here.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Widget 9: Lecturer Announcements -->
+                    <section class="content-widget" aria-labelledby="noticesHeading">
+                        <div class="widget-header">
+                            <div>
+                                <h2 class="widget-title" id="noticesHeading">
+                                    <i class="bi bi-bell-fill"></i>
+                                    Campus Announcements
+                                </h2>
+                                <span class="badge bg-light text-muted border small mt-1">Your notices</span>
+                            </div>
+                            <a th:href="@{/announcements}" class="widget-action-link">View All</a>
+                        </div>
+
+                        <div class="announcements-list">
+                            <article th:each="notice : ${recentCampusNotices}" class="announcement-item">
+                                <div class="announcement-meta"><span th:text="${notice.formattedCreatedAt}"></span></div>
+                                <h3 class="announcement-title" th:text="${notice.title}"></h3>
+                                <p class="text-secondary small mb-1" th:text="${notice.message}"></p>
+                            </article>
+                            <p th:if="${recentCampusNotices == null or #lists.isEmpty(recentCampusNotices)}" class="small text-muted px-3 py-3 mb-0">No campus announcements yet.</p>
+                        </div>
+                    </section>
+
+                </div>
+
+            </div>
+        </main>
+
+        <!-- 3. Footer Fragment -->
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<!-- Interactive Modal for Module Notice (Step 7) -->
+<div class="modal fade" id="comingSoonModal" tabindex="-1" aria-labelledby="comingSoonModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold text-navy" id="comingSoonModalLabel">
+                    <i class="bi bi-info-circle-fill text-primary me-2"></i>Academic Module Information
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 text-center">
+                <div class="rounded-circle bg-primary-subtle p-3 text-primary d-inline-flex mb-3">
+                    <i class="bi bi-cone-striped fs-1"></i>
+                </div>
+                <h6 class="fw-bold text-dark mb-2" id="comingSoonFeatureTitle">Module In Development</h6>
+                <p class="text-secondary small mb-3">
+                    This module is connected to the SUMS system navigation architecture. In accordance with Java Programming II requirements, full CRUD and entity-relationship models for this section will be expanded in Phase 5.
+                </p>
+                <div class="p-2 bg-light rounded text-muted small text-start">
+                    <i class="bi bi-check-circle-fill text-success me-1"></i>
+                    <strong>Live Database:</strong> Student management and registration records are active and persisted in MySQL (`smart_university_db`).
+                </div>
+            </div>
+            <div class="modal-footer bg-light justify-content-between">
+                <a th:href="@{/students}" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-people me-1"></i>Open Student Directory
+                </a>
+                <button type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript Dependencies (Bootstrap 5, Chart.js, SUMS Scripts) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+<script th:src="@{/js/dashboard-charts.js}"></script>
+</body>
+</html>

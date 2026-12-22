@@ -1,0 +1,72 @@
+name: SUMS Security, Authentication & Regression Test Suite
+
+on:
+  push:
+    branches: [ main, master, "feature/**" ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run Unit, Security & Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Eclipse Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Validate Maven Wrapper
+        run: |
+          chmod +x ./mvnw
+
+      - name: Compile Application and Verify Dependencies
+        run: |
+          ./mvnw clean compile test-compile --batch-mode
+
+      - name: Execute Full Test Suite
+        env:
+          CI: true
+          SPRING_PROFILES_ACTIVE: test
+          # Safety check: Explicitly reject any accidental production DB connections in CI
+          # Test profile is enforced by Maven; container tests use @ServiceConnection.
+        run: |
+          ./mvnw verify --batch-mode
+
+      - name: Verify chart error state
+        run: node --test src/test/js/dashboard-charts.test.cjs
+
+      - name: Require executed MySQL integration tests
+        run: |
+          python3 - <<'PYTHON'
+          import pathlib, xml.etree.ElementTree as ET
+          names = ['AssignmentTestcontainersIntegrationTest', 'GpaTestcontainersIntegrationTest', 'MySQLRelationshipIntegrationTest', 'ProductionProfileIntegrationTest']
+          for name in names:
+              reports = list(pathlib.Path('target/surefire-reports').glob('TEST-*.' + name + '.xml'))
+              assert len(reports) == 1, f'Missing report: {name}'
+              suite = ET.parse(reports[0]).getroot()
+              assert int(suite.get('tests', 0)) > 0, f'No tests: {name}'
+              assert all(int(suite.get(key, 0)) == 0 for key in ['skipped', 'failures', 'errors']), f'MySQL tests not passed: {name}'
+          PYTHON
+
+      - name: Build deployment image
+        run: docker build -t agu-sums:ci .
+
+      - name: Archive Surefire Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-test-reports
+          path: target/surefire-reports/
+          retention-days: 14

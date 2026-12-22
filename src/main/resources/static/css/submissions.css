@@ -1,0 +1,84 @@
+/* AGU SUMS - Phase 6 Step 8: Submission & Grading Styles */
+
+.submission-header-card {
+    background: linear-gradient(135deg, #0b1a30 0%, #1a365d 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 16px rgba(11, 26, 48, 0.12);
+}
+
+.submission-stat-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1.25rem;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.submission-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.submission-dropzone {
+    border: 2px dashed #cbd5e1;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.submission-dropzone:hover, .submission-dropzone.dragover {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.attempt-timeline-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #0b1a30;
+    color: #c5a059;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.feedback-bubble-lecturer {
+    background: #f1f5f9;
+    border-left: 4px solid #0b1a30;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+}
+
+.feedback-bubble-internal {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+}
+
+.attachment-download-row {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.attachment-download-row:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0b1a30;
+}
+

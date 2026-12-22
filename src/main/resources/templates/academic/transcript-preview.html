@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">Unofficial Transcript Preview · AGU</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-reports.css}">
+
+    <style>
+        @media print {
+            .sums-sidebar, .sidebar-backdrop, .sums-topbar, .no-print, footer {
+                display: none !important;
+            }
+            .sums-main-wrapper {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .sums-content-body {
+                padding: 0 !important;
+            }
+            .transcript-card {
+                box-shadow: none !important;
+                border: 1px solid #000 !important;
+                padding: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('academic-reports')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Student Portal', 'Transcript Preview')}"></div>
+
+        <main class="sums-content-body">
+            <!-- Toolbar (Hidden on Print) -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 no-print">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a th:href="@{/student/academic-reports}">Academic Reports</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Unofficial Transcript Preview</li>
+                    </ol>
+                </nav>
+                <div class="d-flex gap-2">
+                    <a th:href="@{/student/academic-reports/transcript/export/csv}" class="btn btn-outline-secondary">
+                        <i class="bi bi-download me-1"></i>Download CSV
+                    </a>
+                    <button type="button" class="btn btn-outline-primary" onclick="window.print()">
+                        <i class="bi bi-printer me-1"></i>Print Transcript
+                    </button>
+                    <a th:href="@{/student/academic-reports}" class="btn btn-primary">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Reports
+                    </a>
+                </div>
+            </div>
+
+            <!-- Official Transcript Canvas Card -->
+            <div class="transcript-card mb-5">
+                <!-- Watermark -->
+                <div class="transcript-watermark" th:text="${transcript.watermark}">
+                    UNOFFICIAL ACADEMIC TRANSCRIPT
+                </div>
+
+                <!-- Transcript Header -->
+                <div class="transcript-header text-center">
+                    <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                        <div style="width: 48px; height: 48px; background: #0A2540; color: #c5a059; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; border: 1px solid rgba(197, 160, 89, 0.4);">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+                        <h2 class="fw-bold mb-0" style="color: #0A2540; letter-spacing: 0.05em;">AURELIA GLOBAL UNIVERSITY</h2>
+                    </div>
+                    <div class="text-muted fw-bold text-uppercase small letter-spacing-1">Office of the University Registrar · Academic Records Division</div>
+                    <h3 class="fw-bold text-danger mt-3 mb-1" style="letter-spacing: 0.04em;">UNOFFICIAL ACADEMIC TRANSCRIPT</h3>
+                    <div class="text-muted small">For Internal Advising & Student Reference Only · Valid Without Institutional Seal</div>
+                </div>
+
+                <!-- Student Information Grid -->
+                <div class="row g-3 p-3 rounded-3 mb-4" style="background-color: #f8fafc; border: 1px solid #cbd5e1;">
+                    <div class="col-md-6">
+                        <div class="mb-1"><span class="text-muted small text-uppercase fw-bold">Student Name:</span> <strong class="ms-1 fs-6 text-dark" th:text="${transcript.fullName}">Alice Johnson</strong></div>
+                        <div class="mb-1"><span class="text-muted small text-uppercase fw-bold">Student Identification:</span> <strong class="ms-1 text-primary" th:text="${transcript.studentCode}">AGU2026001</strong></div>
+                        <div><span class="text-muted small text-uppercase fw-bold">Admission Date:</span> <span class="ms-1" th:text="${transcript.admissionDate}">01 Oct 2024</span></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-1"><span class="text-muted small text-uppercase fw-bold">Degree Program:</span> <strong class="ms-1 text-dark" th:text="${transcript.program}">Bachelor of Science in Computer Science</strong></div>
+                        <div class="mb-1"><span class="text-muted small text-uppercase fw-bold">Academic Faculty:</span> <span class="ms-1" th:text="${transcript.department}">Faculty of Computer Science</span></div>
+                        <div><span class="text-muted small text-uppercase fw-bold">Transcript Issue Date:</span> <span class="ms-1" th:text="${#temporals.format(transcript.issuedAt, 'dd MMMM yyyy HH:mm')}">29 Oct 2026</span></div>
+                    </div>
+                </div>
+
+                <!-- Chronological Terms -->
+                <div th:if="${transcript.terms.isEmpty()}" class="p-4 text-center text-muted">
+                    <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                    No official academic terms or published course marks available.
+                </div>
+
+                <div th:each="term : ${transcript.terms}" class="transcript-term-box">
+                    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                        <h6 class="fw-bold text-primary mb-0">
+                            <i class="bi bi-calendar2-range me-2"></i>
+                            <span th:text="${term.semester}">Semester 1</span>, Academic Year <span th:text="${term.academicYear}">2026-2027</span>
+                        </h6>
+                        <span class="badge bg-light text-dark border">Term Status: <span th:text="${term.status}">OFFICIAL</span></span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle transcript-table mb-2">
+                            <thead>
+                                <tr>
+                                    <th style="width: 15%;">Course</th>
+                                    <th style="width: 40%;">Title</th>
+                                    <th class="text-center" style="width: 8%;">Credits</th>
+                                    <th class="text-center" style="width: 8%;">Grade</th>
+                                    <th class="text-center" style="width: 10%;">Grade Point</th>
+                                    <th class="text-center" style="width: 10%;">Quality Pts</th>
+                                    <th style="width: 9%;">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${term.courses}">
+                                    <td class="fw-bold" th:text="${c.courseCode}">CS101</td>
+                                    <td th:text="${c.courseTitle}">Introduction to Programming</td>
+                                    <td class="text-center" th:text="${c.credits}">3</td>
+                                    <td class="text-center fw-bold" th:text="${c.gradeLetter != null ? c.gradeLetter : '—'}">A</td>
+                                    <td class="text-center" th:text="${c.gradePoint != null ? c.gradePoint : '—'}">4.00</td>
+                                    <td class="text-center fw-bold" th:text="${c.qualityPoints}">12.00</td>
+                                    <td>
+                                        <span th:if="${c.repeatExcluded}" class="badge bg-warning text-dark small" title="Older attempt excluded from GPA">
+                                            R (<span th:text="${c.exclusionReason}">Excluded</span>)
+                                        </span>
+                                        <span th:if="${!c.repeatExcluded and c.enrollmentStatus != null and c.enrollmentStatus.name() == 'WITHDRAWN'}" class="badge bg-secondary small">
+                                            W
+                                        </span>
+                                        <span th:if="${!c.repeatExcluded and c.enrollmentStatus != null and c.enrollmentStatus.name() == 'TRANSFERRED'}" class="badge bg-info text-dark small">
+                                            TR
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Term Summary Line -->
+                    <div class="d-flex justify-content-end gap-4 text-muted small pt-2 border-top">
+                        <div>Term Attempted: <strong class="text-dark" th:text="${term.attemptedCredits}">18</strong></div>
+                        <div>Term Earned: <strong class="text-success" th:text="${term.earnedCredits}">18</strong></div>
+                        <div>Quality Points: <strong class="text-dark" th:text="${term.totalQualityPoints}">69.30</strong></div>
+                        <div>Term GPA: <strong class="text-primary fs-6" th:text="${term.gpaDisplay}">3.85</strong></div>
+                    </div>
+                </div>
+
+                <!-- Cumulative Academic Totals Card -->
+                <div class="card border-0 rounded-3 mt-4" style="background: #0A2540; color: #ffffff;">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <h5 class="text-uppercase fw-bold text-white mb-2" style="letter-spacing: 0.05em;">CUMULATIVE ACADEMIC SUMMARY</h5>
+                                <div class="d-flex align-items-baseline gap-2 mb-2">
+                                    <span class="display-5 fw-bold" style="color: #c5a059;" th:text="${transcript.cumulativeSummary != null ? transcript.cumulativeSummary.cgpaDisplay : '0.00'}">3.85</span>
+                                    <span class="text-white-50 fs-5">/ 4.00 CGPA</span>
+                                </div>
+                                <div class="text-white-50 small">
+                                    Current Evaluated Standing:
+                                    <span class="badge" th:classappend="${transcript.currentStanding == 'Good Academic Standing' ? 'badge-standing-good' : 'badge-standing-warning'}"
+                                          th:text="${transcript.currentStanding}">Good Academic Standing</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row text-center g-2">
+                                    <div class="col-4">
+                                        <div class="p-2 rounded" style="background: rgba(255,255,255,0.08);">
+                                            <div class="text-white-50 small">Total Attempted</div>
+                                            <div class="fs-5 fw-bold text-white" th:text="${transcript.cumulativeSummary != null ? transcript.cumulativeSummary.totalAttemptedCredits : 0}">45</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 rounded" style="background: rgba(255,255,255,0.08);">
+                                            <div class="text-white-50 small">Total Earned</div>
+                                            <div class="fs-5 fw-bold text-success" th:text="${transcript.cumulativeSummary != null ? transcript.cumulativeSummary.totalEarnedCredits : 0}">45</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 rounded" style="background: rgba(255,255,255,0.08);">
+                                            <div class="text-white-50 small">Transfer Credits</div>
+                                            <div class="fs-5 fw-bold text-info" th:text="${transcript.cumulativeSummary != null ? transcript.cumulativeSummary.transferCredits : 0}">0</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Institutional Footer & Registrar Notice -->
+                <div class="mt-4 pt-3 border-top small text-muted text-center">
+                    <p class="mb-1">
+                        <strong>END OF UNOFFICIAL ACADEMIC TRANSCRIPT · AURELIA GLOBAL UNIVERSITY</strong>
+                    </p>
+                    <p class="mb-0 text-secondary" style="font-size: 0.75rem;">
+                        This document is issued electronically for informational purposes and is not valid for external transfer or employment authentication without the official university embossed seal and authorized registrar signature.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

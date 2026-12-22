@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!-- Reusable White Theme Sidebar Fragment matching Reference Design and RBAC specifications -->
+<aside th:fragment="sidebar(activeNav)" class="sums-sidebar" id="sumsSidebar" aria-label="Main Navigation">
+    <!-- Brand Header -->
+    <div class="sidebar-header">
+        <a th:href="@{/}" class="brand-logo" aria-label="Aurelia Global University">
+            <div class="brand-icon" style="background: linear-gradient(135deg, #0b1a30 0%, #1a365d 100%); color: #c5a059; border: 1px solid rgba(197, 160, 89, 0.4);">
+                <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#mortarboard-fill}"></use></svg></i>
+            </div>
+            <div class="brand-details">
+                <div class="brand-title" style="letter-spacing: 0.04em; font-weight: 800; color: #0b1a30;">AURELIA<span style="color: #c5a059;">.</span></div>
+                <div class="brand-subtitle" style="font-size: 0.72rem; letter-spacing: 0.03em; color: #64748b;">Global University · AGU</div>
+            </div>
+        </a>
+        <button type="button" class="btn-sidebar-close d-lg-none" id="btnSidebarClose" aria-label="Close Navigation Menu">
+            <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#x-lg}"></use></svg></i>
+        </button>
+    </div>
+
+    <!-- Navigation List (Scrollable) -->
+    <div class="sidebar-scroll" role="navigation">
+
+        <!-- ========================================== -->
+        <!-- 1. ADMINISTRATOR SIDEBAR NAVIGATION        -->
+        <!-- ========================================== -->
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <div class="sidebar-section-title">Administration</div>
+            <nav class="nav flex-column mb-3">
+                <a th:href="@{/admin/dashboard}"
+                   th:classappend="${activeNav == 'dashboard'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Admin Control Center">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#shield-lock}"></use></svg></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a th:href="@{/students}"
+                   th:classappend="${activeNav == 'students'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Student Records CRUD">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#people}"></use></svg></i>
+                    <span class="nav-text">Students</span>
+                </a>
+                <a th:href="@{/departments}"
+                   th:classappend="${activeNav == 'departments'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Academic Departments">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#building}"></use></svg></i>
+                    <span class="nav-text">Departments</span>
+                </a>
+                <a th:href="@{/lecturers}"
+                   th:classappend="${activeNav == 'lecturers'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Faculty Directory">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#person-badge}"></use></svg></i>
+                    <span class="nav-text">Lecturers</span>
+                </a>
+                <a th:href="@{/courses}"
+                   th:classappend="${activeNav == 'courses'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Courses Catalog">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#collection}"></use></svg></i>
+                    <span class="nav-text">Courses</span>
+                </a>
+                <a th:href="@{/academic-years}"
+                   th:classappend="${activeNav == 'academic-years'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Academic Years">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#calendar-range}"></use></svg></i>
+                    <span class="nav-text">Academic Years</span>
+                </a>
+                <a th:href="@{/semesters}"
+                   th:classappend="${activeNav == 'semesters'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Semesters">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#calendar2-check}"></use></svg></i>
+                    <span class="nav-text">Semesters</span>
+                </a>
+                <a th:href="@{/sections}"
+                   th:classappend="${activeNav == 'sections'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Class Sections">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#grid-3x3}"></use></svg></i>
+                    <span class="nav-text">Class Sections</span>
+                </a>
+                <a th:href="@{/enrollments}"
+                   th:classappend="${activeNav == 'enrollments'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Enrollment Management">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#card-checklist}"></use></svg></i>
+                    <span class="nav-text">Enrollments</span>
+                </a>
+                <a th:href="@{/timetable}"
+                   th:classappend="${activeNav == 'timetable'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Class Timetables & Schedules">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#calendar3}"></use></svg></i>
+                    <span class="nav-text">Timetables</span>
+                </a>
+                <a th:href="@{/admin/classrooms}"
+                   th:classappend="${activeNav == 'classrooms'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Classroom Allocation & Capacity">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#door-open}"></use></svg></i>
+                    <span class="nav-text">Classrooms</span>
+                </a>
+                <a th:href="@{/attendance}"
+                   th:classappend="${activeNav == 'attendance'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Student Attendance Records">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#check2-circle}"></use></svg></i>
+                    <span class="nav-text">Attendance</span>
+                </a>
+                <a th:href="@{/admin/examinations}"
+                   th:classappend="${activeNav == 'exams'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Examinations & Assessments">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#pencil-square}"></use></svg></i>
+                    <span class="nav-text">Examinations</span>
+                </a>
+                <a th:href="@{/admin/grades}"
+                   th:classappend="${activeNav == 'grades'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Grade Management & GPA">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#award}"></use></svg></i>
+                    <span class="nav-text">Grades & GPA</span>
+                </a>
+                <a th:href="@{/admin/assignments}"
+                   th:classappend="${activeNav == 'assignments'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Assignments & Coursework Oversight">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#clipboard-check}"></use></svg></i>
+                    <span class="nav-text">Assignments</span>
+                </a>
+                <a th:href="@{/admin/submissions}"
+                   th:classappend="${activeNav == 'admin-submissions'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Assignment Submissions Oversight">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#file-earmark-check}"></use></svg></i>
+                    <span class="nav-text">Submissions</span>
+                </a>
+                <a th:href="@{/admin/academic-reports}"
+                   th:classappend="${activeNav == 'academic-reports'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Campus Academic Reports & Standings">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#graph-up}"></use></svg></i>
+                    <span class="nav-text">Academic Reports</span>
+                </a>
+                <a th:href="@{/admin/grading-policies}"
+                   th:classappend="${activeNav == 'grading-policies'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="University Grading Policies & Scales">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#sliders}"></use></svg></i>
+                    <span class="nav-text">Grading Policies</span>
+                </a>
+                <a th:href="@{/admin/users}"
+                   th:classappend="${activeNav == 'users'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="User Management">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#person-gear}"></use></svg></i>
+                    <span class="nav-text">User Management</span>
+                </a>
+                <a th:href="@{/notifications}"
+                   th:classappend="${activeNav == 'notifications'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Notifications Feed">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#bell}"></use></svg></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a th:href="@{/admin/audit-logs}"
+                   th:classappend="${activeNav == 'audit'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Security Audit Logs">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#journal-text}"></use></svg></i>
+                    <span class="nav-text">Audit Logs</span>
+                </a>
+                <a th:href="@{/account/profile}"
+                   th:classappend="${activeNav == 'profile'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Profile">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#person}"></use></svg></i>
+                    <span class="nav-text">Profile</span>
+                </a>
+                <a th:href="@{/settings}"
+                   th:classappend="${activeNav == 'settings'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Settings">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#gear}"></use></svg></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </nav>
+        </th:block>
+
+        <!-- ========================================== -->
+        <!-- 2. LECTURER SIDEBAR NAVIGATION             -->
+        <!-- ========================================== -->
+        <th:block sec:authorize="hasRole('LECTURER')">
+            <div class="sidebar-section-title">Faculty Portal</div>
+            <nav class="nav flex-column mb-3">
+                <a th:href="@{/lecturer/dashboard}"
+                   th:classappend="${activeNav == 'dashboard'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Faculty Dashboard">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#grid-1x2}"></use></svg></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a th:href="@{/lecturer/classes}"
+                   th:classappend="${activeNav == 'classes'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="My Classes">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#journal-bookmark}"></use></svg></i>
+                    <span class="nav-text">My Classes</span>
+                </a>
+                <a th:href="@{/students}"
+                   th:classappend="${activeNav == 'students'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="My Students">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#people}"></use></svg></i>
+                    <span class="nav-text">My Students</span>
+                </a>
+                <a th:href="@{/timetable}"
+                   th:classappend="${activeNav == 'timetable'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Faculty Lecture Schedule">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#calendar3}"></use></svg></i>
+                    <span class="nav-text">Timetable</span>
+                </a>
+                <a th:href="@{/attendance}"
+                   th:classappend="${activeNav == 'attendance'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Record Class Attendance">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#check2-circle}"></use></svg></i>
+                    <span class="nav-text">Attendance</span>
+                </a>
+                <a th:href="@{/lecturer/examinations}"
+                   th:classappend="${activeNav == 'exams'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Examinations & Assessments">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#pencil-square}"></use></svg></i>
+                    <span class="nav-text">Examinations</span>
+                </a>
+                <a th:href="@{/lecturer/grades}"
+                   th:classappend="${activeNav == 'grades'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Enter & Evaluate Student Grades">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#trophy}"></use></svg></i>
+                    <span class="nav-text">Grades</span>
+                </a>
+                <a th:href="@{/lecturer/assignments}"
+                   th:classappend="${activeNav == 'assignments'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Course Assignments & Projects">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#clipboard-check}"></use></svg></i>
+                    <span class="nav-text">Assignments</span>
+                </a>
+                <a th:href="@{/lecturer/academic-reports}"
+                   th:classappend="${activeNav == 'academic-reports'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Class Academic Reports & Performance">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#bar-chart-line}"></use></svg></i>
+                    <span class="nav-text">Academic Reports</span>
+                </a>
+                <a th:href="@{/announcements}"
+                   th:classappend="${activeNav == 'announcements'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Announcements">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#megaphone}"></use></svg></i>
+                    <span class="nav-text">Announcements</span>
+                </a>
+                <a th:href="@{/notifications}"
+                   th:classappend="${activeNav == 'notifications'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Notifications">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#bell}"></use></svg></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a th:href="@{/account/profile}"
+                   th:classappend="${activeNav == 'profile'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Faculty Profile">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#person}"></use></svg></i>
+                    <span class="nav-text">Profile</span>
+                </a>
+                <a th:href="@{/settings}"
+                   th:classappend="${activeNav == 'settings'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Account Preferences">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#gear}"></use></svg></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </nav>
+        </th:block>
+
+        <!-- ========================================== -->
+        <!-- 3. STUDENT SIDEBAR NAVIGATION              -->
+        <!-- ========================================== -->
+        <th:block sec:authorize="hasRole('STUDENT')">
+            <div class="sidebar-section-title">Student Portal</div>
+            <nav class="nav flex-column mb-3">
+                <a th:href="@{/dashboard}"
+                   th:classappend="${activeNav == 'dashboard'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Student Academic Dashboard">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#grid-1x2}"></use></svg></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a th:href="@{/courses}"
+                   th:classappend="${activeNav == 'courses'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="My Enrolled Courses">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#journal-bookmark}"></use></svg></i>
+                    <span class="nav-text">My Courses</span>
+                </a>
+                <a th:href="@{/timetable}"
+                   th:classappend="${activeNav == 'timetable'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Class Timetable">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#calendar3}"></use></svg></i>
+                    <span class="nav-text">Timetable</span>
+                </a>
+                <a th:href="@{/student/assignments}"
+                   th:classappend="${activeNav == 'homework' || activeNav == 'assignments'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Homework & Submissions">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#journal-text}"></use></svg></i>
+                    <span class="nav-text">Homework</span>
+                </a>
+                <a th:href="@{/student/submissions}"
+                   th:classappend="${activeNav == 'submissions'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="My Submissions & History">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#send-check}"></use></svg></i>
+                    <span class="nav-text">My Submissions</span>
+                </a>
+                <a th:href="@{/student/examinations}"
+                   th:classappend="${activeNav == 'exams'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Examinations Schedule">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#pencil-square}"></use></svg></i>
+                    <span class="nav-text">Exams</span>
+                </a>
+                <a th:href="@{/study-materials}"
+                   th:classappend="${activeNav == 'study-materials'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Study Materials & Slides">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#folder2-open}"></use></svg></i>
+                    <span class="nav-text">Study Materials</span>
+                </a>
+                <a th:href="@{/attendance}"
+                   th:classappend="${activeNav == 'attendance'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="My Attendance Records">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#check2-circle}"></use></svg></i>
+                    <span class="nav-text">Attendance</span>
+                </a>
+                <a th:href="@{/student/grades}"
+                   th:classappend="${activeNav == 'grades'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="My Academic Grades">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#award}"></use></svg></i>
+                    <span class="nav-text">Grades</span>
+                </a>
+                <a th:href="@{/student/academic-records}"
+                   th:classappend="${activeNav == 'academic-records'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Official Academic Records & Multi-Term GPA">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#mortarboard}"></use></svg></i>
+                    <span class="nav-text">Academic Records</span>
+                </a>
+                <a th:href="@{/student/academic-reports}"
+                   th:classappend="${activeNav == 'academic-reports'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Academic Statements & Transcript Preview">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#file-earmark-bar-graph}"></use></svg></i>
+                    <span class="nav-text">Academic Reports</span>
+                </a>
+                <a th:href="@{/announcements}"
+                   th:classappend="${activeNav == 'announcements'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Campus Announcements">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#megaphone}"></use></svg></i>
+                    <span class="nav-text">Announcements</span>
+                </a>
+                <a th:href="@{/notifications}"
+                   th:classappend="${activeNav == 'notifications'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Notifications">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#bell}"></use></svg></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a th:href="@{/account/profile}"
+                   th:classappend="${activeNav == 'profile'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="My Student Profile">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#person}"></use></svg></i>
+                    <span class="nav-text">Profile</span>
+                </a>
+                <a th:href="@{/settings}"
+                   th:classappend="${activeNav == 'settings'} ? 'active' : ''"
+                   class="nav-link-sums"
+                   title="Settings">
+                    <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#gear}"></use></svg></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </nav>
+        </th:block>
+
+    </div>
+
+    <!-- User Profile Card at Bottom of Sidebar -->
+    <div class="sidebar-profile-card">
+        <div class="d-flex align-items-center gap-2">
+            <div class="sidebar-profile-avatar" th:with="portrait=${@portalPortraits.current()}"><img th:if="${portrait != null}" th:src="@{${portrait}}" class="agu-portrait agu-portrait-chip" alt="" decoding="async"><span th:if="${portrait == null}" th:text="${currentUser != null and currentUser.displayName != null and !currentUser.displayName.isEmpty() ? #strings.substring(currentUser.displayName,0,1) : 'U'}">U</span></div>
+            <div class="sidebar-profile-info">
+                <div class="sidebar-profile-name"
+                     th:text="${currentUser != null and currentUser.displayName != null ? currentUser.displayName : 'University Member'}">
+                    University Member
+                </div>
+                <div class="sidebar-profile-role">
+                    <span class="status-dot"></span>
+                    <span sec:authorize="hasRole('ADMIN')">Administrator</span>
+                    <span sec:authorize="hasRole('LECTURER')">Faculty Lecturer</span>
+                    <span sec:authorize="hasRole('STUDENT')">Undergraduate Student</span>
+                </div>
+            </div>
+        </div>
+        <a th:href="@{/account/profile}" class="sidebar-profile-action" title="View Profile" aria-label="View Profile">
+            <i class="agu-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="currentColor"><use th:href="@{/images/agu-sidebar-icons.svg#chevron-right}"></use></svg></i>
+        </a>
+    </div>
+</aside>
+
+</body>
+</html>

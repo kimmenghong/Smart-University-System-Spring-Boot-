@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Aurelia Global University (AGU) — Academic Operations CSS
+   SUMS Phase 6: Timetable, Attendance, Examinations, Grades, GPA & Assignments
+   ========================================================================== */
+
+:root {
+    --agu-primary: #0f2d59;
+    --agu-accent-gold: #c5a059;
+    --agu-blue-50: #eff6ff;
+    --agu-blue-100: #dbeafe;
+    --agu-blue-600: #2563eb;
+    --agu-blue-700: #1d4ed8;
+    --agu-green-50: #ecfdf5;
+    --agu-green-600: #059669;
+    --agu-yellow-50: #fffbeb;
+    --agu-yellow-600: #d97706;
+    --agu-red-50: #fef2f2;
+    --agu-red-600: #dc2626;
+    --agu-card-radius: 12px;
+}
+
+/* Page Header & Navigation Tabs */
+.academic-header {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--agu-card-radius);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.academic-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--agu-primary);
+    margin: 0;
+}
+
+.academic-subtitle {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+/* Timetable Weekly Grid */
+.timetable-grid-wrapper {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--agu-card-radius);
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    overflow-x: auto;
+}
+
+.timetable-week-header {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.timetable-day-col {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.timetable-day-col.is-today {
+    background: var(--agu-blue-50);
+    border-color: var(--agu-blue-600);
+    color: var(--agu-blue-700);
+    box-shadow: 0 0 0 1px var(--agu-blue-600);
+}
+
+.timetable-week-body {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(170px, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+}
+
+.timetable-day-lane {
+    min-height: 380px;
+    background: #fafafa;
+    border: 1px dashed #e2e8f0;
+    border-radius: 8px;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.timetable-slot-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--agu-blue-600);
+    border-radius: 8px;
+    padding: 0.75rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    transition: all 0.2s ease;
+}
+
+.timetable-slot-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07);
+}
+
+.timetable-slot-card.slot-primary { border-left-color: #2563eb; }
+.timetable-slot-card.slot-success { border-left-color: #059669; }
+.timetable-slot-card.slot-info { border-left-color: #0891b2; }
+.timetable-slot-card.slot-warning { border-left-color: #d97706; }
+
+.slot-course-code {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+.slot-course-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--agu-primary);
+    margin: 0.15rem 0 0.35rem 0;
+    line-height: 1.25;
+}
+
+.slot-meta {
+    font-size: 0.75rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+}
+
+/* Attendance Marking Widget */
+.attendance-mark-btn {
+    border-radius: 20px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.attendance-mark-btn.active-present {
+    background: var(--agu-green-600);
+    color: #fff;
+    border-color: var(--agu-green-600);
+}
+
+.attendance-mark-btn.active-absent {
+    background: var(--agu-red-600);
+    color: #fff;
+    border-color: var(--agu-red-600);
+}
+
+.attendance-mark-btn.active-late {
+    background: var(--agu-yellow-600);
+    color: #fff;
+    border-color: var(--agu-yellow-600);
+}
+
+.attendance-mark-btn.active-excused {
+    background: #64748b;
+    color: #fff;
+    border-color: #64748b;
+}
+
+/* Grade Entry Matrix */
+.grade-entry-input {
+    width: 85px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.3rem 0.5rem;
+}
+
+.grade-entry-input:focus {
+    border-color: var(--agu-blue-600);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Status Badges */
+.badge-agu-published {
+    background: var(--agu-green-50);
+    color: var(--agu-green-600);
+    border: 1px solid #a7f3d0;
+    font-weight: 600;
+}
+
+.badge-agu-draft {
+    background: var(--agu-yellow-50);
+    color: var(--agu-yellow-600);
+    border: 1px solid #fde68a;
+    font-weight: 600;
+}
+
+.badge-agu-closed {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+}
+
+/* GPA Card */
+.gpa-hero-card {
+    background: linear-gradient(135deg, var(--agu-primary) 0%, #173f7a 100%);
+    color: #ffffff;
+    border-radius: var(--agu-card-radius);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.gpa-hero-card::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    bottom: -30px;
+    width: 140px;
+    height: 140px;
+    background: rgba(197, 160, 89, 0.12);
+    border-radius: 50%;
+}
+
+.gpa-value {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.gpa-max {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+}
+
+/* Empty State Box */
+.academic-empty-state {
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--agu-card-radius);
+    color: #64748b;
+}
+
+.academic-empty-icon {
+    font-size: 3rem;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+}

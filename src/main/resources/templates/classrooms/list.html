@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Directory & Capacity | AGU SUMS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-operations.css}">
+</head>
+<body>
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('classrooms')}"></div>
+    <div class="sidebar-backdrop"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Administrator', 'Classroom Allocation')}"></div>
+
+        <main class="sums-content-body agu-ops agu-ops--classrooms">
+            <!-- Header & Action -->
+            <div class="academic-header d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                <div>
+                    <div class="agu-ops-kicker">Campus facilities</div>
+                    <h1 class="academic-title mb-1">Campus Classrooms &amp; Laboratories</h1>
+                    <p class="text-muted small mb-0">Manage facilities, seating capacity, and scheduling eligibility.</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a th:href="@{/timetable}" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1">
+                        <i class="bi bi-calendar3"></i> Timetable
+                    </a>
+                    <a th:href="@{/admin/classrooms/new}" class="btn btn-primary btn-sm d-flex align-items-center gap-1 shadow-sm">
+                        <i class="bi bi-plus-lg"></i> Register New Classroom
+                    </a>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span th:text="${successMessage}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span th:text="${errorMessage}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Classroom Cards / Table -->
+            <div class="content-card shadow-sm border-0">
+                <div class="table-responsive agu-scroll-table" role="region" aria-label="Campus facilities data table" tabindex="0">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Room Code</th>
+                            <th>Building</th>
+                            <th>Room Name</th>
+                            <th>Facility Type</th>
+                            <th class="text-center">Capacity</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-end pe-3">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(classrooms)}">
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="bi bi-door-closed display-6 d-block mb-2 text-secondary"></i>
+                                No classrooms registered in the database yet.
+                            </td>
+                        </tr>
+                        <tr th:each="room : ${classrooms}">
+                            <td class="ps-3 fw-bold text-dark">
+                                <i class="bi bi-door-open text-primary me-2"></i>
+                                <span th:text="${room.roomCode}">Lab 205</span>
+                            </td>
+                            <td class="text-secondary" th:text="${room.buildingName}">ICT Center</td>
+                            <td>
+                                <span class="fw-semibold text-dark" th:text="${room.roomName != null ? room.roomName : 'General Purpose'}">Software Lab</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border" th:text="${room.roomTypeDisplayName}">Computer Lab</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-primary-subtle text-primary px-3 py-2 fw-semibold">
+                                    <i class="bi bi-people me-1"></i> <span th:text="${room.capacity}">30</span> seats
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <span th:if="${room.active}" class="badge bg-success-subtle text-success border border-success-subtle">
+                                    <i class="bi bi-check-circle-fill me-1"></i> Active
+                                </span>
+                                <span th:unless="${room.active}" class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
+                                    <i class="bi bi-slash-circle me-1"></i> Inactive
+                                </span>
+                            </td>
+                            <td class="text-end pe-3">
+                                <div class="d-inline-flex gap-2">
+                                    <a th:href="@{'/admin/classrooms/' + ${room.id} + '/edit'}"
+                                       class="btn btn-outline-secondary btn-sm"
+                                       title="Edit Room">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form th:action="@{'/admin/classrooms/' + ${room.id} + '/toggle'}" method="post" class="d-inline">
+                                        <button type="submit"
+                                                class="btn btn-sm"
+                                                th:classappend="${room.active} ? 'btn-outline-warning' : 'btn-outline-success'"
+                                                th:title="${room.active} ? 'Deactivate Room' : 'Activate Room'">
+                                            <i class="bi" th:classappend="${room.active} ? 'bi-pause-fill' : 'bi-play-fill'"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+            <div class="text-center text-muted small py-3" role="contentinfo">
+                <span th:replace="~{fragments/developer-credit :: credit}"></span>
+            </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

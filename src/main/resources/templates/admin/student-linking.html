@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Account Linking — Administrator Console</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Core & Components CSS -->
+    <link rel="stylesheet" th:href="@{/css/sums.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+</head>
+<body class="sums-body">
+
+<div class="sums-layout">
+    <!-- Sidebar -->
+    <th:block th:replace="~{fragments/sidebar :: sidebar('accounts')}"></th:block>
+
+    <div class="sums-main-wrapper">
+        <!-- Topbar -->
+        <th:block th:replace="~{fragments/topbar :: topbar('Administrator', 'ROLE_ADMIN')}"></th:block>
+
+        <main class="sums-main-content">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Student Academic Record Association</h2>
+                    <p class="text-muted small mb-0">Supervised administrator workflow matching verified student portal users with official academic student records.</p>
+                </div>
+                <div>
+                    <a th:href="@{/admin/users}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Accounts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div th:if="${successMessage}" class="alert alert-success border-0 shadow-sm p-3 mb-4 rounded-3 d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill fs-5"></i>
+                <span th:text="${successMessage}">Record linked successfully.</span>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger border-0 shadow-sm p-3 mb-4 rounded-3 d-flex align-items-center gap-2">
+                <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                <span th:text="${errorMessage}">Error linking record.</span>
+            </div>
+
+            <!-- Security Policy Card -->
+            <div class="alert alert-primary border-0 bg-light p-3 rounded-3 mb-4">
+                <div class="d-flex gap-2">
+                    <i class="bi bi-shield-check text-primary fs-5"></i>
+                    <div class="small">
+                        <strong>Security Requirement:</strong> Self-registration strictly prevents students from arbitrarily claiming an existing academic student ID.
+                        Administrators must verify the student's legal identification before binding their portal login to academic records.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table of Unlinked Users -->
+            <div class="card border-0 shadow-sm rounded-3 mb-4">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="fw-bold mb-0 text-navy">
+                        <i class="bi bi-person-exclamation text-warning me-2"></i>
+                        Pending Unlinked Student Accounts (<span th:text="${#lists.size(unlinkedUsers)}">0</span>)
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light small text-muted text-uppercase">
+                                <tr>
+                                    <th class="ps-4">User ID</th>
+                                    <th>Username</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Email Verified</th>
+                                    <th>Match Academic Student</th>
+                                    <th class="text-end pe-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:if="${#lists.isEmpty(unlinkedUsers)}">
+                                    <td colspan="7" class="text-center py-4 text-muted">
+                                        <i class="bi bi-check2-circle text-success fs-4 d-block mb-1"></i>
+                                        All registered student portal accounts are currently associated with academic records.
+                                    </td>
+                                </tr>
+                                <tr th:each="user : ${unlinkedUsers}">
+                                    <td class="ps-4 fw-bold" th:text="'#' + ${user.id}">#1</td>
+                                    <td>
+                                        <code class="text-primary fw-semibold" th:text="${user.username}">username</code>
+                                    </td>
+                                    <td th:text="${user.displayName}">Sokha Chan</td>
+                                    <td class="small" th:text="${user.email}">student@example.com</td>
+                                    <td>
+                                        <span class="badge" th:classappend="${user.emailVerified} ? 'bg-success' : 'bg-warning text-dark'"
+                                              th:text="${user.emailVerified ? 'Verified' : 'Pending Verification'}">
+                                            Verified
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form th:id="'form-link-' + ${user.id}" th:action="@{/admin/student-linking/link}" method="post">
+                                            <input type="hidden" name="userId" th:value="${user.id}">
+                                            <select name="studentId" aria-label="Academic student record" class="form-select form-select-sm" required style="min-width: 220px;">
+                                                <option value="" disabled selected>-- Select Academic Student --</option>
+                                                <option th:each="student : ${students}"
+                                                        th:value="${student.id}"
+                                                        th:text="${student.studentCode + ' — ' + student.fullName}">
+                                                    SUMS001 — Meng Hong
+                                                </option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <button type="submit" th:form="'form-link-' + ${user.id}" class="btn btn-primary btn-sm px-3 rounded-pill shadow-sm">
+                                            <i class="bi bi-link-45deg me-1"></i> Link Record
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+            <div class="text-center text-muted small py-3" role="contentinfo">
+                <span th:replace="~{fragments/developer-credit :: credit}"></span>
+            </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

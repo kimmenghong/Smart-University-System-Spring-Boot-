@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mark Attendance · Aurelia Global University (AGU)</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/lecturer-core.css}">
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('attendance')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Faculty Member', 'Attendance Recording')}"></div>
+
+        <main class="sums-content-body agu-ops agu-ops--attendance agu-lecturer-core">
+            <!-- Header -->
+            <div class="academic-header agu-lecturer-heading d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <div class="agu-ops-kicker">Attendance</div>
+                    <h1 class="academic-title">
+                        <i class="bi bi-ui-checks text-primary me-2"></i>Record Attendance Roster
+                    </h1>
+                    <div class="academic-subtitle">
+                        Section: <strong th:text="${attendanceSession.classSection.displayName}">CS304 - SEC-01</strong>
+                        • Date: <strong th:text="${#temporals.format(attendanceSession.sessionDate, 'EEEE, MMM dd, yyyy')}">Monday, Oct 26, 2026</strong>
+                        <span th:if="${attendanceSession.startTime != null}" th:text="' • Time: ' + ${attendanceSession.startTime} + ' - ' + ${attendanceSession.endTime}"></span>
+                        • Topic: <span th:text="${attendanceSession.topic != null and !attendanceSession.topic.isBlank() ? attendanceSession.topic : 'Standard Class Session'}">Topic</span>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a th:href="@{'/lecturer/attendance/classes/' + ${attendanceSession.classSection.id}}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Sessions
+                    </a>
+                    <button th:if="${!attendanceSession.isFinalized() and !roster.empty}" type="button" class="btn btn-outline-primary" onclick="markAll('PRESENT')">
+                        <i class="bi bi-check-all me-1"></i>Mark All Present
+                    </button>
+                    <form th:if="${!attendanceSession.isFinalized() and !roster.empty}"
+                          th:action="@{'/lecturer/attendance/sessions/' + ${attendanceSession.id} + '/finalize'}" method="post" class="d-inline"
+                          onsubmit="return confirm('Finalize and lock this attendance session? Once finalized, edits require formal audited administrative justification.');">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-lock-fill me-1"></i>Finalize Session
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><span th:text="${successMessage}">Success</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${errorMessage}">Error</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Finalized Notice -->
+            <div th:if="${attendanceSession.isFinalized()}" class="alert alert-info border-start border-4 border-info mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div>
+                        <i class="bi bi-lock-fill me-2 fs-5 text-primary"></i>
+                        <strong>Finalized Attendance Session:</strong> This roster was finalized by
+                        <strong th:text="${attendanceSession.finalizedBy != null ? attendanceSession.finalizedBy : 'Faculty'}">Faculty</strong>
+                        <span th:if="${attendanceSession.finalizedAt != null}" th:text="' on ' + ${#temporals.format(attendanceSession.finalizedAt, 'MMM dd, yyyy HH:mm')}"></span>.
+                        Normal modification is restricted to protect academic integrity.
+                    </div>
+                    <span class="badge bg-success-subtle text-success border border-success px-3 py-2">Locked</span>
+                </div>
+            </div>
+
+            <!-- Attendance Marking Form (Active when Draft/Open) -->
+            <form th:if="${!attendanceSession.isFinalized()}" th:action="@{'/lecturer/attendance/sessions/' + ${attendanceSession.id} + '/marks'}" method="post">
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold text-dark mb-0">
+                            <i class="bi bi-people-fill text-primary me-2"></i>Enrolled Students Roster
+                        </h5>
+                        <span class="text-muted small" th:text="${roster.size()} + ' enrolled students'">0 students</span>
+                    </div>
+                    <div class="table-responsive agu-scroll-table" role="region" aria-label="Attendance data table" tabindex="0">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4" style="width: 130px;">Student ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email Address</th>
+                                    <th style="width: 320px;">Attendance Status</th>
+                                    <th class="pe-4" style="width: 260px;">Remarks / Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="item : ${roster}">
+                                    <td class="ps-4 fw-bold font-monospace text-primary" th:text="${item.studentCode}">SUMS001</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark" th:text="${item.fullName}">Student Name</div>
+                                    </td>
+                                    <td class="text-muted small" th:text="${item.email}">student@agu.edu.kh</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm w-100" role="group">
+                                            <input type="radio" class="btn-check"
+                                                   th:name="'status_' + ${item.studentId}"
+                                                   th:id="'pres_' + ${item.studentId}"
+                                                   value="PRESENT"
+                                                   th:checked="${item.status.name() == 'PRESENT'}">
+                                            <label class="btn btn-outline-success" th:for="'pres_' + ${item.studentId}">
+                                                <i class="bi bi-check-lg"></i> Present
+                                            </label>
+
+                                            <input type="radio" class="btn-check"
+                                                   th:name="'status_' + ${item.studentId}"
+                                                   th:id="'late_' + ${item.studentId}"
+                                                   value="LATE"
+                                                   th:checked="${item.status.name() == 'LATE'}">
+                                            <label class="btn btn-outline-warning" th:for="'late_' + ${item.studentId}">
+                                                <i class="bi bi-clock"></i> Late
+                                            </label>
+
+                                            <input type="radio" class="btn-check"
+                                                   th:name="'status_' + ${item.studentId}"
+                                                   th:id="'abs_' + ${item.studentId}"
+                                                   value="ABSENT"
+                                                   th:checked="${item.status.name() == 'ABSENT'}">
+                                            <label class="btn btn-outline-danger" th:for="'abs_' + ${item.studentId}">
+                                                <i class="bi bi-x-lg"></i> Absent
+                                            </label>
+
+                                            <input type="radio" class="btn-check"
+                                                   th:name="'status_' + ${item.studentId}"
+                                                   th:id="'exc_' + ${item.studentId}"
+                                                   value="EXCUSED"
+                                                   th:checked="${item.status.name() == 'EXCUSED'}">
+                                            <label class="btn btn-outline-secondary" th:for="'exc_' + ${item.studentId}">
+                                                Excused
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td class="pe-4">
+                                        <input type="text"
+                                               th:name="'remark_' + ${item.studentId}"
+                                               th:value="${item.remarks}"
+                                               class="form-control form-control-sm"
+                                               placeholder="Optional notes...">
+                                    </td>
+                                </tr>
+                                <tr th:if="${roster.empty}">
+                                    <td colspan="5" class="text-center py-5 text-muted">
+                                        <i class="bi bi-people fs-2 d-block mb-2 opacity-50"></i>
+                                        No enrolled students are available for this class section.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer bg-white p-3 d-flex justify-content-between align-items-center" th:if="${!roster.empty}">
+                        <span class="text-muted small">
+                            <i class="bi bi-shield-check me-1"></i>Saving as draft updates records without locking future edits.
+                        </span>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-save me-1"></i>Save Draft Records
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Read-Only View when Session is Finalized -->
+            <div th:if="${attendanceSession.isFinalized()}" class="card border-0 shadow-sm rounded-3 mb-4">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-lock-fill text-success me-2"></i>Official Finalized Roster
+                    </h5>
+                    <span class="text-muted small" th:text="${roster.size()} + ' records archived'">0 records archived</span>
+                </div>
+                <div class="table-responsive agu-scroll-table" role="region" aria-label="Attendance data table" tabindex="0">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Student ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Recorded Status</th>
+                                <th class="pe-4">Remarks / Audited Changes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${roster}">
+                                <td class="ps-4 fw-bold font-monospace text-primary" th:text="${item.studentCode}">SUMS001</td>
+                                <td>
+                                    <div class="fw-semibold text-dark" th:text="${item.fullName}">Student Name</div>
+                                </td>
+                                <td class="text-muted small" th:text="${item.email}">student@agu.edu.kh</td>
+                                <td>
+                                    <span th:if="${item.status.name() == 'PRESENT'}" class="badge bg-success-subtle text-success border border-success">
+                                        <i class="bi bi-check-circle me-1"></i>Present
+                                    </span>
+                                    <span th:if="${item.status.name() == 'LATE'}" class="badge bg-warning-subtle text-warning-emphasis border border-warning">
+                                        <i class="bi bi-clock me-1"></i>Late
+                                    </span>
+                                    <span th:if="${item.status.name() == 'ABSENT'}" class="badge bg-danger-subtle text-danger border border-danger">
+                                        <i class="bi bi-x-circle me-1"></i>Absent
+                                    </span>
+                                    <span th:if="${item.status.name() == 'EXCUSED'}" class="badge bg-secondary-subtle text-secondary border">
+                                        Excused
+                                    </span>
+                                </td>
+                                <td class="pe-4 text-muted small" th:text="${item.remarks != null and !item.remarks.isBlank() ? item.remarks : '—'}">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+<script>
+function markAll(status) {
+    if (confirm('Mark all eligible students as ' + status + '? (You can adjust individual statuses before saving)')) {
+        const radioButtons = document.querySelectorAll(`input[type="radio"][value="${status}"]`);
+        radioButtons.forEach(radio => radio.checked = true);
+    }
+}
+</script>
+</body>
+</html>

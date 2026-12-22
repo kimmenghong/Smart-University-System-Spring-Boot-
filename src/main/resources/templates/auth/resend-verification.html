@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resend Verification Email — Smart University Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Auth & Registration CSS -->
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" th:href="@{/css/registration.css}">
+</head>
+<body class="auth-page">
+
+<div class="auth-single-card" style="max-width: 560px;">
+    <div class="text-center mb-4">
+        <div class="auth-brand-badge justify-content-center mb-2">
+            <div class="auth-brand-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <div class="auth-brand-text text-start">
+                <h1>SUMS</h1>
+                <p>Smart University Management System</p>
+            </div>
+        </div>
+        <h2 class="auth-title">Resend Verification Email</h2>
+        <p class="auth-subtitle mb-0">Enter your university email to receive a new activation link.</p>
+    </div>
+
+    <!-- Generic Confirmation Notice -->
+    <div th:if="${infoMessage}" class="auth-alert auth-alert-success" role="alert">
+        <i class="bi bi-check-circle-fill fs-5" aria-hidden="true"></i>
+        <span th:text="${infoMessage}">If an unverified account is registered, a new activation email has been dispatched.</span>
+    </div>
+
+    <!-- Rate Limit Warning Notice -->
+    <div th:if="${warningMessage}" class="auth-alert auth-alert-warning" role="alert">
+        <i class="bi bi-clock-history fs-5" aria-hidden="true"></i>
+        <span th:text="${warningMessage}">Rate limit triggered. Please wait before requesting another link.</span>
+    </div>
+
+    <!-- Dev Testing Mode Token Preview -->
+    <div th:if="${activationUrl}" class="dev-preview-box text-center mb-4">
+        <div class="d-flex align-items-center justify-content-center gap-2 mb-2 text-primary fw-bold small">
+            <i class="bi bi-terminal-fill"></i>
+            <span>Development Mode Preview</span>
+        </div>
+        <p class="small text-muted mb-3">Fresh activation link generated for local testing:</p>
+        <div class="mb-3">
+            <div class="dev-preview-token" th:text="${activationToken}">token</div>
+        </div>
+        <a th:href="${activationUrl}" class="btn btn-primary btn-sm rounded-pill px-3">
+            Activate Now with New Token
+        </a>
+    </div>
+
+    <form th:action="@{/resend-verification}" th:object="${resendForm}" method="post" class="auth-form" novalidate>
+        <div class="mb-4">
+            <label for="email" class="form-label">Registered University Email</label>
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 text-muted">
+                    <i class="bi bi-envelope"></i>
+                </span>
+                <input type="email" id="email" th:field="*{email}" class="form-control border-start-0 ps-0"
+                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                       placeholder="e.g. sokha@sums.edu.kh" required autofocus>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <div class="form-text small text-muted">
+                To prevent account abuse, requests are limited to one per minute.
+            </div>
+        </div>
+
+        <button type="submit" class="btn-auth-primary">
+            <i class="bi bi-send-fill me-2"></i> Send New Activation Link
+        </button>
+    </form>
+
+    <div class="auth-footer-links mt-4">
+        Remembered your password? <a th:href="@{/login}">Back to Sign In</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+            <div class="text-center text-muted small py-3" role="contentinfo">
+                <span th:replace="~{fragments/developer-credit :: credit}"></span>
+            </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+
+<!-- AGU PUBLIC FOOTER FRAGMENT -->
+<footer th:fragment="publicFooter" class="agu-footer">
+  <div class="container">
+    <div class="footer-top">
+      <!-- Brand & Mission -->
+      <div class="footer-brand">
+        <a th:href="@{/}" class="agu-brand mb-3">
+          <img th:src="@{/images/agu/agu-crest.svg}" alt="AGU Crest" class="agu-crest-img" />
+          <div class="agu-brand-text">
+            <span class="agu-brand-name">Aurelia</span>
+            <span class="agu-brand-sub" style="color: var(--agu-gold);">Global University</span>
+          </div>
+        </a>
+        <p class="footer-motto">
+          "A Global Community. A Brighter Tomorrow." Fostering intellectual discovery, ethical innovation, and leadership for a transformative world.
+        </p>
+        <span class="footer-badge">
+          <i class="bi bi-shield-check me-1"></i> Coursework University Project
+        </span>
+      </div>
+
+      <!-- Academic Programs -->
+      <div>
+        <h4 class="footer-heading">Academic Divisions</h4>
+        <ul class="footer-links">
+          <li><a href="#programs">Computing &amp; IT</a></li>
+          <li><a href="#programs">Business &amp; Management</a></li>
+          <li><a href="#programs">Engineering Systems</a></li>
+          <li><a href="#programs">Arts &amp; Social Sciences</a></li>
+          <li><a href="#programs">Academic Catalog</a></li>
+        </ul>
+      </div>
+
+      <!-- Student Portal Links -->
+      <div>
+        <h4 class="footer-heading">Student Portal</h4>
+        <ul class="footer-links">
+          <li><a th:href="@{/login}">Portal Login</a></li>
+          <li><a th:href="@{/register}">Create Account</a></li>
+          <li><a th:href="@{/appointments}">Advising &amp; Support</a></li>
+          <li><a th:href="@{/forgot-password}">Password Recovery</a></li>
+          <li><a th:href="@{/resend-verification}">Account Activation</a></li>
+        </ul>
+      </div>
+
+      <!-- Campus Resources -->
+      <div>
+        <h4 class="footer-heading">Campus &amp; Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About AGU</a></li>
+          <li><a href="#admissions">Admissions Overview</a></li>
+          <li><a href="#contact">Campus Directory</a></li>
+          <li><a href="#contact">Student Affairs</a></li>
+          <li><a href="#contact">Privacy &amp; Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="footer-bottom">
+      <div>
+        &copy; 2026 <strong>Aurelia Global University (AGU)</strong>. All rights reserved.
+        <span class="mx-2">&middot;</span>
+        Powered by <strong>SUMS</strong> (Smart University Management System).
+        <span class="d-block"><span th:replace="~{fragments/developer-credit :: credit}"></span></span>
+      </div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#contact">Security &amp; Compliance</a>
+        <a th:href="@{/login}">Portal Access</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

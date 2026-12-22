@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Grade Breakdown · ' + ${courseGrade.courseCode} + ' · AGU'"></title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-operations.css}">
+    <link rel="stylesheet" th:href="@{/css/grades.css}">
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('grades')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Student', 'Course Assessment Breakdown')}"></div>
+
+        <main class="sums-content-body">
+            <!-- Header -->
+            <div class="academic-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="badge bg-primary fs-6" th:text="${courseGrade.courseCode}">CS101</span>
+                        <h1 class="academic-title mb-0" th:text="${courseGrade.courseTitle}">Java Programming II</h1>
+                        <span class="badge bg-light text-dark border ms-2" th:text="'Section: ' + ${courseGrade.sectionCode}">SEC-01</span>
+                    </div>
+                    <div class="academic-subtitle text-muted">
+                        Lecturer: <strong th:text="${courseGrade.lecturerName}">Faculty</strong>
+                        • Semester: <strong th:text="${courseGrade.semester}">Semester II</strong>
+                        • Credits: <strong th:text="${courseGrade.credits}">3</strong>
+                    </div>
+                </div>
+                <div>
+                    <a th:href="@{/student/grades}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Back to All Grades
+                    </a>
+                </div>
+            </div>
+
+            <!-- Final Grade Summary Card -->
+            <div class="card shadow-sm border-0 mb-4 border-start border-4 border-primary">
+                <div class="card-body p-4 d-flex flex-wrap align-items-center justify-content-between gap-4">
+                    <div>
+                        <span class="text-muted small fw-semibold text-uppercase d-block mb-1">Final Course Outcome</span>
+                        <div class="d-flex align-items-baseline gap-3">
+                            <span class="display-5 fw-bold text-primary"
+                                  th:text="${courseGrade.weightedScore != null ? courseGrade.weightedScore + '%' : '-'}">88.50%</span>
+                            <span th:if="${courseGrade.gradeLetter != null}"
+                                  class="badge fs-4"
+                                  th:classappend="${courseGrade.gradeLetter == 'A'} ? 'badge-grade-a' :
+                                                 (${courseGrade.gradeLetter == 'B+' or courseGrade.gradeLetter == 'B'} ? 'badge-grade-b' :
+                                                 (${courseGrade.gradeLetter == 'C+' or courseGrade.gradeLetter == 'C'} ? 'badge-grade-c' :
+                                                 (${courseGrade.gradeLetter == 'D'} ? 'badge-grade-d' : 'badge-grade-f')))"
+                                  th:text="${courseGrade.gradeLetter}">A</span>
+                            <span class="text-muted fw-semibold">Grade Points: <strong th:text="${courseGrade.gradePoint != null ? courseGrade.gradePoint : '-'}">4.00</strong></span>
+                        </div>
+                    </div>
+                    <div class="border-start ps-4" th:if="${courseGrade.publicationDate != null}">
+                        <span class="text-muted small d-block">Officially Certified On</span>
+                        <span class="fw-semibold text-success" th:text="${#temporals.format(courseGrade.publicationDate, 'dd MMMM yyyy')}">Date</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assessment Components Breakdown Table -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="card-title mb-0 fw-bold text-dark">
+                        <i class="bi bi-list-check me-2 text-primary"></i>Assessment Component Contributions
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Assessment Title</th>
+                                    <th>Type</th>
+                                    <th class="text-center">Max Score</th>
+                                    <th class="text-center">Weight %</th>
+                                    <th class="text-center">Obtained</th>
+                                    <th class="text-center">Normalized %</th>
+                                    <th class="text-center">Weighted Contribution</th>
+                                    <th>Feedback / Comments</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:if="${courseGrade.assessmentScores.empty}">
+                                    <td colspan="8" class="text-center py-4 text-muted">
+                                        No published assessment components available.
+                                    </td>
+                                </tr>
+                                <tr th:each="a : ${courseGrade.assessmentScores}">
+                                    <td class="fw-semibold text-dark" th:text="${a.title}">Midterm Exam</td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border" th:text="${a.type}">EXAM</span>
+                                    </td>
+                                    <td class="text-center text-muted" th:text="${a.maxScore}">100.00</td>
+                                    <td class="text-center fw-semibold" th:text="${a.weightPercentage} + '%'">30.00%</td>
+                                    <td class="text-center fw-bold" th:text="${a.obtainedScore != null ? a.obtainedScore : '-'}">85.00</td>
+                                    <td class="text-center" th:text="${a.percentage != null ? a.percentage + '%' : '-'}">85.00%</td>
+                                    <td class="text-center fw-bold text-success"
+                                        th:text="${a.contribution != null ? '+' + a.contribution + '%' : '-'}">+25.50%</td>
+                                    <td class="text-muted small" th:text="${a.feedback != null and !a.feedback.blank ? a.feedback : 'None'}">Great work</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+            <div class="text-center text-muted small py-3" role="contentinfo">
+                <span th:replace="~{fragments/developer-credit :: credit}"></span>
+            </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

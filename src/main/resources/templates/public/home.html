@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Global University (AGU) &middot; Welcome</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" th:href="@{/images/agu/agu-crest.svg}" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- AGU Design System Stylesheets -->
+  <link rel="stylesheet" th:href="@{/css/agu-home.css}" />
+  <link rel="stylesheet" th:href="@{/css/agu-responsive.css}" />
+</head>
+<body class="agu-page">
+
+  <!-- 1. Top Navbar Fragment -->
+  <div th:replace="~{fragments/public-navbar :: publicNavbar}"></div>
+
+  <!-- 2. Hero Section -->
+  <section class="agu-hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <!-- Kicker -->
+        <div class="hero-kicker">
+          <span class="hero-kicker-bar"></span>
+          <span>Your University Journey</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="hero-title">
+          Welcome<span class="gold-period">.</span>
+        </h1>
+
+        <!-- Secondary Headline -->
+        <h2 class="hero-subtitle">
+          Your next chapter begins here.
+        </h2>
+
+        <!-- Supporting Paragraph -->
+        <p class="hero-lead">
+          Join a global community of learners, thinkers, and changemakers. Access the tools, support, and opportunities to make the most of your university journey.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-actions">
+          <a th:href="@{/register}" class="btn-agu-gold" id="heroCreateAccountBtn">
+            <span>Create your account</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="#student-services" class="btn-agu-hero-outline" id="heroExploreServicesBtn">
+            <span>Explore student services</span>
+            <i class="bi bi-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Quick Access Section -->
+  <section class="agu-quick-access" id="quick-access">
+    <div class="container">
+      <div class="qa-header">
+        <div class="qa-kicker">Quick Access</div>
+        <h2 class="qa-title">Your university, within reach.</h2>
+      </div>
+
+      <div class="qa-grid">
+        <!-- 01 Create an Account -->
+        <a th:href="@{/register}" class="qa-card" id="qaCardRegister">
+          <div class="qa-card-body">
+            <span class="qa-number">01</span>
+            <h3 class="qa-card-title">Create an Account</h3>
+            <p class="qa-card-desc">Start your AGU journey</p>
+          </div>
+          <div class="qa-icon-circle">
+            <i class="bi bi-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- 02 Student Login -->
+        <a th:href="@{/login}" class="qa-card" id="qaCardLogin">
+          <div class="qa-card-body">
+            <span class="qa-number">02</span>
+            <h3 class="qa-card-title">Student Login</h3>
+            <p class="qa-card-desc">Access your personal space</p>
+          </div>
+          <div class="qa-icon-circle">
+            <i class="bi bi-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- 03 Appointments -->
+        <a th:href="@{/appointments}" class="qa-card" id="qaCardAppointments">
+          <div class="qa-card-body">
+            <span class="qa-number">03</span>
+            <h3 class="qa-card-title">Appointments</h3>
+            <p class="qa-card-desc">Book advising, career support and more</p>
+          </div>
+          <div class="qa-icon-circle">
+            <i class="bi bi-arrow-right"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About AGU Section -->
+  <section class="agu-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-badge">About Aurelia Global</span>
+          <h2 class="section-title">A Prestigious Tradition of Intellectual Discovery</h2>
+          <p>
+            Aurelia Global University (AGU) brings together visionary educators and ambitious students from across the globe. Built upon principles of academic excellence, ethical responsibility, and forward-thinking inquiry, we cultivate scholars who lead, innovate, and make meaningful global impact.
+          </p>
+          <p>
+            Through our integrated Smart University Management System (SUMS), students experience seamless academic workflows—from automated enrollment and conflict-free schedules to transparent progress analytics and personalized advising.
+          </p>
+          <div class="mt-4">
+            <a href="#programs" class="btn-agu-gold">
+              <span>Explore Academic Programs</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-val">12k<span>+</span></div>
+            <div class="stat-lbl">Global Alumni Network</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">98<span>%</span></div>
+            <div class="stat-lbl">Graduate Employment &amp; Success</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">45<span>+</span></div>
+            <div class="stat-lbl">Specialized Degree Programs</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">1:14</div>
+            <div class="stat-lbl">Faculty-to-Student Ratio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Academic Programs Section -->
+  <section class="agu-section bg-alt" id="programs">
+    <div class="container">
+      <div class="text-center" style="max-width: 680px; margin: 0 auto 50px;">
+        <span class="section-badge">Academic Excellence</span>
+        <h2 class="section-title">World-Class Degree Programs</h2>
+        <p class="section-desc" style="margin-bottom: 0;">
+          Explore our foundational and specialized academic faculties designed to equip tomorrow's leaders with cutting-edge expertise and enduring critical thinking.
+        </p>
+      </div>
+
+      <div class="programs-grid">
+        <!-- Program 1 -->
+        <div class="program-card">
+          <div class="program-icon">
+            <i class="bi bi-cpu"></i>
+          </div>
+          <h3 class="program-title">Computing &amp; IT</h3>
+          <p class="program-desc">
+            Rigorous foundations in Software Architecture, Distributed Systems, Artificial Intelligence, and Cybersecurity Engineering.
+          </p>
+          <a href="#student-services" class="program-link">
+            <span>Faculty Details</span>
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="program-card">
+          <div class="program-icon">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+          <h3 class="program-title">Business &amp; Finance</h3>
+          <p class="program-desc">
+            Global Enterprise Management, Quantitative Economics, International Financial Analysis, and Strategic Digital Leadership.
+          </p>
+          <a href="#student-services" class="program-link">
+            <span>Faculty Details</span>
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="program-card">
+          <div class="program-icon">
+            <i class="bi bi-gear-wide-connected"></i>
+          </div>
+          <h3 class="program-title">Engineering Systems</h3>
+          <p class="program-desc">
+            Sustainable Infrastructure, Electronics Design, Systems Automation, and Applied Robotics in modern industrial environments.
+          </p>
+          <a href="#student-services" class="program-link">
+            <span>Faculty Details</span>
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </div>
+
+        <!-- Program 4 -->
+        <div class="program-card">
+          <div class="program-icon">
+            <i class="bi bi-globe-americas"></i>
+          </div>
+          <h3 class="program-title">Arts &amp; Social Sciences</h3>
+          <p class="program-desc">
+            International Relations, Diplomacy, Communications Media, Cultural Analytics, and Comparative Public Policy.
+          </p>
+          <a href="#student-services" class="program-link">
+            <span>Faculty Details</span>
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Student Services Section -->
+  <section class="agu-section" id="student-services">
+    <div class="container">
+      <div style="max-width: 680px; margin-bottom: 48px;">
+        <span class="section-badge">Student Support Ecosystem</span>
+        <h2 class="section-title">Comprehensive Student Services</h2>
+        <p class="section-desc" style="margin-bottom: 0;">
+          All the digital tools, personal support, and academic resources you need to thrive are seamlessly integrated into the AGU Student Portal.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="bi bi-speedometer2"></i></div>
+            <h3 class="service-title">Academic Portal</h3>
+          </div>
+          <p class="service-desc">
+            Real-time enrollment tracking, course registrations, official GPA metrics, and personal academic progress through SUMS.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="bi bi-calendar-week"></i></div>
+            <h3 class="service-title">Smart Timetables</h3>
+          </div>
+          <p class="service-desc">
+            Personalized class schedules with allocated lecture halls, assigned lecturers, and automatic conflict detection.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <h3 class="service-title">Course Curriculum</h3>
+          </div>
+          <p class="service-desc">
+            Transparent syllabus overviews, recommended learning pathways, credit requirements, and prerequisites.
+          </p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="bi bi-person-lines-fill"></i></div>
+            <h3 class="service-title">Academic Advising</h3>
+          </div>
+          <p class="service-desc">
+            Dedicated faculty mentoring, semester study planning, graduation readiness audits, and career counseling.
+          </p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="bi bi-clock-history"></i></div>
+            <h3 class="service-title">Appointment Booking</h3>
+          </div>
+          <p class="service-desc">
+            One-on-one appointments with faculty advisors, international student coordinators, and campus health services.
+          </p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="bi bi-book-half"></i></div>
+            <h3 class="service-title">Digital Library</h3>
+          </div>
+          <p class="service-desc">
+            Comprehensive access to academic journals, research publications, e-books, and university archive databases.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a th:href="@{/login}" class="btn-agu-login" style="padding: 12px 28px; font-size: 0.95rem;">
+          <i class="bi bi-lock-fill me-1" style="color: var(--agu-gold);"></i>
+          <span>Access Your Student Portal</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Admissions Section -->
+  <section class="agu-section bg-alt" id="admissions">
+    <div class="container">
+      <div class="text-center" style="max-width: 680px; margin: 0 auto 50px;">
+        <span class="section-badge">How to Join</span>
+        <h2 class="section-title">Your 4-Step Academic Pathway</h2>
+        <p class="section-desc" style="margin-bottom: 0;">
+          Starting your journey at Aurelia Global University is streamlined through our verified online student provisioning workflow.
+        </p>
+      </div>
+
+      <div class="admissions-steps">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Create Account</h3>
+          <p class="step-desc">
+            Register your secure account credentials on the SUMS platform using your official university or personal email.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Link Profile</h3>
+          <p class="step-desc">
+            Connect your user account with your verified AGU student identity and academic department records.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Enroll in Classes</h3>
+          <p class="step-desc">
+            Select curriculum courses and class sections for the active academic semester with your faculty advisor.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3 class="step-title">Begin Learning</h3>
+          <p class="step-desc">
+            Access your personalized student dashboard, view your weekly schedule, and begin your academic journey.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a th:href="@{/register}" class="btn-agu-gold">
+          <span>Start Account Registration</span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contact Section -->
+  <section class="agu-section" id="contact">
+    <div class="container">
+      <div style="max-width: 680px; margin-bottom: 48px;">
+        <span class="section-badge">Get in Touch</span>
+        <h2 class="section-title">Contact Aurelia Global</h2>
+        <p class="section-desc" style="margin-bottom: 0;">
+          Have questions regarding academic programs, student portal access, or technical support? Our administrative team is ready to assist you.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-card">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <div class="contact-label">Campus Location</div>
+              <p class="contact-value">
+                Aurelia Global University Campus<br />
+                Academic Avenue, Boeung Keng Kang, Phnom Penh, Cambodia
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <div class="contact-label">Email Inquiries</div>
+              <p class="contact-value">
+                support@agu.edu.kh<br />
+                admissions@agu.edu.kh
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <div class="contact-label">Telephone Helpline</div>
+              <p class="contact-value">
+                +855 (0) 23 999 888<br />
+                Mon &ndash; Fri: 8:00 AM &ndash; 5:00 PM ICT
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <div class="contact-label">Student Affairs &amp; IT Helpdesk</div>
+              <p class="contact-value">
+                SUMS Technical Support Center, Ground Floor, Academic Hall
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+          <form id="aguContactForm">
+            <div class="agu-form-group">
+              <label class="agu-form-label" for="contactName">Full Name *</label>
+              <input type="text" id="contactName" class="agu-form-control" placeholder="e.g., Sokha Meng" required />
+            </div>
+
+            <div class="agu-form-group">
+              <label class="agu-form-label" for="contactEmail">Email Address *</label>
+              <input type="email" id="contactEmail" class="agu-form-control" placeholder="e.g., student@agu.edu.kh" required />
+            </div>
+
+            <div class="agu-form-group">
+              <label class="agu-form-label" for="contactTopic">Inquiry Topic</label>
+              <select id="contactTopic" class="agu-form-control">
+                <option value="admissions">Admissions &amp; Enrollment</option>
+                <option value="programs">Academic Degree Programs</option>
+                <option value="portal">Student Portal Technical Support</option>
+                <option value="general">General University Inquiries</option>
+              </select>
+            </div>
+
+            <div class="agu-form-group">
+              <label class="agu-form-label" for="contactMessage">Your Message *</label>
+              <textarea id="contactMessage" class="agu-form-control" placeholder="How can we assist you with your academic journey?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-agu-gold w-100" style="padding: 12px;">
+              <span>Send Inquiry</span>
+              <i class="bi bi-send-fill ms-1"></i>
+            </button>
+          </form>
+
+          <!-- Success Notification Toast -->
+          <div id="contactSuccessToast" style="display: none; padding: 24px; text-align: center;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background-color: var(--agu-gold-soft); color: var(--agu-gold-dark); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px;">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h4 class="font-serif" style="color: var(--agu-navy); margin-bottom: 8px;">Inquiry Received</h4>
+            <p style="font-size: 0.9rem; color: var(--agu-text-muted); line-height: 1.6; margin-bottom: 0;">
+              Thank you for contacting Aurelia Global University. An academic counselor will review your inquiry and follow up within one business day.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Footer Fragment -->
+  <div th:replace="~{fragments/public-footer :: publicFooter}"></div>
+
+  <!-- Scripts -->
+  <script th:src="@{/js/agu-home.js}"></script>
+</body>
+</html>

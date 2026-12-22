@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">Academic Records · Aurelia Global University (AGU)</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/academic-reports.css}">
+</head>
+<body>
+
+<div class="sums-layout">
+    <div th:replace="~{fragments/sidebar :: sidebar('academic-records')}"></div>
+    <div class="sidebar-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+    <div class="sums-main-wrapper">
+        <div th:replace="~{fragments/topbar :: topbar('Student Portal', 'Academic Records')}"></div>
+
+        <main class="sums-content-body">
+            <!-- Header -->
+            <div class="academic-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h1 class="academic-title">
+                        <i class="bi bi-mortarboard-fill text-primary me-2"></i>Official Academic Records & Multi-Term History
+                    </h1>
+                    <div class="academic-subtitle text-muted">
+                        Credit-weighted grade point averages, course completion records, and official academic standing.
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a th:href="@{/student/academic-reports}" class="btn btn-outline-primary">
+                        <i class="bi bi-file-earmark-bar-graph me-1"></i>Term Reports
+                    </a>
+                    <a th:href="@{/student/academic-reports/transcript-preview}" class="btn btn-primary">
+                        <i class="bi bi-file-earmark-text me-1"></i>Unofficial Transcript
+                    </a>
+                </div>
+            </div>
+
+            <!-- Unlinked Account Notice -->
+            <div th:if="${isUnlinkedStudent}" class="card border-0 shadow-sm p-4 text-center my-4">
+                <i class="bi bi-person-exclamation text-warning display-4 mb-3"></i>
+                <h4 class="fw-bold">No Student Record Linked</h4>
+                <p class="text-muted">Your current login account is not linked to a registered student profile in the AGU database.</p>
+                <div class="mt-2">
+                    <a th:href="@{/account/profile}" class="btn btn-outline-primary">Link Student Profile</a>
+                </div>
+            </div>
+
+            <!-- Student Linked Content -->
+            <div th:if="${!isUnlinkedStudent and record != null}">
+                <!-- Hero Student Info Card -->
+                <div class="card border-0 shadow-sm rounded-3 mb-4" style="background: linear-gradient(135deg, #0A2540 0%, #1a365d 100%); color: #ffffff;">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-lg-8">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <span class="badge" style="background-color: #c5a059; color: #0b1a30; font-weight: 700;" th:text="${record.studentCode}">AGU2026001</span>
+                                    <span class="text-white-50" th:text="${record.program}">Bachelor of Science in Computer Science</span>
+                                </div>
+                                <h2 class="fw-bold text-white mb-1" th:text="${record.fullName}">Student Full Name</h2>
+                                <p class="text-white-50 mb-0">
+                                    <i class="bi bi-building me-1"></i><span th:text="${record.department}">Department of Computer Science</span>
+                                    <span class="mx-2">•</span>
+                                    <i class="bi bi-calendar3 me-1"></i>Current Term: <span th:text="${record.currentSemester}">Semester 1</span> (<span th:text="${record.currentAcademicYear}">2026-2027</span>)
+                                </p>
+                            </div>
+                            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                                <div class="d-inline-block text-center p-3 rounded-3" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">
+                                    <div class="text-white-50 small text-uppercase fw-bold letter-spacing-1">Current Standing</div>
+                                    <div class="mt-1">
+                                        <span class="badge" th:classappend="${record.standing != null ? record.standing.badgeClass : 'badge-standing-good'}"
+                                              style="font-size: 1rem; padding: 0.4rem 0.8rem;"
+                                              th:text="${record.standing != null ? record.standing.standingName : 'Good Academic Standing'}">
+                                            Good Academic Standing
+                                        </span>
+                                    </div>
+                                    <div th:if="${record.standing != null and record.standing.actionRequired != null}" class="text-warning small mt-1" th:text="${record.standing.actionRequired}">
+                                        Action required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Metrics Overview Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm rounded-3 p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">Cumulative GPA (CGPA)</div>
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="display-6 fw-bold text-primary" th:text="${record.cumulativeGpa != null ? record.cumulativeGpa.cgpaDisplay : '0.00'}">3.85</span>
+                                <span class="text-muted">/ 4.00</span>
+                            </div>
+                            <div class="text-muted small mt-2">
+                                <i class="bi bi-shield-check text-success me-1"></i>Credit-Weighted Half-Up
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm rounded-3 p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">Earned Credits</div>
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="display-6 fw-bold text-success" th:text="${record.cumulativeGpa != null ? record.cumulativeGpa.totalEarnedCredits : 0}">45</span>
+                                <span class="text-muted">Credits</span>
+                            </div>
+                            <div class="text-muted small mt-2">
+                                Of <span class="fw-bold" th:text="${record.cumulativeGpa != null ? record.cumulativeGpa.totalAttemptedCredits : 0}">45</span> Attempted
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm rounded-3 p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">GPA Quality Points</div>
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="display-6 fw-bold text-dark" th:text="${record.cumulativeGpa != null ? record.cumulativeGpa.totalQualityPoints : '0.00'}">173.25</span>
+                            </div>
+                            <div class="text-muted small mt-2">
+                                Quality points earned across terms
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm rounded-3 p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">Transfer Credits</div>
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="display-6 fw-bold text-info" th:text="${record.cumulativeGpa != null ? record.cumulativeGpa.transferCredits : 0}">0</span>
+                                <span class="text-muted">Credits</span>
+                            </div>
+                            <div class="text-muted small mt-2">
+                                Count toward degree; excluded from GPA
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Term Records -->
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0 text-dark">
+                            <i class="bi bi-clock-history text-primary me-2"></i>Enrolled Term Breakdown
+                        </h5>
+                        <span class="badge bg-light text-dark border" th:text="${record.semesterRecords.size()} + ' Semesters Enrolled'">1 Semester</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div th:if="${record.semesterRecords.isEmpty()}" class="p-4 text-center text-muted">
+                            <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                            No official semester records or published grades recorded yet.
+                        </div>
+
+                        <div th:each="semRecord : ${record.semesterRecords}" class="border-bottom p-4">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                                <div>
+                                    <h5 class="fw-bold text-primary mb-1">
+                                        <i class="bi bi-calendar-event me-2"></i>
+                                        <span th:text="${semRecord.semester}">Semester 1</span>,
+                                        Academic Year <span th:text="${semRecord.academicYear}">2026-2027</span>
+                                    </h5>
+                                    <span class="badge bg-light text-muted border">Term Status: <span th:text="${semRecord.status}">OFFICIAL</span></span>
+                                </div>
+                                <div class="d-flex gap-3 text-end">
+                                    <div>
+                                        <div class="text-muted small">Term GPA</div>
+                                        <div class="h5 fw-bold text-primary mb-0" th:text="${semRecord.gpaDisplay}">3.85</div>
+                                    </div>
+                                    <div class="border-start ps-3">
+                                        <div class="text-muted small">Earned / Attempted</div>
+                                        <div class="h5 fw-bold text-success mb-0">
+                                            <span th:text="${semRecord.earnedCredits}">18</span> / <span th:text="${semRecord.attemptedCredits}">18</span>
+                                        </div>
+                                    </div>
+                                    <div class="border-start ps-3">
+                                        <div class="text-muted small">Quality Points</div>
+                                        <div class="h5 fw-bold text-dark mb-0" th:text="${semRecord.totalQualityPoints}">69.30</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Course Attempts Table -->
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Course Code</th>
+                                            <th>Course Title</th>
+                                            <th class="text-center">Credits</th>
+                                            <th class="text-center">Final Score</th>
+                                            <th class="text-center">Grade Letter</th>
+                                            <th class="text-center">Grade Point</th>
+                                            <th class="text-center">Quality Points</th>
+                                            <th>Academic Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="course : ${semRecord.courses}">
+                                            <td class="fw-bold text-dark" th:text="${course.courseCode}">CS101</td>
+                                            <td th:text="${course.courseTitle}">Introduction to Programming</td>
+                                            <td class="text-center" th:text="${course.credits}">3</td>
+                                            <td class="text-center">
+                                                <span th:if="${course.finalPercentage != null}" th:text="${course.finalPercentage} + '%'">88.50%</span>
+                                                <span th:if="${course.finalPercentage == null}" class="text-muted">—</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span th:if="${course.gradeLetter != null}" class="badge bg-primary px-2 py-1" th:text="${course.gradeLetter}">A</span>
+                                                <span th:if="${course.gradeLetter == null}" class="badge bg-secondary px-2 py-1">Incomplete</span>
+                                            </td>
+                                            <td class="text-center" th:text="${course.gradePoint != null ? course.gradePoint : '—'}">4.00</td>
+                                            <td class="text-center fw-bold" th:text="${course.qualityPoints}">12.00</td>
+                                            <td>
+                                                <span th:if="${course.repeatExcluded}" class="badge bg-warning text-dark">
+                                                    <i class="bi bi-arrow-repeat me-1"></i>Repeated (Excluded: <span th:text="${course.exclusionReason}">Older Attempt</span>)
+                                                </span>
+                                                <span th:if="${!course.repeatExcluded and course.enrollmentStatus != null and course.enrollmentStatus.name() == 'WITHDRAWN'}" class="badge bg-secondary">
+                                                    Withdrawn (W)
+                                                </span>
+                                                <span th:if="${!course.repeatExcluded and course.enrollmentStatus != null and course.enrollmentStatus.name() == 'TRANSFERRED'}" class="badge bg-info text-dark">
+                                                    Transferred (TR)
+                                                </span>
+                                                <span th:if="${!course.repeatExcluded and (course.enrollmentStatus == null or (course.enrollmentStatus.name() != 'WITHDRAWN' and course.enrollmentStatus.name() != 'TRANSFERRED')) and course.published}" class="badge bg-success-subtle text-success border border-success">
+                                                    Official Grade
+                                                </span>
+                                                <span th:if="${!course.published}" class="badge bg-light text-muted border">
+                                                    In Progress
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

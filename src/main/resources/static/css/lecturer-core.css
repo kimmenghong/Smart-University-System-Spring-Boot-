@@ -1,0 +1,41 @@
+/* Lecturer workspace: safe gutters, flexible actions, and contained dense content. */
+.agu-lecturer-core {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: clamp(1rem,2.4vw,1.8rem) clamp(1rem,3vw,2rem) 3rem;
+}
+.agu-lecturer-core .agu-lecturer-heading {
+    border: 1px solid var(--border-color, #e1e9f4);
+    border-inline-start: 4px solid var(--primary-blue, #0759d3);
+    border-radius: 1rem;
+    padding: clamp(1rem,2.5vw,1.65rem);
+    background: var(--surface-card, #fff);
+    box-shadow: 0 6px 20px rgb(23 43 77 / 5%);
+}
+.agu-lecturer-core .agu-lecturer-heading > div,
+.agu-lecturer-core .agu-lecturer-banner > div > div { min-width: 0; }
+.agu-lecturer-core .agu-lecturer-heading > div:first-child { flex: 1 1 19rem; }
+.agu-lecturer-core .agu-lecturer-heading > .d-flex,
+.agu-lecturer-core .panel-header { flex-wrap: wrap; gap: .65rem; }
+.agu-lecturer-core .agu-lecturer-banner { border-radius: 1rem; padding: clamp(1.125rem,3vw,2rem); }
+.agu-lecturer-core :is(.panel-header, .agu-lecturer-banner, .agu-lecturer-heading) .btn { white-space: normal; }
+.agu-lecturer-core .table-responsive { max-width: 100%; scrollbar-width: thin; }
+.agu-lecturer-timetable .timetable-grid-wrapper { overflow-x: auto; max-width: 100%; }
+.agu-lecturer-timetable :is(.timetable-week-header-7,.timetable-week-body-7) {
+    grid-template-columns: repeat(var(--teaching-day-count, 1), minmax(154px, 1fr));
+    min-width: calc(var(--teaching-day-count, 1) * 154px + (var(--teaching-day-count, 1) - 1) * .75rem);
+}
+.agu-lecturer-timetable .timetable-view-toggle { margin-inline-start: 0 !important; }
+@media (max-width: 575.98px) {
+    .agu-lecturer-core { padding-inline: .875rem; }
+    .agu-lecturer-core .agu-lecturer-banner > div > .d-flex {
+        display: grid !important;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        width: 100%;
+    }
+    .agu-lecturer-core :is(.agu-lecturer-banner,.agu-lecturer-heading) .btn {
+        min-height: 2.5rem;
+        align-content: center;
+    }
+    .agu-lecturer-students form[method="get"] .search-input { flex: 1 0 100%; max-width: 100%; }
+}
